@@ -2,5 +2,5 @@ dist/
 __pycache__/
 *.pyc
 __pycache__/
-CHANGELOG.md
+CHANGELOG-dev.local.md
 tools/forbidden.local.txt
