@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aurora One",
+        "description": "Po dodaniu integracji w pasku bocznym pojawi się panel „Aurora One” (dla administratorów): kreator nowych dashboardów i lista istniejących. Karta Aurora One jest ładowana automatycznie – nie trzeba dodawać zasobu Lovelace."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Aurora One jest już dodana."
+    }
+  }
+}

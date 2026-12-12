@@ -1,0 +1,227 @@
+<p align="center">
+  <img src="docs/banner.png" alt="Aurora One – jeden dashboard w trzech motywach: Pulse, Studio i Material You" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://hacs.xyz/docs/faq/custom_repositories"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge" alt="HACS Custom"></a>
+  <a href="https://github.com/jaque66/aurora-one/releases"><img src="https://img.shields.io/github/v/release/jaque66/aurora-one?style=for-the-badge&color=7aa8ff" alt="Wydanie"></a>
+  <img src="https://img.shields.io/badge/Home%20Assistant-2024.7%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.7+">
+  <a href="https://github.com/jaque66/aurora-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/jaque66/aurora-one/validate.yml?style=for-the-badge&label=walidacja" alt="Walidacja"></a>
+  <img src="https://img.shields.io/badge/j%C4%99zyk-polski-b48cff?style=for-the-badge" alt="Język: polski">
+</p>
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=jaque66&repository=aurora-one&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Otwórz w HACS"></a>
+  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=aurora_one"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Dodaj integrację"></a>
+</p>
+
+**Aurora One** to kafelkowy dashboard dla Home Assistanta: jeden ekran z kafelków dla telefonu, tabletu i komputera, trzy motywy (Pulse, Studio, Material You), wbudowany edytor, kreator, który sam układa dashboard z obszarów HA, oraz wygaszacz z animowaną pogodą. Integracja dodaje do paska bocznego panel **Aurora One**, w którym tworzysz dashboardy i nimi zarządzasz – bez YAML-a i bez ręcznego dodawania zasobów Lovelace.
+
+> 🇬🇧 *Aurora One is a tile-based Home Assistant dashboard (phone, tablet, desktop) with three themes, a built-in editor, a setup wizard that builds the dashboard from your HA areas and an animated weather screensaver. The UI is in Polish.*
+
+---
+
+## ✨ Co potrafi
+
+| | |
+|---|---|
+| 🎨 **Trzy motywy** | **Pulse** – ciemne szkło i zorza (zestawy kolorów), **Studio** – jasne lub ciemne karty, **Material You** – płaskie karty w kolorze akcentu (także z motywu HA). Każde urządzenie może mieć swój motyw. |
+| 🧩 **Kafelki** | ponad 30 typów: baner z żywym domkiem lub Pulsem domu, zegar, pogoda, pokoje (pojedynczo lub wszystkie), światła, zasłony, termostat, odkurzacz, powietrze, energia, domownicy, encja / przycisk / suwak, alarm, minutniki, media (aktualnie grający odtwarzacz), kamera, powiadomienia, kalendarz, lista zadań, wskaźnik, wykres, szkoła, ceny paliw, Aurora Guard, tekst, **animowane logo**. |
+| 📐 **Swobodny układ** | siatka 48×32 na tablecie i komputerze, 8 kolumn na telefonie; osobny układ dla każdego urządzenia, kopiowanie układu między urządzeniami. |
+| ✏️ **Wbudowany edytor** | przycisk **Edytuj** (administrator): podgląd urządzenia na żywo, przeciąganie i zmiana rozmiaru, strzałki, styl kafelka (tło, ramka, cień, zaokrąglenie, rozmiar treści i nagłówka), akcje dotknięcia i przytrzymania, widoczność dla użytkowników / wg stanu encji, cofanie. Na telefonie edycja na miejscu. |
+| 🪄 **Kreator** | wybierasz motyw i obszary HA – kreator dobiera pokoje, czujniki, światła, urządzenia i moduły i układa gotowy dashboard z widokiem głównym i wygaszaczem. |
+| 🏠 **Pokoje i widoki** | widok pokoju ze wspólnym szablonem (albo własnym układem dla wybranego pokoju) i gotowe widoki: Pogoda, Szkoła, Kalendarz, Klimat, Powietrze, Multimedia, Energia, Ogrzewanie, Baterie, Serwer, Zasłony i bramy, Zadania, Historia dnia, Formuła 1, Odkurzacz, Aurora Guard – każdy da się przebudować z kafelków, a wybrane sekcje wstawić na ekran główny. |
+| 🌧️ **Wygaszacz** | osobny widok `/wygaszacz` z kafelków i pełnoekranową animacją pogody: deszcz i śnieg w warstwach głębi, chmury, słońce, gwiazdy i księżyc, mgła, wiatr, grad, burza. |
+| ⚡ **Lekkość** | odświeżane są tylko zmienione kafelki, animacje wyłącznie na karcie graficznej (CSS) i wyłączane przy ograniczonym ruchu w systemie, plik karty wysyłany skompresowany. |
+
+---
+
+## 📦 Instalacja
+
+### HACS (zalecane)
+
+1. Kliknij przycisk **Otwórz w HACS** powyżej – albo w HACS: **⋮ → Niestandardowe repozytoria**, wpisz `https://github.com/jaque66/aurora-one`, typ **Integracja**, **Dodaj**.
+2. Wyszukaj **Aurora One** i kliknij **Pobierz**.
+3. **Zrestartuj Home Assistanta.**
+4. **Ustawienia → Urządzenia i usługi → Dodaj integrację → Aurora One** (albo przycisk **Dodaj integrację** powyżej).
+
+### Ręcznie
+
+1. Pobierz najnowsze [wydanie](https://github.com/jaque66/aurora-one/releases) i skopiuj katalog `custom_components/aurora_one` do katalogu konfiguracji HA (`config/custom_components/aurora_one`).
+2. Zrestartuj Home Assistanta i dodaj integrację **Aurora One** jak wyżej.
+
+> Karta ładuje się przez integrację – **nie dodawaj** zasobu Lovelace ręcznie.
+
+---
+
+## 🚀 Pierwsze uruchomienie
+
+1. W pasku bocznym otwórz **Aurora One** (widoczne dla administratorów).
+2. Kliknij **Nowy dashboard** i podaj nazwę, adres (np. `aurora-dom`), ikonę oraz to, czy dashboard ma być w pasku bocznym i tylko dla administratorów.
+3. Wybierz, jak zacząć:
+   - **Kreator** – zaznacz motyw i obszary HA; w kolejnych krokach poprawisz pokoje, dom i moduły, a na końcu kreator zapisze dashboard,
+   - **Tryb swobodny** – pusta siatka i od razu edytor,
+   - **Kopia** – kopia istniejącego dashboardu Aurora One razem z układem.
+4. Gotowe – dashboard otwiera się automatycznie. W panelu Aurora One masz listę dashboardów z przyciskami **Otwórz**, **Edytuj**, **Kopia** i **Usuń**.
+
+<details>
+<summary>Karta w zwykłym pulpicie (bez panelu)</summary>
+
+Kartę **Aurora One** możesz też dodać do dowolnego pulpitu, najlepiej w widoku typu **Panel**:
+
+```yaml
+views:
+  - title: Dom
+    path: home
+    type: panel
+    cards:
+      - type: custom:aurora-one-card
+```
+
+Karta bez konfiguracji pokaże administratorowi ekran startowy z **Kreatorem** i **Trybem swobodnym**. W oknie dodawania karty zamiast podglądu widać krótką instrukcję – zapisz kartę i wyjdź z edycji.
+</details>
+
+---
+
+## ✏️ Edycja
+
+- **Edytuj** w pasku dashboardu (tylko administrator) otwiera edytor: po lewej podgląd wybranego urządzenia (Telefon / Tablet / Komputer), po prawej panel kafelka i katalog.
+- Lista u góry przełącza **ekran główny**, **pokoje** (wspólny szablon albo własny układ pokoju), **gotowe widoki**, **własne widoki** i **wygaszacz**.
+- Kafelek zaznaczasz dotknięciem; **ponowne dotknięcie albo Esc** odznacza. Przeciągasz go, rozmiar zmieniasz uchwytami albo strzałkami. Edytor pilnuje najmniejszego czytelnego rozmiaru.
+- Zmiany zapisuje **Zapisz**; **Odrzuć zmiany** przywraca stan sprzed edycji, **Domyślny** – układ domyślny.
+- Na telefonie wolne miejsca domykają się automatycznie, na tablecie i komputerze – przyciskiem **Domknij luki teraz**.
+
+## 🌙 Wygaszacz
+
+Kreator tworzy widok `/wygaszacz` (adres: `/<dashboard>/wygaszacz`). Ustaw go jako wygaszacz w aplikacji kiosku (np. Fully Kiosk Browser) albo przełączaj automatyzacją (np. *browser_mod*). Dotknięcie ekranu wraca do widoku głównego. Układ wygaszacza edytujesz w edytorze (lista widoków → **Wygaszacz ekranu**); tam włączysz też **animację pogody w tle**.
+
+## 🔄 Aktualizacja
+
+HACS pokaże nową wersję – pobierz ją i odśwież stronę dashboardu (restart HA jest potrzebny tylko wtedy, gdy zmienia się sama integracja; HACS o tym poinformuje). Wersja jest widoczna w edytorze i w panelu Aurora One.
+
+## 🛠️ Rozwiązywanie problemów
+
+- **Nie widzę zmian po aktualizacji** – odśwież stronę (w aplikacji Companion: przeciągnij w dół albo *Odśwież* w menu). Wersję sprawdzisz w **Ustawienia → Informacje** na dashboardzie lub w edytorze.
+- **Brak panelu Aurora One** – panel widzą tylko administratorzy; sprawdź, czy integracja jest dodana w *Urządzenia i usługi*.
+- **Kafelek pokazuje „Wybierz … w edytorze”** – kafelek nie ma jeszcze ustawionej encji; zaznacz go w edytorze i wybierz ją w zakładce *Treść*.
+
+---
+
+## 📏 Najmniejszy czytelny rozmiar kafelków
+
+<details>
+<summary>Tabela kafelków</summary>
+
+Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Treść* pokazuje minimum w kratkach bieżącego urządzenia. Kratki dla typowych ekranów: telefon 390 px (8 kolumn), tablet 1280×800, komputer z treścią na 1280 px (siatka 48×32).
+
+| Kafelek | Najmniej (px) | Telefon | Tablet | Komputer |
+|---|---|---|---|---|
+| Baner | 420×110 px | 8×5 | 18×5 | 18×4 |
+| Puls domu | 170×160 px | 4×7 | 8×8 | 8×6 |
+| Zegar | 140×80 px | 4×4 | 7×4 | 7×3 |
+| Zegar i żywy domek | 220×100 px | 5×4 | 10×5 | 10×4 |
+| Pogoda | 150×80 px | 4×4 | 7×4 | 7×3 |
+| Żywy domek | 90×80 px | 3×4 | 5×4 | 5×3 |
+| Alarmy | 220×56 px | 5×3 | 10×3 | 10×3 |
+| Tekst | 120×50 px | 3×3 | 6×3 | 6×2 |
+| Logo | 120×44 px | 3×3 | 6×3 | 6×2 |
+| Pokój – kafelkowy | 170×100 px | 4×4 | 8×5 | 8×4 |
+| Pokój – klasyczny | 190×70 px | 5×3 | 9×4 | 9×3 |
+| Pokój – nowoczesny | 170×120 px | 4×5 | 8×6 | 8×5 |
+| Pokoje (wszystkie) | 300×130 px | 7×5 | 13×6 | 13×5 |
+| Światła | 240×170 px | 6×7 | 11×8 | 11×6 |
+| Zasłony i bramy | 200×120 px | 5×5 | 9×6 | 9×5 |
+| Termostat | 170×150 px | 4×6 | 8×7 | 8×5 |
+| Odkurzacz | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Powietrze | 200×110 px | 5×5 | 9×5 | 9×4 |
+| Energia | 200×120 px | 5×5 | 9×6 | 9×5 |
+| Domownicy | 200×110 px | 5×5 | 9×5 | 9×4 |
+| Encja | 130×56 px | 4×3 | 6×3 | 6×3 |
+| Przycisk | 130×56 px | 4×3 | 6×3 | 6×3 |
+| Suwak | 160×64 px | 4×3 | 7×4 | 7×3 |
+| Alarm | 180×110 px | 5×5 | 8×5 | 8×4 |
+| Minutniki | 180×90 px | 5×4 | 8×5 | 8×4 |
+| Media | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Kamera | 160×100 px | 4×4 | 7×5 | 7×4 |
+| Powiadomienia | 240×180 px | 6×7 | 11×8 | 11×6 |
+| Kalendarz | 250×170 px | 6×7 | 11×8 | 11×6 |
+| Lista zadań | 180×120 px | 5×5 | 8×6 | 8×5 |
+| Wskaźnik | 130×120 px | 4×5 | 6×6 | 6×5 |
+| Wykres | 180×100 px | 5×4 | 8×5 | 8×4 |
+| Szkoła | 240×150 px | 6×6 | 11×7 | 11×5 |
+| Paliwa | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Aurora Guard | 220×120 px | 5×5 | 10×6 | 10×5 |
+
+</details>
+
+<details>
+<summary>Sekcje widoków i pokoju</summary>
+
+Kafelki sekcji mierzą treść na bieżąco: minimum to najwęższa szerokość bez wychodzenia treści i wysokość treści przy 75% skali (najwyżej 260 px – dłuższe listy przewijają się). Gdy kafelek jest niższy niż treść, treść zmniejsza się do 75%, dalej przewija się. Przykładowe wartości:
+
+| Widok | Sekcja | Min. px | Tablet | Komputer | Telefon |
+|---|---|---|---|---|---|
+| Pogoda | Pogoda teraz | 220×260 | 10×12 | 10×9 | 5×10 |
+| Pogoda | Najbliższe godziny | 220×110 | 10×5 | 10×4 | 5×5 |
+| Pogoda | Prognoza dzienna | 220×139 | 10×7 | 10×5 | 5×6 |
+| Pogoda | Słońce | 220×100 | 10×5 | 10×4 | 5×4 |
+| Szkoła | Uczeń i zakładki | 760×116 | 32×6 | 32×4 | 8×5 |
+| Szkoła | Średnia i oceny | 220×260 | 10×12 | 10×9 | 5×10 |
+| Szkoła | Najbliższe lekcje | 220×120 | 10×6 | 10×5 | 5×5 |
+| Szkoła | Najbliższy sprawdzian | 220×66 | 10×4 | 10×3 | 5×3 |
+| Kalendarz | Lista / miesiąc | 220×138 | 10×7 | 10×5 | 5×6 |
+| Kalendarz | Najbliższe wydarzenie | 220×89 | 10×5 | 10×4 | 5×4 |
+| Kalendarz | Wydarzenia | 220×146 | 10×7 | 10×5 | 5×6 |
+| Klimat | Pokój (każdy pokój osobno) | 220×106 | 10×5 | 10×4 | 5×5 |
+| Powietrze | Jakość powietrza | 220×216 | 10×10 | 10×7 | 5×9 |
+| Powietrze | Oczyszczacz | 220×134 | 10×6 | 10×5 | 5×6 |
+| Powietrze | PM2.5 · 24 h | 220×90 | 10×5 | 10×4 | 5×4 |
+| Powietrze | Filtr | 220×71 | 10×4 | 10×3 | 5×3 |
+| Multimedia | Blokada urządzeń | 220×192 | 10×9 | 10×7 | 5×8 |
+| Multimedia | Włączone | 220×69 | 10×4 | 10×3 | 5×3 |
+| Multimedia | Pozostałe | 220×260 | 10×12 | 10×9 | 5×10 |
+| Multimedia | Dom na TV | 220×260 | 10×12 | 10×9 | 5×10 |
+| Multimedia | Radio | 220×56 | 10×3 | 10×3 | 5×3 |
+| Energia | Przepływ energii | 220×177 | 10×8 | 10×6 | 5×7 |
+| Ogrzewanie | Termostaty | 220×84 | 10×4 | 10×3 | 5×4 |
+| Baterie | Podsumowanie baterii | 220×77 | 10×4 | 10×3 | 5×4 |
+| Baterie | Lista baterii | 220×260 | 10×12 | 10×9 | 5×10 |
+| Serwer | Stan serwera (każdy osobno) | 220×86 | 10×5 | 10×3 | 5×4 |
+| Serwer | Maszyny i kontenery | 220×260 | 10×12 | 10×9 | 5×10 |
+| Serwer | Dyski | 220×260 | 10×12 | 10×9 | 5×10 |
+| Zasłony i bramy | Zasłony i bramy | 220×84 | 10×4 | 10×3 | 5×4 |
+| Zadania | Listy (zakładki) | 760×40 | 32×3 | 32×2 | 8×2 |
+| Zadania | Postęp | 220×83 | 10×4 | 10×3 | 5×4 |
+| Zadania | Zadania | 220×69 | 10×4 | 10×3 | 5×3 |
+| Historia dnia | Historia dnia | 220×260 | 10×12 | 10×9 | 5×10 |
+| Formuła 1 | Zakładki | 220×77 | 10×4 | 10×3 | 5×4 |
+| Formuła 1 | Najbliższy wyścig | 220×161 | 10×8 | 10×6 | 5×7 |
+| Formuła 1 | Klasyfikacja kierowców | 220×195 | 10×9 | 10×7 | 5×8 |
+| Formuła 1 | Klasyfikacja zespołów | 220×253 | 10×11 | 10×9 | 5×10 |
+| Formuła 1 | Ostatni wyścig | 220×260 | 10×12 | 10×9 | 5×10 |
+| Odkurzacz | Sterowanie | 220×111 | 10×6 | 10×4 | 5×5 |
+| Odkurzacz | Kamera | 220×103 | 10×5 | 10×4 | 5×5 |
+| Odkurzacz | Tryb sprzątania | 220×178 | 10×8 | 10×6 | 5×7 |
+| Odkurzacz | Moc ssania | 220×148 | 10×7 | 10×5 | 5×6 |
+| Odkurzacz | Ilość wody | 220×148 | 10×7 | 10×5 | 5×6 |
+| Odkurzacz | Liczba przejść | 220×148 | 10×7 | 10×5 | 5×6 |
+| Odkurzacz | Sprzątanie pokoi | 220×260 | 10×12 | 10×9 | 5×10 |
+| Odkurzacz | Części eksploatacyjne | 220×209 | 10×10 | 10×7 | 5×8 |
+| Aurora Guard | Telefony dzieci | 220×142 | 10×7 | 10×5 | 5×6 |
+| Pokój (kafelki pokoju) | Stan pokoju | 220×101 | 10×5 | 10×4 | 5×5 |
+| Pokój (kafelki pokoju) | Termostat | (brak danych w teście) | – | – | – |
+| Pokój (kafelki pokoju) | Automatyka | 220×117 | 10×6 | 10×4 | 5×5 |
+| Pokój (kafelki pokoju) | Panel w pokoju | 220×103 | 10×5 | 10×4 | 5×5 |
+| Pokój (kafelki pokoju) | Urządzenia | 220×215 | 10×10 | 10×7 | 5×9 |
+| Pokój (kafelki pokoju) | Zasłony i bramy | (brak danych w teście) | – | – | – |
+| Pokój (kafelki pokoju) | Pralka | (brak danych w teście) | – | – | – |
+| Pokój (kafelki pokoju) | Multimedia | 220×105 | 10×5 | 10×4 | 5×5 |
+| Pokój (kafelki pokoju) | Energia | (brak danych w teście) | – | – | – |
+| Pokój (kafelki pokoju) | Temperatura · 24 h | 220×90 | 10×5 | 10×4 | 5×4 |
+| Pokój (kafelki pokoju) | Wilgotność · 24 h | 220×90 | 10×5 | 10×4 | 5×4 |
+
+</details>
+
+---
+
+<p align="center"><sub>Aurora One · interfejs w języku polskim · zgłoszenia i pomysły: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>

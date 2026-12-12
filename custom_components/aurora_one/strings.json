@@ -1,0 +1,13 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Aurora One",
+        "description": "After adding the integration an “Aurora One” panel appears in the sidebar (admins only): a wizard for new dashboards and a list of existing ones. The Aurora One card is loaded automatically – no Lovelace resource needed."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Aurora One is already set up."
+    }
+  }
+}

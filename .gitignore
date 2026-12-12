@@ -1,0 +1,6 @@
+dist/
+__pycache__/
+*.pyc
+__pycache__/
+CHANGELOG.md
+tools/forbidden.local.txt

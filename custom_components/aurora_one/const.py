@@ -1,0 +1,6 @@
+"""Aurora One - stale."""
+DOMAIN = "aurora_one"
+URL_BASE = "/aurora_one_files"
+PANEL_URL = "aurora-one"
+PANEL_ELEMENT = "aurora-one-panel"
+LOADER = "aurora-one-loader.js"
