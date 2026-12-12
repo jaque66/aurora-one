@@ -7,6 +7,7 @@
   <a href="https://github.com/jaque66/aurora-one/releases"><img src="https://img.shields.io/github/v/release/jaque66/aurora-one?style=for-the-badge&color=7aa8ff" alt="Wydanie"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2024.7%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.7+">
   <a href="https://github.com/jaque66/aurora-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/jaque66/aurora-one/validate.yml?style=for-the-badge&label=walidacja" alt="Walidacja"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/jaque66/aurora-one?style=for-the-badge&color=5ee7c8" alt="Licencja MIT"></a>
   <img src="https://img.shields.io/badge/j%C4%99zyk-polski-b48cff?style=for-the-badge" alt="Język: polski">
 </p>
 
@@ -224,4 +225,4 @@ Kafelki sekcji mierzą treść na bieżąco: minimum to najwęższa szerokość 
 
 ---
 
-<p align="center"><sub>Aurora One · interfejs w języku polskim · zgłoszenia i pomysły: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>
+<p align="center"><sub>Aurora One · licencja <a href="LICENSE">MIT</a> · interfejs w języku polskim · zgłoszenia i pomysły: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>
