@@ -59,7 +59,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aoeInFrame() { try { return /[?&]aoe=1/.test(location.search); } catch (e) { return false; } },
   _aoeOpen() {
     if (!this._aoeAdmin()) { this._pToast('Dashboard może edytować tylko administrator'); return; } if (this._aoe) return;
-    const host = document.createElement('div'); host.id = 'aurora-one-editor'; document.body.appendChild(host); const R = host.attachShadow({mode: 'open'});
+    const host = document.createElement('div'); host.id = 'aurora-one-editor'; document.body.appendChild(host); const R = host.attachShadow({mode: 'open'}); aoObs(R);
     const dev = this._tb ? (this._pDev() === 'desktop' ? 'desktop' : 'tablet') : 'phone', ext = !!(window.externalApp || (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.getExternalAuth));
     this._aoe = {host, R, path: location.pathname.split('/')[1] || '', dev, view: 'home', f: null, c: null, tab: 'c', q: '', nm: null, x: 0, ip: ext || window.innerWidth < 760};   /* ip: edycja na miejscu (bez ramki) */
     R.innerHTML = `<style>${AOE_CSS}</style><div class="w${this._aoe.ip ? ' ip' : ''}"><header><button data-x="close" title="Zamknij edytor">${aoeIc('close')}</button><span class="t">Edycja dashboardu <small class="aover">Aurora One v${esc(PVER)}</small></span>

@@ -8,7 +8,7 @@
   <img src="https://img.shields.io/badge/Home%20Assistant-2024.7%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.7+">
   <a href="https://github.com/jaque66/aurora-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/jaque66/aurora-one/validate.yml?style=for-the-badge&label=walidacja" alt="Walidacja"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/jaque66/aurora-one?style=for-the-badge&color=5ee7c8" alt="Licencja MIT"></a>
-  <img src="https://img.shields.io/badge/j%C4%99zyk-polski-b48cff?style=for-the-badge" alt="Język: polski">
+  <img src="https://img.shields.io/badge/j%C4%99zyk-polski%20%7C%20English-b48cff?style=for-the-badge" alt="Język: polski, English">
 </p>
 
 <p align="center">
@@ -18,7 +18,7 @@
 
 **Aurora One** to kafelkowy dashboard dla Home Assistanta: jeden ekran z kafelków dla telefonu, tabletu i komputera, trzy motywy (Pulse, Studio, Material You), wbudowany edytor, kreator, który sam układa dashboard z obszarów HA, oraz wygaszacz z animowaną pogodą. Integracja dodaje do paska bocznego panel **Aurora One**, w którym tworzysz dashboardy i nimi zarządzasz – bez YAML-a i bez ręcznego dodawania zasobów Lovelace.
 
-> 🇬🇧 *Aurora One is a tile-based Home Assistant dashboard (phone, tablet, desktop) with three themes, a built-in editor, a setup wizard that builds the dashboard from your HA areas and an animated weather screensaver. The UI is in Polish.*
+> 🇬🇧 *Aurora One is a tile-based Home Assistant dashboard (phone, tablet, desktop) with three themes, a built-in editor, a setup wizard that builds the dashboard from your HA areas and an animated weather screensaver. **The interface is available in English and Polish** – it follows your Home Assistant profile language and can be switched per device in the dashboard Settings (Language / Język).*
 
 ---
 
@@ -33,6 +33,7 @@
 | 🪄 **Kreator** | wybierasz motyw i obszary HA – kreator dobiera pokoje, czujniki, światła, urządzenia i moduły i układa gotowy dashboard z widokiem głównym i wygaszaczem. |
 | 🏠 **Pokoje i widoki** | widok pokoju ze wspólnym szablonem (albo własnym układem dla wybranego pokoju) i gotowe widoki: Pogoda, Szkoła, Kalendarz, Klimat, Powietrze, Multimedia, Energia, Ogrzewanie, Baterie, Serwer, Zasłony i bramy, Zadania, Historia dnia, Formuła 1, Odkurzacz, Aurora Guard – każdy da się przebudować z kafelków, a wybrane sekcje wstawić na ekran główny. |
 | 🌧️ **Wygaszacz** | osobny widok `/wygaszacz` z kafelków i pełnoekranową animacją pogody: deszcz i śnieg w warstwach głębi, chmury, słońce, gwiazdy i księżyc, mgła, wiatr, grad, burza. |
+| 🌍 **Język** | polski i angielski – automatycznie wg profilu użytkownika w HA, z możliwością wyboru w Ustawieniach na danym urządzeniu. |
 | ⚡ **Lekkość** | odświeżane są tylko zmienione kafelki, animacje wyłącznie na karcie graficznej (CSS) i wyłączane przy ograniczonym ruchu w systemie, plik karty wysyłany skompresowany. |
 
 ---
@@ -225,4 +226,4 @@ Kafelki sekcji mierzą treść na bieżąco: minimum to najwęższa szerokość 
 
 ---
 
-<p align="center"><sub>Aurora One · licencja <a href="LICENSE">MIT</a> · interfejs w języku polskim · zgłoszenia i pomysły: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>
+<p align="center"><sub>Aurora One · licencja <a href="LICENSE">MIT</a> · interfejs po polsku i angielsku · zgłoszenia i pomysły: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>

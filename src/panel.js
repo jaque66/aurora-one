@@ -16,13 +16,13 @@ label.c{display:flex;align-items:center;gap:8px;margin:8px 0}.modes{display:grid
 .empty{color:#8f9db2;padding:6px 0}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2742;border:1px solid rgba(255,255,255,.14);padding:10px 16px;border-radius:12px;z-index:5}`;
 
 class AuroraOnePanel extends HTMLElement {
-  set hass(h) { this._hass = h; if (!this._built) this._init(); if (this._mb) this._mb.hass = h; }
+  set hass(h) { this._hass = h; aoLangSet(h); if (!this._built) this._init(); if (this._mb) this._mb.hass = h; }
   get hass() { return this._hass; }
   set narrow(v) { this._narrow = v; if (this._mb) this._mb.narrow = v; }
   set panel(p) { this._panel = p; }
   connectedCallback() { if (this._hass && !this._built) this._init(); }
   _init() {
-    if (this._built || !this.isConnected || !this._hass) return; this._built = true; this.attachShadow({mode: 'open'});
+    if (this._built || !this.isConnected || !this._hass) return; this._built = true; this.attachShadow({mode: 'open'}); aoLangSet(this._hass); aoObs(this.shadowRoot);
     this._s = {items: null, other: [], err: '', form: null, del: null, busy: false};
     this.shadowRoot.innerHTML = `<style>${AOP_CSS}</style><div class="top"><span id="mb"></span><span class="t">Aurora One <small class="ver">v${PVER}</small></span></div><div class="wrap" id="w"></div>`;
     try { const mb = document.createElement('ha-menu-button'); mb.hass = this._hass; mb.narrow = this._narrow; this.shadowRoot.getElementById('mb').appendChild(mb); this._mb = mb; } catch (e) { /* ignore */ }
