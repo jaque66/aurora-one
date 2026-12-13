@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1).
 
+## 1.0.2.1 (2026-12-13)
+
+- Aktualizacja karty zawsze dociera do przeglądarki: adres karty zawiera skrót jej zawartości, więc przeglądarka nie użyje starej kopii zapisanej pod tym samym numerem wersji (np. po ponownej instalacji tej samej wersji).
+
 ## 1.0.2 (2026-12-13)
 
 - Kafelek Powiadomienia: pasek zakładek nie jest już ściskany – podkreślenie zaznaczonej zakładki jest zawsze na tej samej linii.
