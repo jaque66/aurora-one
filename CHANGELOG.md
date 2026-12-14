@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.2 (2026-12-14) – wydanie testowe
+
+- **Klimatyzacja w kafelku „Klimat i klimatyzacja”** (dawniej „Sterowanie klimatem”): tryby chłodzenie, grzanie, auto, osuszanie i wentylator z ikonami i kolorami (kolor wg tego, co urządzenie robi teraz); na kafelku nazwa trybu, temperatura zadana albo zakres od–do (tryb auto – przeciągnięcie przesuwa cały zakres), w osuszaniu docelowa wilgotność. Dotknięcie wyłącza, a ponowne włącza w ostatnio używanym trybie. Krok temperatury wg urządzenia (np. 1°). Okienko po przytrzymaniu: −/+ temperatury (albo osobno od i do), wilgotność docelowa, tryby z ikonami, presety, siła wentylatora, nawiew pionowy i poziomy.
+
 ## 1.0.4-beta.1 (2026-12-14) – wydanie testowe
 
 - **Szablony kafelków:** w panelu kafelka „Zapisz jako szablon” zapamiętuje kafelek z treścią, stylem, akcjami, widocznością i rozmiarem; szablony są w „Dodaj kafelek → Moje szablony” na każdym dashboardzie (wstawienie jednym dotknięciem, usuwanie przyciskiem ✕).
