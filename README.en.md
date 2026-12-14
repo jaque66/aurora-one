@@ -121,6 +121,8 @@ The wizard creates a `/wygaszacz` view (URL: `/<dashboard>/wygaszacz`). Set it a
 
 HACS shows the new version – download it and refresh the dashboard page (an HA restart is only needed when the integration itself changes; HACS tells you). The version is shown in the editor and in the Aurora One panel.
 
+**Test versions (beta)** – bigger changes first go to test releases (e.g. `1.0.4-beta.1`). To get them: HACS → **Aurora One** → **⋮ → Redownload** → enable **Show beta versions** and pick the version. To go back to the stable version, do the same and pick the newest version without “beta”.
+
 ## 🛠️ Troubleshooting
 
 - **No changes after an update** – refresh the page (in the Companion app: pull down or *Refresh* in the menu). Check the version in the dashboard **Settings → About** or in the editor.

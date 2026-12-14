@@ -1,6 +1,19 @@
 # Changelog
 
-Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1).
+Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
+
+## 1.0.4-beta.1 (2026-12-14) – wydanie testowe
+
+- **Szablony kafelków:** w panelu kafelka „Zapisz jako szablon” zapamiętuje kafelek z treścią, stylem, akcjami, widocznością i rozmiarem; szablony są w „Dodaj kafelek → Moje szablony” na każdym dashboardzie (wstawienie jednym dotknięciem, usuwanie przyciskiem ✕).
+- **Kopie zapasowe układu:** każdy zapis układu tworzy kopię poprzedniej wersji (10 ostatnich na dashboard). W panelu Aurora One przycisk „Kopie zapasowe” przy dashboardzie: lista kopii z datą, przywracanie (z potwierdzeniem; bieżący układ trafia przedtem do kopii), eksport układu do pliku JSON i import z pliku.
+- **Nowy kafelek „Sceny i tryby” (grupa Sterowanie):** przyciski scen, skryptów, przycisków i trybów (`input_boolean`); podświetlona ostatnio uruchomiona scena (do 6 godzin), działający skrypt albo włączony tryb; opcjonalne potwierdzenie drugim dotknięciem; własne krótkie nazwy i kolejność przeciąganiem.
+- **Nowy kafelek „Sterowanie klimatem” (grupa Sterowanie):** termostat – przeciągnięcie w lewo / prawo zmienia temperaturę zadaną (co 0,5°), dotknięcie włącza / wyłącza, przytrzymanie otwiera okienko z −/+, trybami, presetami i wentylatorem; kolor paska wg stanu (grzanie / chłodzenie); kompaktowy na telefonie.
+- **Sterowanie światłem – grupy świateł:** dla grupy (`light.*` z listą świateł) okienko po przytrzymaniu pokazuje każde światło z grupy z włącznikiem, jasnością i suwakiem; dotknięcie nazwy otwiera ustawienia tego światła.
+- **Powiadomienia z akcjami:** przy części wpisów szybka akcja – „Wyłącz” (włączone TV, oczyszczacz), „Pauza” (muzyka), „Do bazy” (odkurzacz), „Włącz oczyszczacz” (zła jakość powietrza); każdy wpis można odłożyć na godzinę (na danym urządzeniu).
+- **Przejścia między widokami:** sekcje otwieranego widoku pojawiają się kolejno z delikatnym wysunięciem, a ekran główny wraca płynnie po zamknięciu widoku; w trybie lekkim i przy ograniczonym ruchu animacje są wyłączone.
+- **README:** zrzuty ekranu i animowany GIF (motywy Pulse, Studio, Material You i nowe kafelki – na zmyślonych danych), angielska wersja README (`README.en.md`) z przełącznikiem języka, opis wszystkich kafelków w tabeli rozmiarów (z nowymi kafelkami i ich najmniejszym czytelnym rozmiarem).
+- Kafelek Wstęga domu: ikony kategorii są po prawej stronie wstęgi (pod opisem uwag), a nie dookoła niej; gdy kafelek jest tak mały, że mieści się tylko wstęga, opis znika, a ikony stają dookoła wstęgi. Najmniejszy czytelny rozmiar zmniejszony do 120×120 px.
+- Kafelek pokoju w wyglądzie „Własny” ma własny najmniejszy czytelny rozmiar (170×100 px).
 
 ## 1.0.3 (2026-12-14)
 

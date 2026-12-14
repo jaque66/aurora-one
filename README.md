@@ -120,6 +120,8 @@ Kreator tworzy widok `/wygaszacz` (adres: `/<dashboard>/wygaszacz`). Ustaw go ja
 
 HACS pokaże nową wersję – pobierz ją i odśwież stronę dashboardu (restart HA jest potrzebny tylko wtedy, gdy zmienia się sama integracja; HACS o tym poinformuje). Wersja jest widoczna w edytorze i w panelu Aurora One.
 
+**Wersje testowe (beta)** – większe zmiany najpierw trafiają do wydań testowych (np. `1.0.4-beta.1`). Żeby je dostawać: HACS → **Aurora One** → **⋮ → Pobierz ponownie** → włącz **Pokaż wersje beta** i wybierz wersję. Powrót do wersji stabilnej – tak samo, wybierając najnowszą wersję bez „beta”.
+
 ## 🛠️ Rozwiązywanie problemów
 
 - **Nie widzę zmian po aktualizacji** – odśwież stronę (w aplikacji Companion: przeciągnij w dół albo *Odśwież* w menu). Wersję sprawdzisz w **Ustawienia → Informacje** na dashboardzie lub w edytorze.
