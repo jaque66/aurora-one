@@ -16,9 +16,25 @@
   <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=aurora_one"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Dodaj integrację"></a>
 </p>
 
+<p align="center"><b>🇵🇱 Polski</b> · <a href="README.en.md">🇬🇧 English</a></p>
+
 **Aurora One** to kafelkowy dashboard dla Home Assistanta: jeden ekran z kafelków dla telefonu, tabletu i komputera, trzy motywy (Pulse, Studio, Material You), wbudowany edytor, kreator, który sam układa dashboard z obszarów HA, oraz wygaszacz z animowaną pogodą. Integracja dodaje do paska bocznego panel **Aurora One**, w którym tworzysz dashboardy i nimi zarządzasz – bez YAML-a i bez ręcznego dodawania zasobów Lovelace.
 
-> 🇬🇧 *Aurora One is a tile-based Home Assistant dashboard (phone, tablet, desktop) with three themes, a built-in editor, a setup wizard that builds the dashboard from your HA areas and an animated weather screensaver. **The interface is available in English and Polish** – it follows your Home Assistant profile language and can be switched per device in the dashboard Settings (Language / Język).*
+> 🇬🇧 *Aurora One is a tile-based Home Assistant dashboard (phone, tablet, desktop) with three themes, a built-in editor, a setup wizard that builds the dashboard from your HA areas and an animated weather screensaver. **The interface is available in English and Polish** – it follows your Home Assistant profile language and can be switched per device in the dashboard Settings (Language / Język).* → **[English README](README.en.md)**
+
+---
+
+## 📸 Zrzuty ekranu
+
+<p align="center"><img src="docs/aurora-one.gif" alt="Aurora One – motywy Pulse, Studio i Material You oraz nowe kafelki" width="100%"></p>
+
+| Pulse | Studio | Material You |
+|---|---|---|
+| <img src="docs/screens/pulse.jpg" alt="Motyw Pulse"> | <img src="docs/screens/studio.jpg" alt="Motyw Studio"> | <img src="docs/screens/material-you.jpg" alt="Motyw Material You"> |
+| **Nowe kafelki** – Wstęga domu, sterowanie światłem i klimatem, sceny, pokój „Własny” (część od 1.0.4) | **Sterowanie światłem** – okienko po przytrzymaniu | **Termostat** – okienko po przytrzymaniu (od 1.0.4) |
+| <img src="docs/screens/new-tiles.jpg" alt="Nowe kafelki"> | <img src="docs/screens/light-popup.jpg" alt="Okienko światła"> | <img src="docs/screens/climate-popup.jpg" alt="Okienko termostatu"> |
+
+<sub>Zrzuty wykonane na przykładowych, zmyślonych danych.</sub>
 
 ---
 
@@ -27,9 +43,10 @@
 | | |
 |---|---|
 | 🎨 **Trzy motywy** | **Pulse** – ciemne szkło i zorza (zestawy kolorów), **Studio** – jasne lub ciemne karty, **Material You** – płaskie karty w kolorze akcentu (także z motywu HA). Każde urządzenie może mieć swój motyw. |
-| 🧩 **Kafelki** | ponad 30 typów: baner z żywym domkiem, Pulsem domu lub Wstęgą, zegar, pogoda, pokoje (pojedynczo lub wszystkie), światła, zasłony, termostat, odkurzacz, powietrze, energia, domownicy, encja / przycisk / suwak, alarm, minutniki, media (aktualnie grający odtwarzacz), kamera, powiadomienia, kalendarz, lista zadań, wskaźnik, wykres, szkoła, ceny paliw, Aurora Guard, tekst, **animowane logo**, **Wstęga domu**, **sterowanie światłem** (jasność i kolor gestem), **pokój z własnymi encjami**. Szczegóły w tabeli niżej. |
+| 🧩 **Kafelki** | ponad 30 typów: baner z żywym domkiem, Pulsem domu lub Wstęgą, zegar, pogoda, pokoje (pojedynczo lub wszystkie), światła, zasłony, termostat, odkurzacz, powietrze, energia, domownicy, encja / przycisk / suwak, alarm, minutniki, media (aktualnie grający odtwarzacz), kamera, powiadomienia, kalendarz, lista zadań, wskaźnik, wykres, szkoła, ceny paliw, Aurora Guard, tekst, **animowane logo**, **Wstęga domu**, **sterowanie światłem** (jasność i kolor gestem, grupy świateł od 1.0.4), **sterowanie klimatem** (temperatura gestem, od 1.0.4), **sceny i tryby** (od 1.0.4), **pokój z własnymi encjami**. Szczegóły w tabeli niżej. |
 | 📐 **Swobodny układ** | siatka 48×32 na tablecie i komputerze, 8 kolumn na telefonie; osobny układ dla każdego urządzenia, kopiowanie układu między urządzeniami. |
 | ✏️ **Wbudowany edytor** | przycisk **Edytuj** (administrator): podgląd urządzenia na żywo, przeciąganie i zmiana rozmiaru, strzałki, styl kafelka (tło, ramka, cień, zaokrąglenie, rozmiar treści i nagłówka), akcje dotknięcia i przytrzymania, widoczność dla użytkowników / wg stanu encji, cofanie. Na telefonie edycja na miejscu. |
+| 🗂️ **Szablony i kopie** *(od 1.0.4)* | dowolny kafelek zapiszesz jako **szablon** i wstawisz jednym dotknięciem na każdym dashboardzie; przy każdym zapisie układu powstaje **kopia zapasowa** (10 ostatnich) – przywrócisz ją, wyeksportujesz do pliku albo zaimportujesz w panelu Aurora One. |
 | 🪄 **Kreator** | wybierasz motyw i obszary HA – kreator dobiera pokoje, czujniki, światła, urządzenia i moduły i układa gotowy dashboard z widokiem głównym i wygaszaczem. |
 | 🏠 **Pokoje i widoki** | widok pokoju ze wspólnym szablonem (albo własnym układem dla wybranego pokoju) i gotowe widoki: Pogoda, Szkoła, Kalendarz, Klimat, Powietrze, Multimedia, Energia, Ogrzewanie, Baterie, Serwer, Zasłony i bramy, Zadania, Historia dnia, Formuła 1, Odkurzacz, Aurora Guard – każdy da się przebudować z kafelków, a wybrane sekcje wstawić na ekran główny. |
 | 🌧️ **Wygaszacz** | osobny widok `/wygaszacz` z kafelków i pełnoekranową animacją pogody: deszcz i śnieg w warstwach głębi, chmury, słońce, gwiazdy i księżyc, mgła, wiatr, grad, burza. |
@@ -91,6 +108,8 @@ Karta bez konfiguracji pokaże administratorowi ekran startowy z **Kreatorem** i
 - Lista u góry przełącza **ekran główny**, **pokoje** (wspólny szablon albo własny układ pokoju), **gotowe widoki**, **własne widoki** i **wygaszacz**.
 - Kafelek zaznaczasz dotknięciem; **ponowne dotknięcie albo Esc** odznacza. Przeciągasz go, rozmiar zmieniasz uchwytami albo strzałkami. Edytor pilnuje najmniejszego czytelnego rozmiaru.
 - Zmiany zapisuje **Zapisz**; **Odrzuć zmiany** przywraca stan sprzed edycji, **Domyślny** – układ domyślny.
+- *(od 1.0.4)* **Zapisz jako szablon** (w panelu kafelka) zapamiętuje kafelek z treścią, stylem, akcjami i rozmiarem; wstawisz go z **Dodaj kafelek → Moje szablony** na każdym dashboardzie.
+- *(od 1.0.4)* **Kopie zapasowe** – każdy zapis układu tworzy kopię poprzedniej wersji (10 ostatnich). W panelu **Aurora One → Kopie zapasowe** przywrócisz wybraną wersję, wyeksportujesz układ do pliku albo zaimportujesz go z pliku.
 - Na telefonie wolne miejsca domykają się automatycznie, na tablecie i komputerze – przyciskiem **Domknij luki teraz**.
 
 ## 🌙 Wygaszacz
@@ -134,7 +153,9 @@ Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Tr
 | Pokój – własny | Tylko nazwa pomieszczenia i wybrane encje (podpowiadane z obszaru HA) – każda w wybranym miejscu: przy nazwie, duża wartość, obok dużej albo rząd na dole; czujnik obecności jako „ktoś jest / pusto”. | 170×100 px | 4×4 | 8×5 | 8×4 |
 | Pokoje (wszystkie) | Wszystkie pokoje w jednej siatce dopasowanej do szerokości kafelka. | 300×130 px | 7×5 | 13×6 | 13×5 |
 | Światła | Lista świateł z przełącznikami i przyciskiem „Zgaś wszystkie”. | 240×170 px | 6×7 | 11×8 | 11×6 |
-| Sterowanie światłem | Jedno światło: przeciągnięcie w lewo / prawo zmienia jasność (albo barwę w trybie koloru – ikona na końcu paska), dotknięcie włącza / wyłącza, przytrzymanie otwiera okienko z jasnością, barwą bieli, kolorem i efektami. | 120×60 px | 3×3 | 6×3 | 6×3 |
+| Sterowanie światłem | Jedno światło: przeciągnięcie w lewo / prawo zmienia jasność (albo barwę w trybie koloru – ikona na końcu paska), dotknięcie włącza / wyłącza, przytrzymanie otwiera okienko z jasnością, barwą bieli, kolorem i efektami; dla grupy świateł okienko pokazuje też każde światło z grupy osobno (od 1.0.4). | 120×60 px | 3×3 | 6×3 | 6×3 |
+| Sterowanie klimatem *(od 1.0.4)* | Termostat: przeciągnięcie w lewo / prawo zmienia temperaturę zadaną (co 0,5°), dotknięcie włącza / wyłącza, przytrzymanie otwiera okienko z −/+, trybami, presetami i wentylatorem. | 140×60 px | 4×3 | 7×3 | 7×3 |
+| Sceny i tryby *(od 1.0.4)* | Przyciski scen, skryptów i trybów (np. Wieczór, Film, Wyjście z domu); podświetlona ostatnio uruchomiona scena lub włączony tryb, opcjonalne potwierdzenie drugim dotknięciem. | 140×64 px | 4×3 | 7×4 | 7×3 |
 | Zasłony i bramy | Zasłony, rolety i bramy z otwieraniem / zamykaniem. | 200×120 px | 5×5 | 9×6 | 9×5 |
 | Termostat | Temperatura zadana i bieżąca z przyciskami +/−. | 170×150 px | 4×6 | 8×7 | 8×5 |
 | Odkurzacz | Stan robota sprzątającego, bateria i start / powrót do bazy. | 220×76 px | 5×4 | 10×4 | 10×3 |
@@ -148,7 +169,7 @@ Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Tr
 | Minutniki | Aktywne minutniki z czasem do końca. | 180×90 px | 5×4 | 8×5 | 8×4 |
 | Media | Odtwarzacz z okładką i sterowaniem; w trybie automatycznym pokazuje to, co gra (także telewizory i dekodery z uruchomioną aplikacją). | 220×76 px | 5×4 | 10×4 | 10×3 |
 | Kamera | Obraz z kamery. | 160×100 px | 4×4 | 7×5 | 7×4 |
-| Powiadomienia | Powiadomienia i ostrzeżenia w zakładkach (alarmy, informacje, szkoła…). | 240×180 px | 6×7 | 11×8 | 11×6 |
+| Powiadomienia | Powiadomienia i ostrzeżenia w zakładkach (alarmy, informacje, szkoła…); od 1.0.4 przy części wpisów szybka akcja (np. „Wyłącz” TV, „Pauza”, „Do bazy”), a każdy wpis można odłożyć na godzinę. | 240×180 px | 6×7 | 11×8 | 11×6 |
 | Kalendarz | Tydzień z wydarzeniami z wybranych kalendarzy (te same kalendarze w widoku Kalendarz). | 250×170 px | 6×7 | 11×8 | 11×6 |
 | Lista zadań | Lista zadań z odhaczaniem. | 180×120 px | 5×5 | 8×6 | 8×5 |
 | Wskaźnik | Wartość encji jako wskaźnik (gauge). | 130×120 px | 4×5 | 6×6 | 6×5 |

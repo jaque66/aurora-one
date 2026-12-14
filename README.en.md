@@ -1,0 +1,254 @@
+<p align="center">
+  <img src="docs/banner.png" alt="Aurora One – one dashboard in three themes: Pulse, Studio and Material You" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://hacs.xyz/docs/faq/custom_repositories"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge" alt="HACS Custom"></a>
+  <a href="https://github.com/jaque66/aurora-one/releases"><img src="https://img.shields.io/github/v/release/jaque66/aurora-one?style=for-the-badge&color=7aa8ff" alt="Release"></a>
+  <img src="https://img.shields.io/badge/Home%20Assistant-2024.7%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.7+">
+  <a href="https://github.com/jaque66/aurora-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/jaque66/aurora-one/validate.yml?style=for-the-badge&label=validation" alt="Validation"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/jaque66/aurora-one?style=for-the-badge&color=5ee7c8" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/language-English%20%7C%20polski-b48cff?style=for-the-badge" alt="Language: English, Polish">
+</p>
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=jaque66&repository=aurora-one&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in HACS"></a>
+  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=aurora_one"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Add integration"></a>
+</p>
+
+<p align="center"><a href="README.md">🇵🇱 Polski</a> · <b>🇬🇧 English</b></p>
+
+**Aurora One** is a tile-based dashboard for Home Assistant: one tile screen for phone, tablet and desktop, three themes (Pulse, Studio, Material You), a built-in editor, a wizard that lays out the dashboard from your HA areas, and a screensaver with animated weather. The integration adds an **Aurora One** panel to the sidebar where you create and manage dashboards – no YAML and no manual Lovelace resources.
+
+The interface is available in **English and Polish** – it follows the language of your Home Assistant profile and can be switched per device in the dashboard **Settings → Language / Język**.
+
+---
+
+## 📸 Screenshots
+
+<p align="center"><img src="docs/aurora-one.gif" alt="Aurora One – Pulse, Studio and Material You themes and the new tiles" width="100%"></p>
+
+| Pulse | Studio | Material You |
+|---|---|---|
+| <img src="docs/screens/pulse.jpg" alt="Pulse theme"> | <img src="docs/screens/studio.jpg" alt="Studio theme"> | <img src="docs/screens/material-you.jpg" alt="Material You theme"> |
+| **New tiles** – Home ribbon, light and climate control, scenes, custom room (partly from 1.0.4) | **Light control** – press-and-hold popup | **Thermostat** – press-and-hold popup (from 1.0.4) |
+| <img src="docs/screens/new-tiles.jpg" alt="New tiles"> | <img src="docs/screens/light-popup.jpg" alt="Light popup"> | <img src="docs/screens/climate-popup.jpg" alt="Thermostat popup"> |
+
+<sub>Screenshots taken on sample, made-up data (shown with the Polish interface).</sub>
+
+---
+
+## ✨ Features
+
+| | |
+|---|---|
+| 🎨 **Three themes** | **Pulse** – dark glass and aurora (color sets), **Studio** – light or dark cards, **Material You** – flat cards in the accent color (also from the HA theme). Every device can have its own theme. |
+| 🧩 **Tiles** | 30+ types: banner with live house, Home pulse or Home ribbon, clock, weather, rooms (single or all), lights, covers, thermostat, vacuum, air, energy, people, entity / button / slider, alarm, timers, media (now playing), camera, notifications, calendar, to-do list, gauge, graph, school, fuel prices, Aurora Guard, text, **animated logo**, **Home ribbon**, **light control** (brightness and color by swiping, light groups from 1.0.4), **climate control** (temperature by swiping, from 1.0.4), **scenes & modes** (from 1.0.4), **room with your own entities**. Details in the table below. |
+| 📐 **Free layout** | 48×32 grid on tablet and desktop, 8 columns on phone; a separate layout per device, copying layouts between devices. |
+| ✏️ **Built-in editor** | **Edit** button (admins): live device preview, drag and resize, arrows, tile style (background, border, shadow, radius, content and header size, icons), tap and hold actions, visibility per user / entity state, undo. Every tile setting can differ per device. In-place editing on the phone. |
+| 🗂️ **Templates & backups** *(from 1.0.4)* | save any tile as a **template** and insert it with one tap on every dashboard; every layout save creates a **backup** (last 10) – restore it, export it to a file or import it in the Aurora One panel. |
+| 🪄 **Wizard** | pick a theme and HA areas – the wizard selects rooms, sensors, lights, devices and modules and builds a ready dashboard with a home screen and a screensaver. |
+| 🏠 **Rooms & views** | room view with a shared template (or an own layout for a chosen room) and ready views: Weather, School, Calendar, Climate, Air, Multimedia, Energy, Heating, Batteries, Server, Covers & gates, Tasks, Day history, Formula 1, Vacuum, Aurora Guard – each can be rebuilt from tiles, and chosen sections placed on the home screen. The Weather view can use its own weather entity and warnings sensor. |
+| 🌧️ **Screensaver** | a separate `/wygaszacz` view made of tiles with a full-screen weather animation: rain and snow in depth layers, clouds, sun, stars and moon, fog, wind, hail, storm – following the weather entity you choose. |
+| 🌍 **Language** | English and Polish – automatically from the HA user profile, switchable in Settings on each device. |
+| ⚡ **Lightweight** | only changed tiles are refreshed, animations run on the GPU (CSS) and are disabled with reduced motion or in lite mode, the card file is served compressed. |
+
+---
+
+## 📦 Installation
+
+### HACS (recommended)
+
+1. Click **Open in HACS** above – or in HACS: **⋮ → Custom repositories**, enter `https://github.com/jaque66/aurora-one`, type **Integration**, **Add**.
+2. Search for **Aurora One** and click **Download**.
+3. **Restart Home Assistant.**
+4. **Settings → Devices & services → Add integration → Aurora One** (or the **Add integration** button above).
+
+### Manual
+
+1. Download the latest [release](https://github.com/jaque66/aurora-one/releases) and copy `custom_components/aurora_one` into your HA config folder (`config/custom_components/aurora_one`).
+2. Restart Home Assistant and add the **Aurora One** integration as above.
+
+> The card is loaded by the integration – **do not** add a Lovelace resource manually.
+
+---
+
+## 🚀 First run
+
+1. Open **Aurora One** in the sidebar (visible to administrators).
+2. Click **New dashboard** and enter a name, a URL (e.g. `aurora-home`), an icon and whether the dashboard should be in the sidebar and admin-only.
+3. Choose how to start:
+   - **Wizard** – pick a theme and HA areas; in the next steps you adjust rooms, home and modules, and at the end the wizard saves the dashboard,
+   - **Free mode** – an empty grid and straight into the editor (the first working weather entity is set automatically),
+   - **Copy** – a copy of an existing Aurora One dashboard together with its layout.
+4. Done – the dashboard opens automatically. The Aurora One panel lists your dashboards with **Open**, **Edit**, **Copy**, **Backups** (from 1.0.4) and **Delete**.
+
+<details>
+<summary>Card in a regular dashboard (without the panel)</summary>
+
+You can also add the **Aurora One** card to any dashboard, ideally in a **Panel** view:
+
+```yaml
+views:
+  - title: Home
+    path: home
+    type: panel
+    cards:
+      - type: custom:aurora-one-card
+```
+
+Without configuration the card shows administrators a start screen with **Wizard** and **Free mode**. The add-card dialog shows a short instruction instead of a preview – save the card and leave edit mode.
+</details>
+
+---
+
+## ✏️ Editing
+
+- **Edit** in the dashboard bar (admins only) opens the editor: the chosen device preview (Phone / Tablet / Desktop) on the left, the tile panel and catalog on the right.
+- The list at the top switches between the **home screen**, **rooms** (shared template or an own room layout), **ready views**, **custom views** and the **screensaver**.
+- Tap a tile to select it; **tap again or press Esc** to deselect. Drag it, resize it with the handles or the arrows. The editor keeps the smallest readable size.
+- Tile settings (Content, Style, Actions, Visibility) can be set **only for the edited device** or for all devices.
+- **Save** stores the changes; **Discard changes** restores the state before editing, **Default** – the default layout.
+- *(from 1.0.4)* **Save as template** (in the tile panel) keeps the tile with its content, style, actions and size; insert it from **Add tile → My templates** on any dashboard.
+- *(from 1.0.4)* **Backups** – every layout save keeps a copy of the previous version (last 10). In **Aurora One → Backups** you restore a version, export the layout to a file or import it from a file.
+- On the phone free space closes automatically (bigger tiles push the ones below down); on tablet and desktop use **Close gaps now**.
+
+## 🌙 Screensaver
+
+The wizard creates a `/wygaszacz` view (URL: `/<dashboard>/wygaszacz`). Set it as the screensaver in your kiosk app (e.g. Fully Kiosk Browser) or switch to it with an automation (e.g. *browser_mod*). Tapping the screen returns to the home view. Edit the screensaver layout in the editor (view list → **Screensaver**); there you also enable the **background weather animation** and choose its weather entity.
+
+## 🔄 Updating
+
+HACS shows the new version – download it and refresh the dashboard page (an HA restart is only needed when the integration itself changes; HACS tells you). The version is shown in the editor and in the Aurora One panel.
+
+## 🛠️ Troubleshooting
+
+- **No changes after an update** – refresh the page (in the Companion app: pull down or *Refresh* in the menu). Check the version in the dashboard **Settings → About** or in the editor.
+- **No Aurora One panel** – only administrators see it; check that the integration is added under *Devices & services*.
+- **A tile says “Choose … in the editor”** – the tile has no entity yet; select it in the editor and pick one on the *Content* tab.
+
+---
+
+## 📏 Tiles – description and smallest readable size
+
+<details>
+<summary>Tile table</summary>
+
+The editor does not let you shrink a tile below this size, and its *Content* tab shows the minimum in grid cells of the current device. Cells for typical screens: phone 390 px (8 columns), tablet 1280×800, desktop with content at 1280 px (48×32 grid).
+
+| Tile | Description | Smallest (px) | Phone | Tablet | Desktop |
+|---|---|---|---|---|---|
+| Banner | Greeting with clock and date, weather with forecast and animation (any `weather.*` entity), live house / Home pulse / Home ribbon, light / dark switch. | 420×110 px | 8×5 | 18×5 | 18×4 |
+| Home pulse | Home health ring (issues, air, lights, comfort) with a percentage and the list of issues; tap for details. | 170×160 px | 4×7 | 8×8 | 8×6 |
+| Home ribbon | Ring of intertwined threads in the colors of the home status with the health percentage, now and then turning into a status sign; issues and category icons on the right, on a small tile only the icons around the ribbon. | 120×120 px | 3×5 | 6×6 | 6×5 |
+| Clock | Time and date, optionally with the current weather. | 140×80 px | 4×4 | 7×4 | 7×3 |
+| Clock & live house | Clock with greeting next to the live house (windows = lights, smoke = heating). | 220×100 px | 5×4 | 10×5 | 10×4 |
+| Weather | Weather from the chosen entity: condition, temperature, humidity, animation and hourly or daily forecast. | 150×80 px | 4×4 | 7×4 | 7×3 |
+| Live house | Animated house showing the home state (lights in windows, heating, alarms). | 90×80 px | 3×4 | 5×4 | 5×3 |
+| Alerts | Active home alarms and warnings; when all is well – “No alarms or warnings”. | 220×56 px | 5×3 | 10×3 | 10×3 |
+| Text | Any text or Home Assistant template. | 120×50 px | 3×3 | 6×3 | 6×2 |
+| Logo | Animated text (your own) – several animations, also for the screensaver. | 120×44 px | 3×3 | 6×3 | 6×2 |
+| Room – tiled | Room with temperature, humidity, presence, lights, climate, media and covers (selectable); tap opens the room view. | 170×100 px | 4×4 | 8×5 | 8×4 |
+| Room – classic | Room in a horizontal layout: icon, name with presence and lights, temperature on the right. | 190×70 px | 5×3 | 9×4 | 9×3 |
+| Room – modern | Room in a vertical layout: icon and temperature at the top, name and state at the bottom. | 170×120 px | 4×5 | 8×6 | 8×5 |
+| Room – custom | Only the room name and the entities you choose (suggested from the HA area) – each in its place: next to the name, large value, next to the large one or bottom row; a presence sensor shows as “someone home / empty”. | 170×100 px | 4×4 | 8×5 | 8×4 |
+| Rooms (all) | All rooms in one grid that adapts to the tile width. | 300×130 px | 7×5 | 13×6 | 13×5 |
+| Lights | List of lights with switches and a “Turn all off” button. | 240×170 px | 6×7 | 11×8 | 11×6 |
+| Light control | One light: drag left / right to change brightness (or hue in color mode – icon at the end of the bar), tap to toggle, press and hold for a popup with brightness, white temperature, color and effects; for a light group the popup also lists every light of the group (from 1.0.4). | 120×60 px | 3×3 | 6×3 | 6×3 |
+| Climate control *(from 1.0.4)* | Thermostat: drag left / right to change the target temperature (0.5° steps), tap to turn on / off, press and hold for a popup with −/+, modes, presets and fan. | 140×60 px | 4×3 | 7×3 | 7×3 |
+| Scenes & modes *(from 1.0.4)* | Buttons for scenes, scripts and modes (e.g. Evening, Movie, Leaving home); the last activated scene or an enabled mode is highlighted, optional confirmation with a second tap. | 140×64 px | 4×3 | 7×4 | 7×3 |
+| Covers & gates | Curtains, blinds and gates with open / close. | 200×120 px | 5×5 | 9×6 | 9×5 |
+| Thermostat | Target and current temperature with +/− buttons. | 170×150 px | 4×6 | 8×7 | 8×5 |
+| Vacuum | Robot vacuum state, battery and start / return to dock. | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Air | Air quality (PM2.5) and purifier control. | 200×110 px | 5×5 | 9×5 | 9×4 |
+| Energy | Energy flow: PV production, home consumption, grid and battery. | 200×120 px | 5×5 | 9×6 | 9×5 |
+| People | Household members with presence (home / away). | 200×110 px | 5×5 | 9×5 | 9×4 |
+| Entity | Any entity with its state; toggleable ones switch on tap. | 130×56 px | 4×3 | 6×3 | 6×3 |
+| Button | Entity as a button (toggle, run a script or scene). | 130×56 px | 4×3 | 6×3 | 6×3 |
+| Slider | Slider for a light, cover, volume, fan or number. | 160×64 px | 4×3 | 7×4 | 7×3 |
+| Alarm | Alarm panel with arming and disarming. | 180×110 px | 5×5 | 8×5 | 8×4 |
+| Timers | Active timers with the time left. | 180×90 px | 5×4 | 8×5 | 8×4 |
+| Media | Player with artwork and controls; in automatic mode shows what is playing (also TVs and set-top boxes with a running app). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Camera | Camera image. | 160×100 px | 4×4 | 7×5 | 7×4 |
+| Notifications | Notifications and warnings in tabs (alarms, info, school…); from 1.0.4 some entries have a quick action (e.g. TV “Turn off”, “Pause”, “Dock”) and every entry can be snoozed for an hour. | 240×180 px | 6×7 | 11×8 | 11×6 |
+| Calendar | Week with events from the chosen calendars (the same calendars in the Calendar view). | 250×170 px | 6×7 | 11×8 | 11×6 |
+| To-do list | To-do list with check-off. | 180×120 px | 5×5 | 8×6 | 8×5 |
+| Gauge | Entity value as a gauge. | 130×120 px | 4×5 | 6×6 | 6×5 |
+| Graph | History graph of an entity. | 180×100 px | 5×4 | 8×5 | 8×4 |
+| School | Timetable, grades and tests (eduVULCAN, Poland). | 240×150 px | 6×6 | 11×7 | 11×5 |
+| Fuel prices | Fuel prices from sensors (today and change since yesterday). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Aurora Guard | Children's phones: presence, battery and app blocking. | 220×120 px | 5×5 | 10×6 | 10×5 |
+
+</details>
+
+<details>
+<summary>View and room sections</summary>
+
+Section tiles measure their content live: the minimum is the narrowest width without overflowing content and the content height at 75% scale (at most 260 px – longer lists scroll). When a tile is lower than its content, the content shrinks to 75%, then scrolls. Example values:
+
+| View | Section | Min. px | Tablet | Desktop | Phone |
+|---|---|---|---|---|---|
+| Weather | Weather now | 220×260 | 10×12 | 10×9 | 5×10 |
+| Weather | Next hours | 220×110 | 10×5 | 10×4 | 5×5 |
+| Weather | Daily forecast | 220×139 | 10×7 | 10×5 | 5×6 |
+| Weather | Sun | 220×100 | 10×5 | 10×4 | 5×4 |
+| School | Student & tabs | 760×116 | 32×6 | 32×4 | 8×5 |
+| School | Average & grades | 220×260 | 10×12 | 10×9 | 5×10 |
+| School | Next lessons | 220×120 | 10×6 | 10×5 | 5×5 |
+| School | Next test | 220×66 | 10×4 | 10×3 | 5×3 |
+| Calendar | List / month | 220×138 | 10×7 | 10×5 | 5×6 |
+| Calendar | Next event | 220×89 | 10×5 | 10×4 | 5×4 |
+| Calendar | Events | 220×146 | 10×7 | 10×5 | 5×6 |
+| Climate | Room (each room separately) | 220×106 | 10×5 | 10×4 | 5×5 |
+| Air | Air quality | 220×216 | 10×10 | 10×7 | 5×9 |
+| Air | Purifier | 220×134 | 10×6 | 10×5 | 5×6 |
+| Air | PM2.5 · 24 h | 220×90 | 10×5 | 10×4 | 5×4 |
+| Air | Filter | 220×71 | 10×4 | 10×3 | 5×3 |
+| Multimedia | Device lock | 220×192 | 10×9 | 10×7 | 5×8 |
+| Multimedia | On | 220×69 | 10×4 | 10×3 | 5×3 |
+| Multimedia | Other | 220×260 | 10×12 | 10×9 | 5×10 |
+| Multimedia | Home on TV | 220×260 | 10×12 | 10×9 | 5×10 |
+| Multimedia | Radio | 220×56 | 10×3 | 10×3 | 5×3 |
+| Energy | Energy flow | 220×177 | 10×8 | 10×6 | 5×7 |
+| Heating | Thermostats | 220×84 | 10×4 | 10×3 | 5×4 |
+| Batteries | Battery summary | 220×77 | 10×4 | 10×3 | 5×4 |
+| Batteries | Battery list | 220×260 | 10×12 | 10×9 | 5×10 |
+| Server | Server state (each separately) | 220×86 | 10×5 | 10×3 | 5×4 |
+| Server | VMs & containers | 220×260 | 10×12 | 10×9 | 5×10 |
+| Server | Disks | 220×260 | 10×12 | 10×9 | 5×10 |
+| Covers & gates | Covers & gates | 220×84 | 10×4 | 10×3 | 5×4 |
+| Tasks | Lists (tabs) | 760×40 | 32×3 | 32×2 | 8×2 |
+| Tasks | Progress | 220×83 | 10×4 | 10×3 | 5×4 |
+| Tasks | Tasks | 220×69 | 10×4 | 10×3 | 5×3 |
+| Day history | Day history | 220×260 | 10×12 | 10×9 | 5×10 |
+| Formula 1 | Tabs | 220×77 | 10×4 | 10×3 | 5×4 |
+| Formula 1 | Next race | 220×161 | 10×8 | 10×6 | 5×7 |
+| Formula 1 | Driver standings | 220×195 | 10×9 | 10×7 | 5×8 |
+| Formula 1 | Team standings | 220×253 | 10×11 | 10×9 | 5×10 |
+| Formula 1 | Last race | 220×260 | 10×12 | 10×9 | 5×10 |
+| Vacuum | Controls | 220×111 | 10×6 | 10×4 | 5×5 |
+| Vacuum | Camera | 220×103 | 10×5 | 10×4 | 5×5 |
+| Vacuum | Cleaning mode | 220×178 | 10×8 | 10×6 | 5×7 |
+| Vacuum | Suction power | 220×148 | 10×7 | 10×5 | 5×6 |
+| Vacuum | Water amount | 220×148 | 10×7 | 10×5 | 5×6 |
+| Vacuum | Number of passes | 220×148 | 10×7 | 10×5 | 5×6 |
+| Vacuum | Room cleaning | 220×260 | 10×12 | 10×9 | 5×10 |
+| Vacuum | Consumables | 220×209 | 10×10 | 10×7 | 5×8 |
+| Aurora Guard | Children's phones | 220×142 | 10×7 | 10×5 | 5×6 |
+| Room (room tiles) | Room state | 220×101 | 10×5 | 10×4 | 5×5 |
+| Room (room tiles) | Thermostat | (no data in the test) | – | – | – |
+| Room (room tiles) | Automations | 220×117 | 10×6 | 10×4 | 5×5 |
+| Room (room tiles) | Room panel | 220×103 | 10×5 | 10×4 | 5×5 |
+| Room (room tiles) | Devices | 220×215 | 10×10 | 10×7 | 5×9 |
+| Room (room tiles) | Covers & gates | (no data in the test) | – | – | – |
+| Room (room tiles) | Washing machine | (no data in the test) | – | – | – |
+| Room (room tiles) | Multimedia | 220×105 | 10×5 | 10×4 | 5×5 |
+| Room (room tiles) | Energy | (no data in the test) | – | – | – |
+| Room (room tiles) | Temperature · 24 h | 220×90 | 10×5 | 10×4 | 5×4 |
+| Room (room tiles) | Humidity · 24 h | 220×90 | 10×5 | 10×4 | 5×4 |
+
+</details>
+
+---
+
+<p align="center"><sub>Aurora One · <a href="LICENSE">MIT</a> license · English and Polish interface · issues and ideas: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>
