@@ -27,7 +27,7 @@
 | | |
 |---|---|
 | 🎨 **Trzy motywy** | **Pulse** – ciemne szkło i zorza (zestawy kolorów), **Studio** – jasne lub ciemne karty, **Material You** – płaskie karty w kolorze akcentu (także z motywu HA). Każde urządzenie może mieć swój motyw. |
-| 🧩 **Kafelki** | ponad 30 typów: baner z żywym domkiem lub Pulsem domu, zegar, pogoda, pokoje (pojedynczo lub wszystkie), światła, zasłony, termostat, odkurzacz, powietrze, energia, domownicy, encja / przycisk / suwak, alarm, minutniki, media (aktualnie grający odtwarzacz), kamera, powiadomienia, kalendarz, lista zadań, wskaźnik, wykres, szkoła, ceny paliw, Aurora Guard, tekst, **animowane logo**. |
+| 🧩 **Kafelki** | ponad 30 typów: baner z żywym domkiem, Pulsem domu lub Wstęgą, zegar, pogoda, pokoje (pojedynczo lub wszystkie), światła, zasłony, termostat, odkurzacz, powietrze, energia, domownicy, encja / przycisk / suwak, alarm, minutniki, media (aktualnie grający odtwarzacz), kamera, powiadomienia, kalendarz, lista zadań, wskaźnik, wykres, szkoła, ceny paliw, Aurora Guard, tekst, **animowane logo**, **Wstęga domu**, **sterowanie światłem** (jasność i kolor gestem), **pokój z własnymi encjami**. Szczegóły w tabeli niżej. |
 | 📐 **Swobodny układ** | siatka 48×32 na tablecie i komputerze, 8 kolumn na telefonie; osobny układ dla każdego urządzenia, kopiowanie układu między urządzeniami. |
 | ✏️ **Wbudowany edytor** | przycisk **Edytuj** (administrator): podgląd urządzenia na żywo, przeciąganie i zmiana rozmiaru, strzałki, styl kafelka (tło, ramka, cień, zaokrąglenie, rozmiar treści i nagłówka), akcje dotknięcia i przytrzymania, widoczność dla użytkowników / wg stanu encji, cofanie. Na telefonie edycja na miejscu. |
 | 🪄 **Kreator** | wybierasz motyw i obszary HA – kreator dobiera pokoje, czujniki, światła, urządzenia i moduły i układa gotowy dashboard z widokiem głównym i wygaszaczem. |
@@ -109,50 +109,53 @@ HACS pokaże nową wersję – pobierz ją i odśwież stronę dashboardu (resta
 
 ---
 
-## 📏 Najmniejszy czytelny rozmiar kafelków
+## 📏 Kafelki – opis i najmniejszy czytelny rozmiar
 
 <details>
 <summary>Tabela kafelków</summary>
 
 Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Treść* pokazuje minimum w kratkach bieżącego urządzenia. Kratki dla typowych ekranów: telefon 390 px (8 kolumn), tablet 1280×800, komputer z treścią na 1280 px (siatka 48×32).
 
-| Kafelek | Najmniej (px) | Telefon | Tablet | Komputer |
-|---|---|---|---|---|
-| Baner | 420×110 px | 8×5 | 18×5 | 18×4 |
-| Puls domu | 170×160 px | 4×7 | 8×8 | 8×6 |
-| Zegar | 140×80 px | 4×4 | 7×4 | 7×3 |
-| Zegar i żywy domek | 220×100 px | 5×4 | 10×5 | 10×4 |
-| Pogoda | 150×80 px | 4×4 | 7×4 | 7×3 |
-| Żywy domek | 90×80 px | 3×4 | 5×4 | 5×3 |
-| Alarmy | 220×56 px | 5×3 | 10×3 | 10×3 |
-| Tekst | 120×50 px | 3×3 | 6×3 | 6×2 |
-| Logo | 120×44 px | 3×3 | 6×3 | 6×2 |
-| Pokój – kafelkowy | 170×100 px | 4×4 | 8×5 | 8×4 |
-| Pokój – klasyczny | 190×70 px | 5×3 | 9×4 | 9×3 |
-| Pokój – nowoczesny | 170×120 px | 4×5 | 8×6 | 8×5 |
-| Pokoje (wszystkie) | 300×130 px | 7×5 | 13×6 | 13×5 |
-| Światła | 240×170 px | 6×7 | 11×8 | 11×6 |
-| Zasłony i bramy | 200×120 px | 5×5 | 9×6 | 9×5 |
-| Termostat | 170×150 px | 4×6 | 8×7 | 8×5 |
-| Odkurzacz | 220×76 px | 5×4 | 10×4 | 10×3 |
-| Powietrze | 200×110 px | 5×5 | 9×5 | 9×4 |
-| Energia | 200×120 px | 5×5 | 9×6 | 9×5 |
-| Domownicy | 200×110 px | 5×5 | 9×5 | 9×4 |
-| Encja | 130×56 px | 4×3 | 6×3 | 6×3 |
-| Przycisk | 130×56 px | 4×3 | 6×3 | 6×3 |
-| Suwak | 160×64 px | 4×3 | 7×4 | 7×3 |
-| Alarm | 180×110 px | 5×5 | 8×5 | 8×4 |
-| Minutniki | 180×90 px | 5×4 | 8×5 | 8×4 |
-| Media | 220×76 px | 5×4 | 10×4 | 10×3 |
-| Kamera | 160×100 px | 4×4 | 7×5 | 7×4 |
-| Powiadomienia | 240×180 px | 6×7 | 11×8 | 11×6 |
-| Kalendarz | 250×170 px | 6×7 | 11×8 | 11×6 |
-| Lista zadań | 180×120 px | 5×5 | 8×6 | 8×5 |
-| Wskaźnik | 130×120 px | 4×5 | 6×6 | 6×5 |
-| Wykres | 180×100 px | 5×4 | 8×5 | 8×4 |
-| Szkoła | 240×150 px | 6×6 | 11×7 | 11×5 |
-| Paliwa | 220×76 px | 5×4 | 10×4 | 10×3 |
-| Aurora Guard | 220×120 px | 5×5 | 10×6 | 10×5 |
+| Kafelek | Opis | Najmniej (px) | Telefon | Tablet | Komputer |
+|---|---|---|---|---|---|
+| Baner | Powitanie z zegarem i datą, pogoda z prognozą i animacją (dowolna encja `weather.*`), żywy domek / Puls domu / Wstęga domu, przełącznik jasny / ciemny. | 420×110 px | 8×5 | 18×5 | 18×4 |
+| Puls domu | Pierścień zdrowia domu (uwagi, powietrze, światła, komfort) z procentem i listą uwag; dotknięcie otwiera szczegóły. | 170×160 px | 4×7 | 8×8 | 8×6 |
+| Wstęga domu | Pierścień splecionych nitek w kolorach stanu domu z procentem zdrowia, co jakiś czas zamienia się w znak statusu; obok opis uwag i ikony kategorii, a na małym kafelku same ikony dookoła wstęgi. | 120×120 px | 3×5 | 6×6 | 6×5 |
+| Zegar | Godzina i data, opcjonalnie z bieżącą pogodą. | 140×80 px | 4×4 | 7×4 | 7×3 |
+| Zegar i żywy domek | Zegar z powitaniem obok żywego domku (okna = światła, dym = ogrzewanie). | 220×100 px | 5×4 | 10×5 | 10×4 |
+| Pogoda | Pogoda z wybranej encji: stan, temperatura, wilgotność, animacja i prognoza godzinowa lub dzienna. | 150×80 px | 4×4 | 7×4 | 7×3 |
+| Żywy domek | Animowany domek pokazujący stan domu (światła w oknach, ogrzewanie, alarmy). | 90×80 px | 3×4 | 5×4 | 5×3 |
+| Alarmy | Lista aktywnych alarmów i ostrzeżeń domu; gdy nic się nie dzieje – „Brak alarmów i ostrzeżeń”. | 220×56 px | 5×3 | 10×3 | 10×3 |
+| Tekst | Dowolny tekst lub szablon Home Assistanta. | 120×50 px | 3×3 | 6×3 | 6×2 |
+| Logo | Animowany napis (własny tekst) – kilka animacji do wyboru, także na wygaszacz. | 120×44 px | 3×3 | 6×3 | 6×2 |
+| Pokój – kafelkowy | Pokój z temperaturą, wilgotnością, obecnością, światłami, klimatem, mediami i zasłonami (do wyboru); dotknięcie otwiera widok pokoju. | 170×100 px | 4×4 | 8×5 | 8×4 |
+| Pokój – klasyczny | Pokój w układzie poziomym: ikona, nazwa z obecnością i światłami, temperatura po prawej. | 190×70 px | 5×3 | 9×4 | 9×3 |
+| Pokój – nowoczesny | Pokój w układzie pionowym: ikona i temperatura u góry, nazwa i stan na dole. | 170×120 px | 4×5 | 8×6 | 8×5 |
+| Pokój – własny | Tylko nazwa pomieszczenia i wybrane encje (podpowiadane z obszaru HA) – każda w wybranym miejscu: przy nazwie, duża wartość, obok dużej albo rząd na dole; czujnik obecności jako „ktoś jest / pusto”. | 170×100 px | 4×4 | 8×5 | 8×4 |
+| Pokoje (wszystkie) | Wszystkie pokoje w jednej siatce dopasowanej do szerokości kafelka. | 300×130 px | 7×5 | 13×6 | 13×5 |
+| Światła | Lista świateł z przełącznikami i przyciskiem „Zgaś wszystkie”. | 240×170 px | 6×7 | 11×8 | 11×6 |
+| Sterowanie światłem | Jedno światło: przeciągnięcie w lewo / prawo zmienia jasność (albo barwę w trybie koloru – ikona na końcu paska), dotknięcie włącza / wyłącza, przytrzymanie otwiera okienko z jasnością, barwą bieli, kolorem i efektami. | 120×60 px | 3×3 | 6×3 | 6×3 |
+| Zasłony i bramy | Zasłony, rolety i bramy z otwieraniem / zamykaniem. | 200×120 px | 5×5 | 9×6 | 9×5 |
+| Termostat | Temperatura zadana i bieżąca z przyciskami +/−. | 170×150 px | 4×6 | 8×7 | 8×5 |
+| Odkurzacz | Stan robota sprzątającego, bateria i start / powrót do bazy. | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Powietrze | Jakość powietrza (PM2.5) i sterowanie oczyszczaczem. | 200×110 px | 5×5 | 9×5 | 9×4 |
+| Energia | Przepływ energii: produkcja PV, zużycie domu, sieć i bateria. | 200×120 px | 5×5 | 9×6 | 9×5 |
+| Domownicy | Domownicy z obecnością (w domu / poza domem). | 200×110 px | 5×5 | 9×5 | 9×4 |
+| Encja | Dowolna encja ze stanem; przełączalne włącza się dotknięciem. | 130×56 px | 4×3 | 6×3 | 6×3 |
+| Przycisk | Encja jako przycisk (przełącz, uruchom skrypt lub scenę). | 130×56 px | 4×3 | 6×3 | 6×3 |
+| Suwak | Suwak dla światła, rolety, głośności, wentylatora lub liczby. | 160×64 px | 4×3 | 7×4 | 7×3 |
+| Alarm | Panel alarmu z uzbrajaniem i rozbrajaniem. | 180×110 px | 5×5 | 8×5 | 8×4 |
+| Minutniki | Aktywne minutniki z czasem do końca. | 180×90 px | 5×4 | 8×5 | 8×4 |
+| Media | Odtwarzacz z okładką i sterowaniem; w trybie automatycznym pokazuje to, co gra (także telewizory i dekodery z uruchomioną aplikacją). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Kamera | Obraz z kamery. | 160×100 px | 4×4 | 7×5 | 7×4 |
+| Powiadomienia | Powiadomienia i ostrzeżenia w zakładkach (alarmy, informacje, szkoła…). | 240×180 px | 6×7 | 11×8 | 11×6 |
+| Kalendarz | Tydzień z wydarzeniami z wybranych kalendarzy (te same kalendarze w widoku Kalendarz). | 250×170 px | 6×7 | 11×8 | 11×6 |
+| Lista zadań | Lista zadań z odhaczaniem. | 180×120 px | 5×5 | 8×6 | 8×5 |
+| Wskaźnik | Wartość encji jako wskaźnik (gauge). | 130×120 px | 4×5 | 6×6 | 6×5 |
+| Wykres | Wykres historii encji. | 180×100 px | 5×4 | 8×5 | 8×4 |
+| Szkoła | Plan lekcji, oceny i sprawdziany (eduVULCAN). | 240×150 px | 6×6 | 11×7 | 11×5 |
+| Paliwa | Ceny paliw z czujników (dziś i zmiana od wczoraj). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Aurora Guard | Telefony dzieci: obecność, bateria i blokada aplikacji. | 220×120 px | 5×5 | 10×6 | 10×5 |
 
 </details>
 
