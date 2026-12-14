@@ -159,6 +159,9 @@ The editor does not let you shrink a tile below this size, and its *Content* tab
 | Light control | One light: drag left / right to change brightness (or hue in color mode – icon at the end of the bar), tap to toggle, press and hold for a popup with brightness, white temperature, color and effects; for a light group the popup also lists every light of the group (from 1.0.4). | 120×60 px | 3×3 | 6×3 | 6×3 |
 | Climate & AC *(from 1.0.4)* | Thermostat or air conditioner: drag left / right to change the target temperature (in auto mode the whole low–high range), tap to turn off / back on in the last mode, press and hold for a popup with −/+, modes (heat, cool, auto, dry, fan), presets, fan speed, swing and humidity. | 140×60 px | 4×3 | 7×3 | 7×3 |
 | Scenes & modes *(from 1.0.4)* | Buttons for scenes, scripts and modes (e.g. Evening, Movie, Leaving home); the last activated scene or an enabled mode is highlighted, optional confirmation with a second tap. | 140×64 px | 4×3 | 7×4 | 7×3 |
+| Room bar *(from 1.0.4)* | Scrollable bar of buttons with all rooms, the current room highlighted; tap switches the room view. Meant for the top of a room view; selected rooms can be hidden, icons optional. | 200×40 px | 5×3 | 9×3 | 9×2 |
+| Lights – grid *(from 1.0.4)* | Large light buttons (icon, name, brightness) lit in the light's color; tap toggles, hold opens the light popup. Custom names and order. | 150×110 px | 4×5 | 7×5 | 7×4 |
+| Climate & AC – panel *(from 1.0.4)* | “Panel” look: room temperature, large target temperature with −/+, power button and mode buttons right on the tile. | 260×150 px | 6×6 | 12×7 | 12×5 |
 | Covers & gates | Curtains, blinds and gates with open / close. | 200×120 px | 5×5 | 9×6 | 9×5 |
 | Thermostat | Target and current temperature with +/− buttons. | 170×150 px | 4×6 | 8×7 | 8×5 |
 | Vacuum | Robot vacuum state, battery and start / return to dock. | 220×76 px | 5×4 | 10×4 | 10×3 |

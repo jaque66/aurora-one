@@ -2,6 +2,17 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.3 (2026-12-15) – wydanie testowe
+
+- **Wygaszacz – faza księżyca:** księżyc w animacji pogody pokazuje aktualną fazę (sierp, kwadra, pełnia), a jego poświata słabnie wraz z oświetleniem; przy nowiu księżyca nie ma. Pojawia się jak dotąd tylko nocą przy bezchmurnym niebie lub małym zachmurzeniu.
+- **Nowy kafelek „Pasek pokoi”:** przewijany pasek przycisków ze wszystkimi pokojami (opcjonalnie z ikonami i bez wybranych pokoi); bieżący pokój podświetlony, dotknięcie przełącza widok pokoju bez cofania. Do umieszczenia u góry widoku pokoju.
+- **Nowy kafelek „Światła – siatka”:** duże przyciski świateł (ikona, nazwa, jasność), podświetlone w kolorze światła; dotknięcie przełącza, przytrzymanie otwiera okienko światła; własne nazwy i kolejność przeciąganiem.
+- **Klimat i klimatyzacja – wygląd „Panel”:** temperatura w pokoju, duża temperatura zadana z −/+, przycisk zasilania i przyciski trybów (chłodzenie, grzanie, auto, osuszanie, wentylator) bezpośrednio na kafelku.
+- Nazwy encji w nowych kafelkach (także w panelu klimatyzacji) i w „Zasłonach i bramach” bez nazwy urządzenia (jak w Home Assistancie).
+- Automatyczne listy (odkurzacze, odtwarzacze w kafelku Media, światła, minutniki, domownicy, zapasowa encja pogody) pomijają encje ukryte w Home Assistancie – np. urządzenia testowe nie pojawiają się na dashboardzie. Encja wskazana w kafelku wprost działa zawsze, także ukryta.
+- Kafelek Pogoda z wybraną encją pokazuje jej temperaturę i wilgotność (wcześniej przy encji takiej jak w konfiguracji brał czujniki zewnętrzne z konfiguracji).
+- Pokój „Własny”: nazwy encji bez nazwy urządzenia (np. „Wilgotność” zamiast „Czujnik salon Wilgotność”), jak w Home Assistancie.
+
 ## 1.0.4-beta.2 (2026-12-14) – wydanie testowe
 
 - **Klimatyzacja w kafelku „Klimat i klimatyzacja”** (dawniej „Sterowanie klimatem”): tryby chłodzenie, grzanie, auto, osuszanie i wentylator z ikonami i kolorami (kolor wg tego, co urządzenie robi teraz); na kafelku nazwa trybu, temperatura zadana albo zakres od–do (tryb auto – przeciągnięcie przesuwa cały zakres), w osuszaniu docelowa wilgotność. Dotknięcie wyłącza, a ponowne włącza w ostatnio używanym trybie. Krok temperatury wg urządzenia (np. 1°). Okienko po przytrzymaniu: −/+ temperatury (albo osobno od i do), wilgotność docelowa, tryby z ikonami, presety, siła wentylatora, nawiew pionowy i poziomy.
