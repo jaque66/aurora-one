@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.6 – w przygotowaniu
+
+- Ikony pogody nocą: częściowe zachmurzenie pokazuje księżyc za chmurą zamiast słońca (wygaszacz, baner, kafelek Pogoda, widok pogody), także w prognozie godzinowej dla godzin po zachodzie słońca; prognoza dzienna bez zmian.
+
 ## 1.0.4-beta.5 (2026-12-15) – wydanie testowe
 
 - **Media:** w szerokim, niskim kafelku przyciski sterowania są z prawej strony (na wąskim i wysokim – pod tytułem jak dotąd); w edytorze można to wymusić („Przyciski sterowania”: z prawej / pod tytułem). Nowy opcjonalny **przycisk włączania** (podświetlony, gdy odtwarzacz jest włączony).
