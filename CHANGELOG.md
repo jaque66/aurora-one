@@ -4,7 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.6 – w przygotowaniu
 
-- **Kafelek Paliwa:** przy każdym paliwie strzałka i różnica od wczoraj (▲ zdrożało / ▼ staniało, z historii Home Assistanta), pod ceną cena na jutro ze zmianą (gdy ogłoszona) oraz czas pobrania danych („Dane: dziś 21:07”). Naprawiony kierunek zmiany – wcześniej tańsze jutro pokazywało się jako „drożej”.
+- **Kafelek Paliwa:** przy każdym paliwie strzałka i różnica od wczoraj (▲ zdrożało / ▼ staniało, z historii Home Assistanta), pod ceną cena na jutro ze zmianą (gdy ogłoszona) oraz czas pobrania danych („Dane: dziś 21:07”). To samo w zakładce **Paliwa** w Powiadomieniach (wspólny wygląd z kafelkiem). Naprawiony kierunek zmiany w obu miejscach – wcześniej tańsze jutro pokazywało się jako „drożej”.
 - Ikony pogody nocą: częściowe zachmurzenie pokazuje księżyc za chmurą zamiast słońca (wygaszacz, baner, kafelek Pogoda, widok pogody), także w prognozie godzinowej dla godzin po zachodzie słońca; prognoza dzienna bez zmian.
 
 ## 1.0.4-beta.5 (2026-12-15) – wydanie testowe
