@@ -2,6 +2,12 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.5 – w przygotowaniu
+
+- **Media:** w szerokim, niskim kafelku przyciski sterowania są z prawej strony (na wąskim i wysokim – pod tytułem jak dotąd); w edytorze można to wymusić („Przyciski sterowania”: z prawej / pod tytułem). Nowy opcjonalny **przycisk włączania** (podświetlony, gdy odtwarzacz jest włączony).
+- Klimat i klimatyzacja – panel: zakres temperatur (np. 21–24°) nie nachodzi już na przycisk „+”.
+- Kafelek pokoju: wiersze, które nie mieszczą się w kafelku (światła, klimat, media, zasłony), są ukrywane zamiast ucinane; przyciski −/+ klimatu stoją przy temperaturze, a nie pod ikoną pokoju; klimatyzator w trybie auto pokazuje zakres (np. 21–24°) zamiast „heat_cool”.
+
 ## 1.0.4-beta.4 (2026-12-15) – wydanie testowe
 
 - **Ikona integracji:** Aurora One ma własną ikonę (jasną i ciemną) – widoczną w Home Assistancie (Urządzenia i usługi, Integracje) i w HACS.
