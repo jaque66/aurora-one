@@ -2,7 +2,7 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
-## 1.0.4-beta.5 – w przygotowaniu
+## 1.0.4-beta.5 (2026-12-15) – wydanie testowe
 
 - **Media:** w szerokim, niskim kafelku przyciski sterowania są z prawej strony (na wąskim i wysokim – pod tytułem jak dotąd); w edytorze można to wymusić („Przyciski sterowania”: z prawej / pod tytułem). Nowy opcjonalny **przycisk włączania** (podświetlony, gdy odtwarzacz jest włączony).
 - **Pokój „Własny” – swobodne rozmieszczenie:** nowa opcja w edytorze; nazwę pokoju, ikonę i każdą encję przeciągasz w dowolne miejsce zaznaczonego kafelka. Miejsca zapisują się osobno dla telefonu, tabletu i komputera, przycisk „Ułóż od nowa na tym urządzeniu” przywraca domyślne.
