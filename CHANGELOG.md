@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.4 (2026-12-15) – wydanie testowe
+
+- **Ikona integracji:** Aurora One ma własną ikonę (jasną i ciemną) – widoczną w Home Assistancie (Urządzenia i usługi, Integracje) i w HACS.
+
 ## 1.0.4-beta.3 (2026-12-15) – wydanie testowe
 
 - **Wygaszacz – faza księżyca:** księżyc w animacji pogody pokazuje aktualną fazę (sierp, kwadra, pełnia), a jego poświata słabnie wraz z oświetleniem; przy nowiu księżyca nie ma. Pojawia się jak dotąd tylko nocą przy bezchmurnym niebie lub małym zachmurzeniu.
