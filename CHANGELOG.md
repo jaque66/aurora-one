@@ -5,6 +5,9 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 ## 1.0.4-beta.5 – w przygotowaniu
 
 - **Media:** w szerokim, niskim kafelku przyciski sterowania są z prawej strony (na wąskim i wysokim – pod tytułem jak dotąd); w edytorze można to wymusić („Przyciski sterowania”: z prawej / pod tytułem). Nowy opcjonalny **przycisk włączania** (podświetlony, gdy odtwarzacz jest włączony).
+- **Pokój „Własny” – swobodne rozmieszczenie:** nowa opcja w edytorze; nazwę pokoju, ikonę i każdą encję przeciągasz w dowolne miejsce zaznaczonego kafelka. Miejsca zapisują się osobno dla telefonu, tabletu i komputera, przycisk „Ułóż od nowa na tym urządzeniu” przywraca domyślne.
+- **Kafelek pokoju (kafelkowy):** większe ikony i przyciski, rosnące razem z kafelkiem; na szerokim kafelku ikona pokoju stoi obok temperatury, a klimat i to, co gra, mieszczą się razem w dolnym rzędzie.
+- **Media:** większe przyciski sterowania; gdy odtwarzacz jest wyłączony, „poprzedni / następny” są ukryte; w wąskim kafelku z przyciskiem włączania obrazek ustępuje miejsca tytułowi.
 - Klimat i klimatyzacja – panel: zakres temperatur (np. 21–24°) nie nachodzi już na przycisk „+”.
 - Kafelek pokoju: wiersze, które nie mieszczą się w kafelku (światła, klimat, media, zasłony), są ukrywane zamiast ucinane; przyciski −/+ klimatu stoją przy temperaturze, a nie pod ikoną pokoju; klimatyzator w trybie auto pokazuje zakres (np. 21–24°) zamiast „heat_cool”.
 

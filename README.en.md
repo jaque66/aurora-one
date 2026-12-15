@@ -153,7 +153,7 @@ The editor does not let you shrink a tile below this size, and its *Content* tab
 | Room – tiled | Room with temperature, humidity, presence, lights, climate, media and covers (selectable); tap opens the room view. | 170×100 px | 4×4 | 8×5 | 8×4 |
 | Room – classic | Room in a horizontal layout: icon, name with presence and lights, temperature on the right. | 190×70 px | 5×3 | 9×4 | 9×3 |
 | Room – modern | Room in a vertical layout: icon and temperature at the top, name and state at the bottom. | 170×120 px | 4×5 | 8×6 | 8×5 |
-| Room – custom | Only the room name and the entities you choose (suggested from the HA area) – each in its place: next to the name, large value, next to the large one or bottom row; a presence sensor shows as “someone home / empty”. | 170×100 px | 4×4 | 8×5 | 8×4 |
+| Room – custom | Only the room name and the entities you choose (suggested from the HA area) – each in its place: next to the name, large value, next to the large one or bottom row; a presence sensor shows as “someone home / empty”; optional free placement – drag the name, icon and entities around the tile, separately on phone, tablet and desktop (from 1.0.4). | 170×100 px | 4×4 | 8×5 | 8×4 |
 | Rooms (all) | All rooms in one grid that adapts to the tile width. | 300×130 px | 7×5 | 13×6 | 13×5 |
 | Lights | List of lights with switches and a “Turn all off” button. | 240×170 px | 6×7 | 11×8 | 11×6 |
 | Light control | One light: drag left / right to change brightness (or hue in color mode – icon at the end of the bar), tap to toggle, press and hold for a popup with brightness, white temperature, color and effects; for a light group the popup also lists every light of the group (from 1.0.4). | 120×60 px | 3×3 | 6×3 | 6×3 |
