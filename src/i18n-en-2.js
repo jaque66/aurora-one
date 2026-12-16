@@ -1,6 +1,7 @@
 /* ==== Aurora One: slownik angielski (2/2) - szkola, Guard, edytor, kreator, panel, ustawienia ==== */
 Object.assign(AO_EN, {
   // uzupelnienia (zebrane z ekranu)
+  'Obecność i ruch': 'Presence & motion', 'wykryto ruch': 'motion detected', 'brak ruchu': 'no motion', 'chwili': 'a moment', 'obecność': 'presence', 'ruch': 'motion', 'niedostępny': 'unavailable',
   'Wartości na kafelku (najwyżej 2)': 'Values on the tile (up to 2)', 'Duża wartość': 'Large value', 'Mała wartość obok': 'Small value next to it', 'Z tego pokoju': 'From this room', 'Inne czujniki': 'Other sensors', '— brak —': '— none —', 'Np. temperatura i wilgotność albo natężenie światła. Ikony świateł, klimatu, mediów i zasłon kafelek pokazuje sam.': 'E.g. temperature and humidity or illuminance. The tile shows light, climate, media and curtain icons by itself.',
   'Stan': 'Status', 'mały kafelek ze stanem (temperatura, ikony świateł, klimatu, mediów); dotknięcie otwiera okno pokoju ze sterowaniem': 'small status tile (temperature, light, climate and media icons); tap opens the room window with controls', 'wszystko wyłączone': 'all off', 'Otwórz pokój': 'Open room', 'Zasłony i rolety': 'Curtains & blinds', 'Ten pokój nie ma jeszcze urządzeń do sterowania.': 'This room has no devices to control yet.', 'otwiera się': 'opening', 'zamyka się': 'closing', 'wstrzymany': 'paused', 'gra': 'playing', 'teraz #°': 'now #°',
   'kolumna': 'column', 'wiersz': 'row',
