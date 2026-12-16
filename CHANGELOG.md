@@ -4,6 +4,12 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.8 – w przygotowaniu
 
+- **Poprawki z audytu czytelności kafelków** (nowe narzędzie `tools/audit.py` sprawdza wszystkie typy kafelków w rozmiarze minimalnym i większym na tablecie i telefonie: elementy poza kafelkiem, ucięty tekst, nakładanie się):
+  - „Pokoje (wszystkie)”, Aurora Guard i Światła: listy dłuższe niż kafelek znów się przewijają (ogólna reguła ucinała je bez przewijania).
+  - Baner: na telefonie najmniej cała szerokość i wyższy (pogoda nie jest ucinana), na tablecie szerszy (przycisk motywu nie zasłania opisu pogody).
+  - Pokój „Stan” i „Klasyczny”: wyższy rozmiar minimalny (rząd ikon i nazwa nie są ucinane).
+  - Media: w niższym kafelku nazwa odtwarzacza chowa się wcześniej, a przyciski wcześniej przechodzą do jednego rzędu – nie wychodzą poza kafelek.
+  - Wykres: wartości min / max / teraz nie łamią się na dwie linie.
 - Pokój „Stan”: czujniki obecności i ruchu (z konfiguracji pokoju i z jego obszaru w Home Assistancie) – na kafelku ikona osoby / ruchu, gdy coś wykrywają; w oknie pokoju sekcja „Obecność i ruch” z każdym czujnikiem i czasem od ostatniej zmiany (np. „brak ruchu · od 12 min”).
 - Edytor – kopiowanie układu z innego urządzenia: oprócz położenia i rozmiaru kopiowane są też ustawienia kafelków zapisane osobno dla urządzenia źródłowego (Treść, Styl, Akcje, Widoczność – np. wygląd pokoju „Stan”) oraz położenie i rozmiar elementów pokoju „Własny”. Wcześniej kafelki zostawały z ustawieniami docelowego urządzenia.
 - Pokój „Stan”: włączony telewizor lub dekoder z uruchomioną aplikacją (Android TV zgłasza stan „on”, nie „gra”) jest pokazywany jako grający – ikona telewizora na kafelku. Edytor: w wyglądzie „Stan” nie pojawiają się już wybór encji i swobodne rozmieszczenie (są tylko w wyglądzie „Własny”).

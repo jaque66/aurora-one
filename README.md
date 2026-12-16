@@ -139,7 +139,7 @@ Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Tr
 
 | Kafelek | Opis | Najmniej (px) | Telefon | Tablet | Komputer |
 |---|---|---|---|---|---|
-| Baner | Powitanie z zegarem i datą, pogoda z prognozą i animacją (dowolna encja `weather.*`, opcjonalnie własny czujnik temperatury i wilgotności – od 1.0.4), żywy domek / Puls domu / Wstęga domu, przełącznik jasny / ciemny. | 420×110 px | 8×5 | 18×5 | 18×4 |
+| Baner | Powitanie z zegarem i datą, pogoda z prognozą i animacją (dowolna encja `weather.*`, opcjonalnie własny czujnik temperatury i wilgotności – od 1.0.4), żywy domek / Puls domu / Wstęga domu, przełącznik jasny / ciemny. | 500×110 px (telefon: cała szerokość) | 8×10 | 20×5 | 20×4 |
 | Puls domu | Pierścień zdrowia domu (uwagi, powietrze, światła, komfort) z procentem i listą uwag; dotknięcie otwiera szczegóły. | 170×160 px | 4×7 | 8×8 | 8×6 |
 | Wstęga domu | Pierścień splecionych nitek w kolorach stanu domu z procentem zdrowia, co jakiś czas zamienia się w znak statusu; obok opis uwag i ikony kategorii, a na małym kafelku same ikony dookoła wstęgi. | 120×120 px | 3×5 | 6×6 | 6×5 |
 | Zegar | Godzina i data, opcjonalnie z bieżącą pogodą. | 140×80 px | 4×4 | 7×4 | 7×3 |
@@ -150,10 +150,10 @@ Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Tr
 | Tekst | Dowolny tekst lub szablon Home Assistanta. | 120×50 px | 3×3 | 6×3 | 6×2 |
 | Logo | Animowany napis (własny tekst) – kilka animacji do wyboru, także na wygaszacz. | 120×44 px | 3×3 | 6×3 | 6×2 |
 | Pokój – kafelkowy | Pokój z temperaturą, wilgotnością, obecnością, światłami, klimatem, mediami i zasłonami (do wyboru); dotknięcie otwiera widok pokoju. | 170×100 px | 4×4 | 8×5 | 8×4 |
-| Pokój – klasyczny | Pokój w układzie poziomym: ikona, nazwa z obecnością i światłami, temperatura po prawej. | 190×70 px | 5×3 | 9×4 | 9×3 |
+| Pokój – klasyczny | Pokój w układzie poziomym: ikona, nazwa z obecnością i światłami, temperatura po prawej. | 190×80 px | 5×3 | 9×4 | 9×4 |
 | Pokój – nowoczesny | Pokój w układzie pionowym: ikona i temperatura u góry, nazwa i stan na dole. | 170×120 px | 4×5 | 8×6 | 8×5 |
 | Pokój – własny | Tylko nazwa pomieszczenia i wybrane encje (podpowiadane z obszaru HA) – każda w wybranym miejscu: przy nazwie, duża wartość, obok dużej albo rząd na dole; czujnik obecności jako „ktoś jest / pusto”; opcjonalnie swobodne rozmieszczenie – nazwę, ikonę i encje przeciągasz po kafelku i zmieniasz ich rozmiar, osobno na telefonie, tablecie i komputerze (od 1.0.4). | 170×100 px | 4×4 | 8×5 | 8×4 |
-| Pokój – stan *(od 1.0.4)* | Mały kafelek ze stanem: nazwa z obecnością, temperatura i wilgotność, ikony świateł, klimatu, mediów i zasłon; dotknięcie otwiera okno pokoju ze sterowaniem światłami, klimatem, zasłonami i multimediami. | 140×84 px | 4×4 | 7×4 | 7×3 |
+| Pokój – stan *(od 1.0.4)* | Mały kafelek ze stanem: nazwa z obecnością, temperatura i wilgotność, ikony świateł, klimatu, mediów i zasłon; dotknięcie otwiera okno pokoju ze sterowaniem światłami, klimatem, zasłonami i multimediami. | 140×100 px | 4×4 | 7×5 | 7×4 |
 | Pokoje (wszystkie) | Wszystkie pokoje w jednej siatce dopasowanej do szerokości kafelka. | 300×130 px | 7×5 | 13×6 | 13×5 |
 | Światła | Lista świateł z przełącznikami i przyciskiem „Zgaś wszystkie”. | 240×170 px | 6×7 | 11×8 | 11×6 |
 | Sterowanie światłem | Jedno światło: przeciągnięcie w lewo / prawo zmienia jasność (albo barwę w trybie koloru – ikona na końcu paska), dotknięcie włącza / wyłącza, przytrzymanie otwiera okienko z jasnością, barwą bieli, kolorem i efektami; dla grupy świateł okienko pokazuje też każde światło z grupy osobno (od 1.0.4). | 120×60 px | 3×3 | 6×3 | 6×3 |

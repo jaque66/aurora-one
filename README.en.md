@@ -140,7 +140,7 @@ The editor does not let you shrink a tile below this size, and its *Content* tab
 
 | Tile | Description | Smallest (px) | Phone | Tablet | Desktop |
 |---|---|---|---|---|---|
-| Banner | Greeting with clock and date, weather with forecast and animation (any `weather.*` entity, optionally your own temperature and humidity sensor – from 1.0.4), live house / Home pulse / Home ribbon, light / dark switch. | 420×110 px | 8×5 | 18×5 | 18×4 |
+| Banner | Greeting with clock and date, weather with forecast and animation (any `weather.*` entity, optionally your own temperature and humidity sensor – from 1.0.4), live house / Home pulse / Home ribbon, light / dark switch. | 500×110 px (phone: full width) | 8×10 | 20×5 | 20×4 |
 | Home pulse | Home health ring (issues, air, lights, comfort) with a percentage and the list of issues; tap for details. | 170×160 px | 4×7 | 8×8 | 8×6 |
 | Home ribbon | Ring of intertwined threads in the colors of the home status with the health percentage, now and then turning into a status sign; issues and category icons on the right, on a small tile only the icons around the ribbon. | 120×120 px | 3×5 | 6×6 | 6×5 |
 | Clock | Time and date, optionally with the current weather. | 140×80 px | 4×4 | 7×4 | 7×3 |
@@ -151,10 +151,10 @@ The editor does not let you shrink a tile below this size, and its *Content* tab
 | Text | Any text or Home Assistant template. | 120×50 px | 3×3 | 6×3 | 6×2 |
 | Logo | Animated text (your own) – several animations, also for the screensaver. | 120×44 px | 3×3 | 6×3 | 6×2 |
 | Room – tiled | Room with temperature, humidity, presence, lights, climate, media and covers (selectable); tap opens the room view. | 170×100 px | 4×4 | 8×5 | 8×4 |
-| Room – classic | Room in a horizontal layout: icon, name with presence and lights, temperature on the right. | 190×70 px | 5×3 | 9×4 | 9×3 |
+| Room – classic | Room in a horizontal layout: icon, name with presence and lights, temperature on the right. | 190×80 px | 5×3 | 9×4 | 9×4 |
 | Room – modern | Room in a vertical layout: icon and temperature at the top, name and state at the bottom. | 170×120 px | 4×5 | 8×6 | 8×5 |
 | Room – custom | Only the room name and the entities you choose (suggested from the HA area) – each in its place: next to the name, large value, next to the large one or bottom row; a presence sensor shows as “someone home / empty”; optional free placement – drag the name, icon and entities around the tile and resize them, separately on phone, tablet and desktop (from 1.0.4). | 170×100 px | 4×4 | 8×5 | 8×4 |
-| Room – status *(from 1.0.4)* | Small status tile: name with presence, temperature and humidity, light, climate, media and curtain icons; tap opens the room window with controls for lights, climate, curtains and media. | 140×84 px | 4×4 | 7×4 | 7×3 |
+| Room – status *(from 1.0.4)* | Small status tile: name with presence, temperature and humidity, light, climate, media and curtain icons; tap opens the room window with controls for lights, climate, curtains and media. | 140×100 px | 4×4 | 7×5 | 7×4 |
 | Rooms (all) | All rooms in one grid that adapts to the tile width. | 300×130 px | 7×5 | 13×6 | 13×5 |
 | Lights | List of lights with switches and a “Turn all off” button. | 240×170 px | 6×7 | 11×8 | 11×6 |
 | Light control | One light: drag left / right to change brightness (or hue in color mode – icon at the end of the bar), tap to toggle, press and hold for a popup with brightness, white temperature, color and effects; for a light group the popup also lists every light of the group (from 1.0.4). | 120×60 px | 3×3 | 6×3 | 6×3 |
