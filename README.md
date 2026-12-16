@@ -137,9 +137,11 @@ HACS pokaże nową wersję – pobierz ją i odśwież stronę dashboardu (resta
 
 Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Treść* pokazuje minimum w kratkach bieżącego urządzenia. Kratki dla typowych ekranów: telefon 390 px (8 kolumn), tablet 1280×800, komputer z treścią na 1280 px (siatka 48×32).
 
+Galeria wszystkich kafelków ze zdjęciami: [docs/kafelki.md](docs/kafelki.md).
+
 | Kafelek | Opis | Najmniej (px) | Telefon | Tablet | Komputer |
 |---|---|---|---|---|---|
-| Baner | Powitanie z zegarem i datą, pogoda z prognozą i animacją (dowolna encja `weather.*`, opcjonalnie własny czujnik temperatury i wilgotności – od 1.0.4), żywy domek / Puls domu / Wstęga domu, przełącznik jasny / ciemny. | 500×110 px (telefon: cała szerokość) | 8×10 | 20×5 | 20×4 |
+| Baner | Powitanie z zegarem i datą, pogoda z prognozą i animacją (dowolna encja `weather.*`, opcjonalnie własny czujnik temperatury i wilgotności – od 1.0.4), żywy domek / Puls domu / Wstęga domu, przełącznik jasny / ciemny. | 580×110 px (telefon: cała szerokość) | 8×10 | 24×5 | 24×4 |
 | Puls domu | Pierścień zdrowia domu (uwagi, powietrze, światła, komfort) z procentem i listą uwag; dotknięcie otwiera szczegóły. | 170×160 px | 4×7 | 8×8 | 8×6 |
 | Wstęga domu | Pierścień splecionych nitek w kolorach stanu domu z procentem zdrowia, co jakiś czas zamienia się w znak statusu; obok opis uwag i ikony kategorii, a na małym kafelku same ikony dookoła wstęgi. | 120×120 px | 3×5 | 6×6 | 6×5 |
 | Zegar | Godzina i data, opcjonalnie z bieżącą pogodą. | 140×80 px | 4×4 | 7×4 | 7×3 |

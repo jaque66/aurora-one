@@ -4,6 +4,9 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.8 – w przygotowaniu
 
+- **Galeria kafelków:** nowa strona `docs/kafelki.md` ze zdjęciem każdego kafelka (zmyślone dane z dema), link w README; zdjęcia generuje narzędzie `tools/gallery.py`.
+- Zegar z pogodą: godzina nie jest już ucinana z lewej (opis pogody skracany wielokropkiem), większy rozmiar minimalny zegara z pogodą.
+- Baner: szerszy rozmiar minimalny – przycisk motywu nie nachodzi na opis pogody. Media: w niskim kafelku przyciski (włączanie, poprzedni, następny) znów widoczne. Światła: lista znów się przewija (reguła motywu ją wyłączała). Wykres: napis „Wczytuję wykres…” nie wychodzi poza kafelek, wartości min / max / teraz przechodzą do nowej linii.
 - **Mój wygląd na wszystkich urządzeniach:** w Ustawieniach (karta Motyw) nowy przełącznik – motyw, jasny / ciemny i kolory akcentu zapisują się na koncie użytkownika Home Assistanta i są stosowane na każdym urządzeniu, na którym jest zalogowany. Domyślnie wyłączony (wygląd jak dotąd osobno dla każdego urządzenia).
 - **Potwierdzanie wrażliwych akcji:** odblokowanie lub otwarcie zamka oraz otwarcie bramy i garażu (z każdego kafelka i okna) najpierw pyta „Odblokować: Zamek?” – Anuluj / Odblokuj. Domyślnie włączone; wyłączysz w edytorze (bez zaznaczonego kafelka): „Potwierdzaj otwieranie zamków, bram i garażu”.
 - **Okno pokoju z dowolnego miejsca:** nowa akcja kafelka „okno pokoju” (Akcje → Dotknięcie / Przytrzymanie, z wyborem pokoju) oraz adres `#pokoj-<id>` (np. `#pokoj-salon`) – otwiera okno pokoju z przycisku Home Assistanta, tagu NFC albo nawigacji Browser Mod.

@@ -22,7 +22,7 @@ OCC, TMP, HUM, PM = E('binary_sensor', 'obecnosc'), E('sensor', 'temperatura'), 
 SCN = [E('scene', 'scena_wieczor'), E('scene', 'scena_film'), E('scene', 'scena_dobranoc'), E('switch', 'tryb_goscie')]
 
 TILES = [
-    ('banner', 'banner', {'hk': 'ribbon', 'we': E('weather', 'pogoda')}), ('pulse', 'pulse', {}), ('ribbon', 'ribbon', {}), ('clock', 'clock', {}),
+    ('banner', 'banner', {'hk': 'ribbon', 'we': E('weather', 'pogoda')}), ('pulse', 'pulse', {}), ('ribbon', 'ribbon', {}), ('clock', 'clock', {}), ('clock:wx', 'clock', {'wx': True, 'we': E('weather', 'pogoda')}),
     ('clockhouse', 'clockhouse', {}), ('weather', 'weather', {'we': E('weather', 'pogoda'), 'fc': 'h', 'n': 4}), ('house', 'house', {}), ('alerts', 'alerts', {}),
     ('text', 'text', {'n': 'Dzień dobry'}), ('logo', 'logo', {}),
     ('room', 'room', {'r': 'salon', 'show': ['t', 'h', 'occ', 'light', 'clim', 'media', 'art']}), ('room:c', 'room', {'r': 'salon', 'sty': 'c'}),
