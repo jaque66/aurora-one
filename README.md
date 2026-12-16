@@ -139,7 +139,7 @@ Edytor nie pozwala zmniejszyć kafelka poniżej tego rozmiaru, a w zakładce *Tr
 
 | Kafelek | Opis | Najmniej (px) | Telefon | Tablet | Komputer |
 |---|---|---|---|---|---|
-| Baner | Powitanie z zegarem i datą, pogoda z prognozą i animacją (dowolna encja `weather.*`), żywy domek / Puls domu / Wstęga domu, przełącznik jasny / ciemny. | 420×110 px | 8×5 | 18×5 | 18×4 |
+| Baner | Powitanie z zegarem i datą, pogoda z prognozą i animacją (dowolna encja `weather.*`, opcjonalnie własny czujnik temperatury i wilgotności – od 1.0.4), żywy domek / Puls domu / Wstęga domu, przełącznik jasny / ciemny. | 420×110 px | 8×5 | 18×5 | 18×4 |
 | Puls domu | Pierścień zdrowia domu (uwagi, powietrze, światła, komfort) z procentem i listą uwag; dotknięcie otwiera szczegóły. | 170×160 px | 4×7 | 8×8 | 8×6 |
 | Wstęga domu | Pierścień splecionych nitek w kolorach stanu domu z procentem zdrowia, co jakiś czas zamienia się w znak statusu; obok opis uwag i ikony kategorii, a na małym kafelku same ikony dookoła wstęgi. | 120×120 px | 3×5 | 6×6 | 6×5 |
 | Zegar | Godzina i data, opcjonalnie z bieżącą pogodą. | 140×80 px | 4×4 | 7×4 | 7×3 |

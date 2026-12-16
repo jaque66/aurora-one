@@ -140,7 +140,7 @@ The editor does not let you shrink a tile below this size, and its *Content* tab
 
 | Tile | Description | Smallest (px) | Phone | Tablet | Desktop |
 |---|---|---|---|---|---|
-| Banner | Greeting with clock and date, weather with forecast and animation (any `weather.*` entity), live house / Home pulse / Home ribbon, light / dark switch. | 420×110 px | 8×5 | 18×5 | 18×4 |
+| Banner | Greeting with clock and date, weather with forecast and animation (any `weather.*` entity, optionally your own temperature and humidity sensor – from 1.0.4), live house / Home pulse / Home ribbon, light / dark switch. | 420×110 px | 8×5 | 18×5 | 18×4 |
 | Home pulse | Home health ring (issues, air, lights, comfort) with a percentage and the list of issues; tap for details. | 170×160 px | 4×7 | 8×8 | 8×6 |
 | Home ribbon | Ring of intertwined threads in the colors of the home status with the health percentage, now and then turning into a status sign; issues and category icons on the right, on a small tile only the icons around the ribbon. | 120×120 px | 3×5 | 6×6 | 6×5 |
 | Clock | Time and date, optionally with the current weather. | 140×80 px | 4×4 | 7×4 | 7×3 |

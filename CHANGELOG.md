@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.7 – w przygotowaniu
+
+- **Baner:** przy pogodzie z prognozą można wybrać własny czujnik temperatury i wilgotności (jak w kafelku Pogoda) – baner pokazuje wtedy jego wartość zamiast temperatury z encji pogody.
+
 ## 1.0.4-beta.6 (2026-12-15) – wydanie testowe
 
 - **Pokój „Własny” – rozmiar elementów:** przy swobodnym rozmieszczeniu każdy element (nazwa, ikona pokoju, encja) można powiększyć lub zmniejszyć, ciągnąc za jego prawy dolny róg w edytorze (0,4–3×, najwyżej do krawędzi kafelka); rozmiar zapisuje się osobno dla telefonu, tabletu i komputera.
