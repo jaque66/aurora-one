@@ -3891,13 +3891,13 @@ class AuroraPulseCard extends AuroraBase {
     const ph = E.dev === 'phone', cw = (r.width + gap) / (L.cols || 24), rh = ph ? (L.rh || ((L.cols || 4) >= 8 ? 16 : 44)) + gap : (r.height + gap) / (L.rows || 16), b0 = Object.assign({}, L.pos[id]), P0 = JSON.parse(JSON.stringify(L.pos)), hz = ev.target.closest('.st-z'), rz = !!hz, hd = (hz && hz.dataset.h) || 'se', x0 = ev.clientX, y0 = ev.clientY, tile = f.parentElement; let moved = false; const tnm = ((f.querySelector('span') || {}).firstChild || {}).textContent || '', tip = (el, q) => this._aEdTip(el ? el.getBoundingClientRect() : null, tnm, q, [Math.round(q.w * cw - gap), Math.round(q.h * rh - gap)]);   /* okienko z rozmiarem i polozeniem kafelka */
     try { f.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ }
     if (!rz) {   /* przesuwanie: kafelek jedzie za palcem nad innymi; po puszczeniu - wolne miejsce, zamiana z kafelkiem pod spodem albo najblizsze wolne */
-      const cols = L.cols || 24, mr = ph ? 0 : (L.rows || 16), ov = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+      const fl = !!(E.vid && E.cfg && E.cfg.flow), cols = L.cols || 24, mr = (ph || fl) ? 0 : (L.rows || 16), ov = (a, b) =>   /* widok plynacy (sekcje jedna pod druga): bez limitu wierszy, wstawianie jak na telefonie */ a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
       const inside = (q) => q.x >= 0 && q.y >= 0 && q.x + q.w <= cols && (!mr || q.y + q.h <= mr), freeEx = (q, ex) => inside(q) && !Object.keys(L.pos).some((j) => ex.indexOf(j) < 0 && ov(q, L.pos[j]));
       const clamp = (q) => ({x: Math.max(0, Math.min(cols - q.w, q.x)), y: Math.max(0, mr ? Math.min(mr - q.h, q.y) : q.y), w: q.w, h: q.h});
       const resolve = (q) => { if (freeEx(q, [id])) return {self: q};
         const over = Object.keys(L.pos).filter((j) => j !== id && ov(q, L.pos[j]));
-        if (over.length === 1) { const o = L.pos[over[0]], op = clamp({x: b0.x, y: b0.y, w: o.w, h: o.h}); if (freeEx(q, [id, over[0]]) && freeEx(op, [id, over[0]]) && !ov(op, q)) return {self: q, other: [over[0], op]}; }
-        if (ph) {   /* telefon: wstawienie - inne kafelki zjezdzaja w dol, luki sie domykaja */
+        if (over.length === 1 && !fl) { const o = L.pos[over[0]], op = clamp({x: b0.x, y: b0.y, w: o.w, h: o.h}); if (freeEx(q, [id, over[0]]) && freeEx(op, [id, over[0]]) && !ov(op, q)) return {self: q, other: [over[0], op]}; }
+        if (ph || fl) {   /* telefon i widok plynacy: wstawienie - inne kafelki zjezdzaja w dol, luki sie domykaja */
           const P = {}; P[id] = q; const rest = Object.keys(L.pos).filter((j) => j !== id).sort((a, b) => L.pos[a].y - L.pos[b].y || L.pos[a].x - L.pos[b].x);
           const hit = (c, j) => Object.keys(P).some((k) => k !== j && ov(c, P[k]));
           rest.forEach((j) => { const c = Object.assign({}, L.pos[j]); while (hit(c, j)) c.y++; P[j] = c; });

@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.9 – w przygotowaniu
+
+- Edytor – widoki pokoi i inne widoki z sekcjami (tablet, komputer): kafelek da się przeciągnąć w dowolne miejsce, także z dołu na samą górę – wstawia się tam, a pozostałe zjeżdżają niżej (wcześniej trafiał w najbliższe wolne miejsce albo zamieniał się z innym kafelkiem).
+
 ## 1.0.4-beta.8 (2026-12-16) – wydanie testowe
 
 - **Dla współtwórców:** zasady nowego kafelka (`docs/STANDARD-KAFELKA.md`), formularze zgłoszeń błędów i pomysłów, polityka bezpieczeństwa (`SECURITY.md`).
