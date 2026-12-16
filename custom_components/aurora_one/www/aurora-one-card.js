@@ -3805,6 +3805,9 @@ class AuroraPulseCard extends AuroraBase {
     if (!ph && !sph) { const kx = T.cols / (S.cols || 24), ky = T.rows / (S.rows || 16); ids.forEach((id) => { const b = S.pos[id], q = {x: Math.round(b.x * kx), y: Math.round(b.y * ky), w: Math.max(1, Math.round(b.w * kx)), h: Math.max(1, Math.round(b.h * ky))}; if (this._stEdFits(T, id, q.x, q.y, q.w, q.h, maxR)) T.pos[id] = q; else place(id, Math.min(q.w, T.cols), q.h); }); }
     else if (ph) ids.forEach((id) => { const b = S.pos[id]; place(id, b.w >= (S.cols || 48) * .4 ? 8 : 4, Math.max(4, Math.round(b.h * 1.1))); });
     else ids.forEach((id) => { const sc = S.cols || 4, srh = S.rh || (sc >= 8 ? 16 : 44), b = S.pos[id]; place(id, Math.round(T.cols * (b.w >= sc ? .5 : .25)), Math.max(2, Math.round(b.h * (srh + 12) / 32))); });
+    ids.forEach((id) => { const TT = E.cfg.tiles && E.cfg.tiles[id]; if (!TT) return; const cp = (v) => JSON.parse(JSON.stringify(v));   /* ustawienia kafelka dla urzadzenia (Tresc, Styl, Akcje, Widocznosc) jak na urzadzeniu zrodlowym */
+      if (TT.d && TT.d[from]) { TT.d[E.dev] = cp(TT.d[from]); } else if (TT.d && TT.d[E.dev]) { delete TT.d[E.dev]; if (!Object.keys(TT.d).length) delete TT.d; }
+      const pp = (TT.d && TT.d[E.dev] && TT.d[E.dev].p) || TT.p; if (pp && pp.wpos && pp.wpos[from]) pp.wpos = Object.assign({}, pp.wpos, {[E.dev]: cp(pp.wpos[from])}); });   /* pokoj Wlasny: polozenie i rozmiar elementow */
     E.cfg[E.dev] = T; E.sel = null; this._stEdRe(); this._pToast('Skopiowano układ z: ' + ({tablet: 'tablet', desktop: 'komputer', phone: 'telefon'})[from]); }
   _pStoViewList() { return Object.keys(PULSE_VIEWS).filter((k) => !['skform', 'pokoj', 'studiov'].includes(k)).map((k) => [k, PULSE_VIEWS[k][0]]).concat(this._pStoViews().map((v) => ['sv:' + v.id, v.name + ' (Studio)'])); }
   _aTE(T, dev) {   /* kafelek z ustawieniami dla urzadzenia (Tresc, Styl, Akcje, Widocznosc osobno dla telefonu / tabletu / komputera) */
