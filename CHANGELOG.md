@@ -2,7 +2,7 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
-## 1.0.4-beta.7 – w przygotowaniu
+## 1.0.4-beta.7 (2026-12-16) – wydanie testowe
 
 - **Edytor – podgląd rozmiaru kafelka:** przy przesuwaniu i zmianie rozmiaru kafelka pływające okienko pokazuje jego nazwę, rozmiar w kratkach, wymiary w px oraz kolumnę i wiersz (przy przesuwaniu – miejsce, w które kafelek trafi).
 - **Pokój „Własny” – wygodniejsza edycja:** element łapie się od razu, także gdy kafelek nie jest zaznaczony, i zawsze ten najmniejszy pod kursorem (zamiast całego kafelka albo sąsiedniego elementu); puste miejsce kafelka przesuwa cały kafelek. **Rozmiar kółkiem myszy:** przytrzymaj element lewym przyciskiem i kręć kółkiem (róg nadal działa). Podczas trzymania pływające okienko pokazuje nazwę elementu, jego rozmiar w procentach, wymiary w px i położenie.
