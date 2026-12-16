@@ -1,0 +1,40 @@
+name: Błąd / Bug
+description: Coś nie działa albo wygląda źle / Something is broken or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Dziękuję za zgłoszenie! Bez prywatnych danych (nazwiska, adresy, tokeny). / Thanks! Please leave out private data."
+  - type: input
+    id: version
+    attributes:
+      label: Wersja Aurora One / Aurora One version
+      placeholder: np. 1.0.4-beta.7
+    validations:
+      required: true
+  - type: input
+    id: ha
+    attributes:
+      label: Wersja Home Assistanta / Home Assistant version
+      placeholder: np. 2026.12.2
+  - type: dropdown
+    id: device
+    attributes:
+      label: Urządzenie / Device
+      multiple: true
+      options: [Telefon / Phone, Tablet, Komputer / Desktop, Aplikacja HA / HA app]
+  - type: input
+    id: tile
+    attributes:
+      label: Kafelek lub widok / Tile or view
+      placeholder: np. Pokój – stan, Media, widok pogody
+  - type: textarea
+    id: what
+    attributes:
+      label: Co się dzieje i czego oczekujesz / What happens and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: screens
+    attributes:
+      label: Zrzut ekranu, błędy z konsoli / Screenshot, console errors

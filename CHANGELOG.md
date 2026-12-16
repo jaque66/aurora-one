@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.8 – w przygotowaniu
 
+- **Dla współtwórców:** zasady nowego kafelka (`docs/STANDARD-KAFELKA.md`), formularze zgłoszeń błędów i pomysłów, polityka bezpieczeństwa (`SECURITY.md`).
 - **Galeria kafelków:** nowa strona `docs/kafelki.md` ze zdjęciem każdego kafelka (zmyślone dane z dema), link w README; zdjęcia generuje narzędzie `tools/gallery.py`.
 - Zegar z pogodą: godzina nie jest już ucinana z lewej (opis pogody skracany wielokropkiem), większy rozmiar minimalny zegara z pogodą.
 - Baner: szerszy rozmiar minimalny – przycisk motywu nie nachodzi na opis pogody. Media: w niskim kafelku przyciski (włączanie, poprzedni, następny) znów widoczne. Światła: lista znów się przewija (reguła motywu ją wyłączała). Wykres: napis „Wczytuję wykres…” nie wychodzi poza kafelek, wartości min / max / teraz przechodzą do nowej linii.

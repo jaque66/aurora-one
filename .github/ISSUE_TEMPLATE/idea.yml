@@ -1,0 +1,15 @@
+name: Pomysł / Idea
+description: Nowy kafelek, funkcja albo ulepszenie / New tile, feature or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Pomysł / Idea
+      description: Co chcesz zobaczyć i do czego to posłuży? / What would you like and what for?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Przykład, szkic, encje / Example, sketch, entities
