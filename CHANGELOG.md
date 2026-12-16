@@ -4,7 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.10 – w przygotowaniu
 
-- Widok pokoju „Panel”: sekcja świateł i zasłon dopasowuje wysokość do liczby urządzeń w pokoju; doszedł wykres wilgotności (24 h); zamiast klikalnego kafelka ze stanem – sekcja „Stan pokoju” (temperatura, wilgotność, obecność).
+- Widok pokoju „Panel”: dwie równe kolumny (po lewej światła, multimedia i temperatura, po prawej stan pokoju, klimat, zasłony i wilgotność) – pokój bez klimatyzacji czy zasłon nie zostawia pustej połowy, wykresy stoją obok siebie; sekcja świateł i zasłon dopasowuje wysokość do liczby urządzeń w pokoju; doszedł wykres wilgotności (24 h); zamiast klikalnego kafelka ze stanem – sekcja „Stan pokoju” (temperatura, wilgotność, obecność).
 - Kafelek pokoju „Stan” w widoku własnego pokoju nie otwiera już okna tego samego pokoju.
 
 ## 1.0.4-beta.9 (2026-12-16) – wydanie testowe
