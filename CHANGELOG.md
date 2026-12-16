@@ -4,6 +4,8 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.9 – w przygotowaniu
 
+- **Widok pokoju – nowy układ „Panel”:** przy edycji wspólnego szablonu pokoju wybór „Sekcje” (dotychczasowy) albo „Panel”: pasek pokoi u góry, duże przyciski świateł, panel klimatu, zasłony i rolety, multimedia, stan pokoju i wykres temperatury. Każdy pokój pokazuje w nim swoje encje, a kafelki, których pokój nie ma, znikają.
+- Widoki z sekcjami (pokoje, gotowe widoki): zwykłe kafelki mają wysokość z siatki jak na ekranie głównym (wcześniej rozciągały się, np. obraz multimediów).
 - Edytor – widoki pokoi i inne widoki z sekcjami (tablet, komputer): kafelek da się przeciągnąć w dowolne miejsce, także z dołu na samą górę – wstawia się tam, a pozostałe zjeżdżają niżej (wcześniej trafiał w najbliższe wolne miejsce albo zamieniał się z innym kafelkiem).
 
 ## 1.0.4-beta.8 (2026-12-16) – wydanie testowe
