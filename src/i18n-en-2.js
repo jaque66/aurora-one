@@ -1,6 +1,7 @@
 /* ==== Aurora One: slownik angielski (2/2) - szkola, Guard, edytor, kreator, panel, ustawienia ==== */
 Object.assign(AO_EN, {
   // uzupelnienia (zebrane z ekranu)
+  'Potwierdzaj otwieranie zamków, bram i garażu': 'Confirm opening locks, gates and garage', 'Przed odblokowaniem zamka albo otwarciem bramy lub garażu pojawi się pytanie „Na pewno?”.': 'Before unlocking a lock or opening a gate or garage you are asked to confirm.', 'Potwierdź, żeby wykonać': 'Confirm to continue', 'Odblokować': 'Unlock', 'Otworzyć': 'Open', 'Odblokuj': 'Unlock', 'Otwórz': 'Open',
   'okno pokoju': 'room window', '— wybierz pokój —': '— choose a room —',
   'Okna i drzwi': 'Windows & doors', 'otwarte okna': 'open windows', 'otwarte drzwi': 'open doors',
   'Obecność i ruch': 'Presence & motion', 'wykryto ruch': 'motion detected', 'brak ruchu': 'no motion', 'chwili': 'a moment', 'obecność': 'presence', 'ruch': 'motion', 'niedostępny': 'unavailable',
