@@ -4827,7 +4827,7 @@ class AuroraPulseCard extends AuroraBase {
   _aGridU(dev) {   /* rozmiar kratki siatki (px z odstepem) na tym urzadzeniu */
     const E = this._stEd, L = (E && E.cfg[dev || (E && E.dev)]) || {}, ph = (dev || (E && E.dev)) === 'phone', g = this.shadowRoot && this.shadowRoot.querySelector('.st-g'), r = g ? g.getBoundingClientRect() : null, cols = L.cols || (ph ? 8 : 48);
     if (ph) return [r && r.width ? (r.width + 12) / cols : 47, (L.rh || (cols >= 8 ? 16 : 44)) + 12]; return [r && r.width ? (r.width + 12) / cols : 24.6, r && r.height ? (r.height + 12) / (L.rows || 32) : 24.4]; }
-  _aMinU(T, dev) { T = this._aTE(T, dev || (this._stEd && this._stEd.dev)); const m = this._aMin(T); if (!m) return [1, 1]; const u = this._aGridU(dev), E = this._stEd, L = (E && E.cfg[dev || E.dev]) || {}, cols = L.cols || 48; return [Math.min(cols, Math.ceil((m[0] + 12) / u[0])), Math.ceil((m[1] + 12) / u[1])]; }
+  _aMinU(T, dev) { T = this._aTE(T, dev || (this._stEd && this._stEd.dev)); const m = this._aMin(T); if (!m) return [1, 1]; const u = this._aGridU(dev), E = this._stEd, d0 = dev || (E && E.dev), L = (E && E.cfg[d0]) || {}, cols = L.cols || 48; let w = Math.min(cols, Math.ceil((m[0] + 12) / u[0])); if (d0 === 'phone' && m[0] <= 200) w = Math.min(w, Math.max(1, Math.floor(cols / 2)));   /* telefon: kafelki na pol ekranu (np. pokoje) zawsze do polowy szerokosci, takze na waskich telefonach */ return [w, Math.ceil((m[1] + 12) / u[1])]; }
   _aRibbon(hp, mk) {   /* Wstega domu jak w Aurora Pulse: pierscien cienkich, splatanych nitek w kolorach stanu domu (canvas), co 24 s zamienia sie w znak statusu */
     const M = this._pM || [], P = ['tr', 'br', 'bl', 'tl'];
     if (!this._aRbRaf) setTimeout(() => this._aRibLoop(), 0);

@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.8 – w przygotowaniu
+
+- Edytor na telefonie: kafelki projektowane na pół ekranu (np. pokoje) zawsze dają się zwęzić do połowy szerokości (4 kolumny), także na węższych telefonach (ok. 360 px) – wcześniej najmniejsza szerokość wynosiła tam 5 kolumn.
+
 ## 1.0.4-beta.7 (2026-12-16) – wydanie testowe
 
 - **Edytor – podgląd rozmiaru kafelka:** przy przesuwaniu i zmianie rozmiaru kafelka pływające okienko pokazuje jego nazwę, rozmiar w kratkach, wymiary w px oraz kolumnę i wiersz (przy przesuwaniu – miejsce, w które kafelek trafi).
