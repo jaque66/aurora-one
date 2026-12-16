@@ -2,7 +2,7 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
-## 1.0.4-beta.8 – w przygotowaniu
+## 1.0.4-beta.8 (2026-12-16) – wydanie testowe
 
 - **Dla współtwórców:** zasady nowego kafelka (`docs/STANDARD-KAFELKA.md`), formularze zgłoszeń błędów i pomysłów, polityka bezpieczeństwa (`SECURITY.md`).
 - **Galeria kafelków:** nowa strona `docs/kafelki.md` ze zdjęciem każdego kafelka (zmyślone dane z dema), link w README; zdjęcia generuje narzędzie `tools/gallery.py`.
