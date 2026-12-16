@@ -1,6 +1,7 @@
 /* ==== Aurora One: slownik angielski (2/2) - szkola, Guard, edytor, kreator, panel, ustawienia ==== */
 Object.assign(AO_EN, {
   // uzupelnienia (zebrane z ekranu)
+  'okno pokoju': 'room window', '— wybierz pokój —': '— choose a room —',
   'Okna i drzwi': 'Windows & doors', 'otwarte okna': 'open windows', 'otwarte drzwi': 'open doors',
   'Obecność i ruch': 'Presence & motion', 'wykryto ruch': 'motion detected', 'brak ruchu': 'no motion', 'chwili': 'a moment', 'obecność': 'presence', 'ruch': 'motion', 'niedostępny': 'unavailable',
   'Wartości na kafelku (najwyżej 2)': 'Values on the tile (up to 2)', 'Duża wartość': 'Large value', 'Mała wartość obok': 'Small value next to it', 'Z tego pokoju': 'From this room', 'Inne czujniki': 'Other sensors', '— brak —': '— none —', 'Np. temperatura i wilgotność albo natężenie światła. Ikony świateł, klimatu, mediów i zasłon kafelek pokazuje sam.': 'E.g. temperature and humidity or illuminance. The tile shows light, climate, media and curtain icons by itself.',
