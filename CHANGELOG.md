@@ -4,6 +4,8 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.8 – w przygotowaniu
 
+- **Pokój – nowy wygląd „Stan”:** mały kafelek (od 4×4 na telefonie) z nazwą, obecnością, temperaturą i wilgotnością oraz ikonami stanu: ile świateł świeci, tryb klimatu, co gra, otwarte zasłony. Dotknięcie otwiera **okno pokoju** (na telefonie wysuwane od dołu) ze sterowaniem: światła (dotknięcie wł./wył., przytrzymanie – okienko światła), klimat (−/+, zasilanie), zasłony i rolety (▲ ■ ▼), multimedia (zasilanie, odtwarzanie) oraz przyciskiem „Otwórz pokój”.
+- **Edytor na komputerze – podgląd tabletu i komputera:** wypełnia dostępne miejsce w edytorze (do 1,6×), nigdy nie jest mniejszy niż dotąd.
 - Edytor na telefonie: kafelki projektowane na pół ekranu (np. pokoje) zawsze dają się zwęzić do połowy szerokości (4 kolumny), także na węższych telefonach (ok. 360 px) – wcześniej najmniejsza szerokość wynosiła tam 5 kolumn.
 
 ## 1.0.4-beta.7 (2026-12-16) – wydanie testowe
