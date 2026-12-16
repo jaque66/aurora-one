@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.8 – w przygotowaniu
 
+- Pokój „Stan”: włączony telewizor lub dekoder z uruchomioną aplikacją (Android TV zgłasza stan „on”, nie „gra”) jest pokazywany jako grający – ikona telewizora na kafelku. Edytor: w wyglądzie „Stan” nie pojawiają się już wybór encji i swobodne rozmieszczenie (są tylko w wyglądzie „Własny”).
 - **Pokój – nowy wygląd „Stan”:** mały kafelek (od 4×4 na telefonie) z nazwą, obecnością, temperaturą i wilgotnością oraz ikonami stanu: ile świateł świeci, tryb klimatu, co gra, otwarte zasłony. Dotknięcie otwiera **okno pokoju** (na telefonie wysuwane od dołu) ze sterowaniem: światła (dotknięcie wł./wył., przytrzymanie – okienko światła), klimat (−/+, zasilanie), zasłony i rolety (▲ ■ ▼), multimedia (zasilanie, odtwarzanie) oraz przyciskiem „Otwórz pokój”. Na kafelku wybierasz najwyżej 2 wartości (duża i mała obok), np. temperaturę i wilgotność albo natężenie światła – podpowiadane czujniki z tego pokoju (domyślnie temperatura i wilgotność pokoju).
 - **Edytor na komputerze – podgląd tabletu i komputera:** wypełnia dostępne miejsce w edytorze (do 1,6×), nigdy nie jest mniejszy niż dotąd.
 - Edytor na telefonie: kafelki projektowane na pół ekranu (np. pokoje) zawsze dają się zwęzić do połowy szerokości (4 kolumny), także na węższych telefonach (ok. 360 px) – wcześniej najmniejsza szerokość wynosiła tam 5 kolumn.
