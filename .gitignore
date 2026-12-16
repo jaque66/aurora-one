@@ -4,3 +4,4 @@ __pycache__/
 __pycache__/
 CHANGELOG-dev.local.md
 tools/forbidden.local.txt
+tools/smoke/node_modules/

@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.8 – w przygotowaniu
 
+- **Testy:** nowy test „dymny” (`tools/smoke`) rysuje każdy typ kafelka na tablecie i telefonie także z encjami niedostępnymi i nieistniejącymi; GitHub uruchamia go przy każdej zmianie, a przy wydaniu dodatkowo sprawdza zgodność wersji w manifeście, karcie i CHANGELOG z tagiem.
 - Pokój „Stan”: **okna i drzwi** (czujniki okien, drzwi i bramy garażowej z konfiguracji pokoju i z obszaru w Home Assistancie) – na kafelku pomarańczowa ikona otwartego okna / drzwi, w oknie pokoju sekcja „Okna i drzwi” ze stanem i czasem („otwarte · od 15 min”).
 - **Poprawki z audytu czytelności kafelków** (nowe narzędzie `tools/audit.py` sprawdza wszystkie typy kafelków w rozmiarze minimalnym i większym na tablecie i telefonie: elementy poza kafelkiem, ucięty tekst, nakładanie się):
   - „Pokoje (wszystkie)”, Aurora Guard i Światła: listy dłuższe niż kafelek znów się przewijają (ogólna reguła ucinała je bez przewijania).

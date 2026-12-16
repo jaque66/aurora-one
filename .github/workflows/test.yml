@@ -1,0 +1,41 @@
+name: Testy
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: Test dymny karty
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalacja happy-dom
+        working-directory: tools/smoke
+        run: npm ci
+      - name: Wszystkie kafelki – tablet i telefon, encje zwykle / niedostepne / nieistniejace
+        working-directory: tools/smoke
+        run: node smoke.mjs
+
+  version:
+    name: Wersja wydania
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wersja w manifest.json i version.json zgadza sie z tagiem
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          BASE="${TAG%%-*}"
+          MAN=$(python3 -c "import json;print(json.load(open('custom_components/aurora_one/manifest.json'))['version'])")
+          CARD=$(python3 -c "import json;print(json.load(open('custom_components/aurora_one/www/version.json'))['v'])")
+          echo "tag=$TAG manifest=$MAN karta=$CARD"
+          [ "$MAN" = "$BASE" ] || { echo "::error::manifest.json ma $MAN, tag $TAG"; exit 1; }
+          case "$CARD" in "$TAG"-*) ;; *) echo "::error::karta zbudowana jako $CARD, tag $TAG"; exit 1;; esac
+          grep -q "^## $TAG " CHANGELOG.md || { echo "::error::brak sekcji $TAG w CHANGELOG.md"; exit 1; }

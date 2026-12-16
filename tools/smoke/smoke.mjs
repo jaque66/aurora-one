@@ -1,0 +1,95 @@
+/* Aurora One – test „dymny”: wczytuje zbudowana karte w happy-dom (bez przegladarki), podaje sztuczny Home Assistant
+   i rysuje kazdy typ kafelka na tablecie i telefonie – w stanie zwyklym, z encjami niedostepnymi i z encjami, ktorych nie ma.
+   Blad = wyjatek w konsoli, kafelek nienarysowany albo pusty. Uruchomienie: cd tools/smoke && npm ci && node smoke.mjs */
+import {Window} from 'happy-dom';
+import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import path from 'node:path';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const BUNDLE = process.env.AO_BUNDLE || path.join(HERE, '../../custom_components/aurora_one/www/aurora-one-card.js');
+const errors = [];
+
+function makeWindow(w, h) {
+  const win = new Window({width: w, height: h, url: 'http://localhost/aurora-one-test/home', settings: {disableJavaScriptFileLoading: true, disableCSSFileLoading: true, disableIframePageLoading: true, navigator: {userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/120'}}});
+  const g = globalThis;
+  for (const k of ['window', 'document', 'customElements', 'HTMLElement', 'Node', 'Event', 'CustomEvent', 'KeyboardEvent', 'PointerEvent', 'MouseEvent', 'getComputedStyle', 'localStorage', 'sessionStorage', 'location', 'history', 'DOMParser', 'Element', 'ShadowRoot', 'MutationObserver', 'HTMLCanvasElement', 'Image']) { try { g[k] = win[k]; } catch (e) { /* ignore */ } }
+  try { Object.defineProperty(g, 'navigator', {value: win.navigator, configurable: true}); } catch (e) { /* ignore */ }
+  g.requestAnimationFrame = (f) => setTimeout(() => f(Date.now()), 16); g.cancelAnimationFrame = (t) => clearTimeout(t);
+  win.requestAnimationFrame = g.requestAnimationFrame; win.cancelAnimationFrame = g.cancelAnimationFrame;
+  g.ResizeObserver = win.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+  g.IntersectionObserver = win.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+  win.matchMedia = g.matchMedia = (q) => ({matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}});
+  win.HTMLCanvasElement.prototype.getContext = function () { return new Proxy({}, {get: (t, k) => (k === 'canvas' ? this : k === 'measureText' ? () => ({width: 10}) : k in t ? t[k] : () => ({addColorStop() {}})), set: (t, k, v) => { t[k] = v; return true; }}); };
+  win.console.error = (...a) => errors.push(a.map(String).join(' '));
+  win.addEventListener('error', (e) => errors.push('error: ' + (e.message || e.error)));
+  return win;
+}
+
+function fakeHass(mode) {
+  const now = new Date().toISOString(), S = {};
+  const add = (e, state, attributes = {}) => { S[e] = {entity_id: e, state: mode === 'na' ? 'unavailable' : state, attributes: Object.assign({friendly_name: e.split('.')[1]}, attributes), last_changed: now, last_updated: now, context: {id: 'x'}}; };
+  add('weather.home', 'partlycloudy', {temperature: 7.5, humidity: 80, wind_speed: 12});
+  add('sun.sun', 'below_horizon', {next_rising: new Date(Date.now() + 8 * 3600e3).toISOString(), next_setting: new Date(Date.now() + 20 * 3600e3).toISOString()});
+  add('light.salon', 'on', {brightness: 180, color_mode: 'hs', rgb_color: [255, 160, 90], supported_color_modes: ['hs', 'color_temp'], min_color_temp_kelvin: 2200, max_color_temp_kelvin: 6500});
+  add('light.lampa', 'off', {supported_color_modes: ['brightness']});
+  add('switch.gniazdko', 'on');
+  add('climate.klima', 'cool', {temperature: 22, current_temperature: 23.5, hvac_modes: ['off', 'cool', 'heat', 'auto', 'dry', 'fan_only'], hvac_action: 'cooling', min_temp: 16, max_temp: 30, fan_modes: ['auto', 'low'], fan_mode: 'auto'});
+  add('climate.termostat', 'heat', {temperature: 21, current_temperature: 20.4, hvac_modes: ['off', 'heat'], hvac_action: 'heating', min_temp: 5, max_temp: 30});
+  add('media_player.tv', 'on', {app_name: 'YouTube', device_class: 'tv', supported_features: 152461});
+  add('media_player.glosnik', 'playing', {media_title: 'Utwór', media_artist: 'Wykonawca', volume_level: 0.3, supported_features: 152461});
+  add('cover.roleta', 'open', {current_position: 70, supported_features: 15});
+  add('sensor.temp', '22.4', {unit_of_measurement: '°C', device_class: 'temperature', state_class: 'measurement'});
+  add('sensor.wilg', '55', {unit_of_measurement: '%', device_class: 'humidity'});
+  add('sensor.pm25', '12', {unit_of_measurement: 'µg/m³', device_class: 'pm25'});
+  add('binary_sensor.ruch', 'on', {device_class: 'motion'});
+  add('binary_sensor.okno', 'on', {device_class: 'window'});
+  add('scene.wieczor', 'scening'); add('script.film', 'off');
+  add('vacuum.robot', 'docked', {battery_level: 90});
+  add('fan.oczyszczacz', 'on');
+  add('lock.zamek', 'locked'); add('alarm_control_panel.alarm', 'disarmed');
+  add('person.ja', 'home'); add('timer.kuchnia', 'idle'); add('calendar.dom', 'off'); add('todo.zakupy', '2');
+  add('camera.wejscie', 'idle', {entity_picture: '/api/camera_proxy/camera.wejscie'});
+  return {states: S, entities: {}, devices: {}, areas: {}, floors: {}, user: {id: 'u', name: 'Test', is_admin: true}, language: 'pl', locale: {language: 'pl', number_format: 'language'}, themes: {darkMode: true}, config: {unit_system: {temperature: '°C'}, time_zone: 'Europe/Warsaw', version: '2026.12.0'},
+    hassUrl: (p) => p, callService: async () => ({}), callWS: async (m) => (m && m.type === 'frontend/get_system_data' ? {value: null} : m && /history/.test(m.type) ? {} : []), callApi: async () => ([]),
+    connection: {subscribeMessage: async () => () => {}, subscribeEvents: async () => () => {}, sendMessagePromise: async () => ({})}, formatEntityState: (o) => o.state, localize: (k) => k};
+}
+
+const ROOMS = [{id: 'salon', name: 'Salon', icon: 'mdi:sofa', t: 'sensor.temp', h: 'sensor.wilg', occ: 'binary_sensor.ruch', clim: 'climate.klima', door: 'binary_sensor.okno', mp: ['media_player.tv', 'media_player.glosnik'], dev: [['light.salon', 'Lampa', 'mdi:lamp'], ['light.lampa', 'Lampka', 'mdi:lamp'], ['cover.roleta', 'Roleta', 'mdi:blinds']]}];
+const CFG = {rooms: ROOMS, order: ['salon'], hide: [], out: {weather: 'weather.home', t: 'sensor.temp', h: 'sensor.wilg'}, pm: 'sensor.pm25', purifier: 'fan.oczyszczacz', lightsOff: ['light.salon', 'light.lampa'], temps: [], hums: [], fuel: [], cal: ['calendar.dom'], media: {radio: 'media_player.glosnik', tvs: [['media_player.tv', 'TV', 'mdi:television']]}, vacuums: ['vacuum.robot']};
+const TILES = [
+  ['banner', {we: 'weather.home'}], ['pulse', {}], ['ribbon', {}], ['clock', {}], ['clockhouse', {}], ['weather', {we: 'weather.home', fc: 'h'}], ['house', {}], ['alerts', {}], ['text', {n: 'Tekst'}], ['logo', {}],
+  ['room', {r: 'salon'}], ['room', {r: 'salon', sty: 'c'}], ['room', {r: 'salon', sty: 'm'}], ['room', {r: 'salon', sty: 's'}], ['room', {r: 'salon', sty: 'w', wic: true, ex: ['sensor.temp', 'light.salon'], wfree: true}],
+  ['rooms', {}], ['roomnav', {}], ['lights', {}], ['lightctl', {e: 'light.salon'}], ['lightgrid', {e: ['light.salon', 'light.lampa']}], ['climatectl', {e: 'climate.klima'}], ['climatectl', {e: 'climate.klima', lay: 'panel'}],
+  ['scenes', {e: ['scene.wieczor', 'script.film']}], ['covers', {e: ['cover.roleta']}], ['thermo', {e: 'climate.termostat'}], ['vac', {}], ['air', {}], ['energy', {}], ['people', {}],
+  ['entity', {e: 'sensor.temp'}], ['entity', {e: 'light.salon', mode: 'button'}], ['slider', {e: 'cover.roleta'}], ['alarm', {}], ['timers', {}], ['media', {e: 'media_player.tv', pw: true}], ['media', {e: 'media_player.glosnik'}],
+  ['camera', {e: 'camera.wejscie'}], ['notes', {}], ['cal', {}], ['todo', {}], ['gauge', {e: 'sensor.pm25', min: 0, max: 75}], ['graph', {e: 'sensor.temp'}], ['school', {}], ['fuel', {}], ['guard', {}],
+];
+const MISSING = (p) => JSON.parse(JSON.stringify(p).replace(/"(light|climate|media_player|cover|sensor|scene|script|camera|weather|binary_sensor)\.[a-z0-9_]+"/g, '"$1.nie_ma"'));   /* encje, ktorych nie ma */
+
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let fails = 0, win = null;
+for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
+  for (const mode of ['ok', 'na', 'missing']) {
+    win = makeWindow(w, h); errors.length = 0;
+    const src = readFileSync(BUNDLE, 'utf8');
+    try { new win.Function(src.replace(/import\.meta\.url/g, '"http://localhost/x.js"').replace(/^\s*export\s+/gm, ''))(); } catch (e) { console.log('BŁĄD wczytania karty:', e.message); process.exit(1); }
+    const card = win.document.createElement('aurora-one-card');
+    card.setConfig({type: 'custom:aurora-one-card', cfg: CFG});
+    win.document.body.appendChild(card);
+    card.hass = fakeHass(mode);
+    const tiles = {}, pos = {}; let y = 0;
+    TILES.forEach(([t, p], i) => { tiles['t' + i] = {t, p: mode === 'missing' ? MISSING(p) : p}; pos['t' + i] = dev === 'phone' ? {x: 0, y, w: 8, h: 6} : {x: (i % 4) * 12, y: Math.floor(i / 4) * 6, w: 12, h: 6}; y += 6; });
+    const L = dev === 'phone' ? {cols: 8, rh: 16, pos} : {cols: 48, rows: Math.ceil(TILES.length / 4) * 6, pos};
+    card._lyOv = {v: 2, studio: {tiles, tablet: L, desktop: L, phone: L}}; if (card._pg) card._pg.bento = null;
+    try { card._tb = dev !== 'phone'; card._pRender(); } catch (e) { errors.push('render: ' + e.message + ' ' + (e.stack || '').split('\n')[1]); }
+    await wait(300);
+    const bad = [];
+    TILES.forEach(([t], i) => { const el = card.shadowRoot.querySelector(`.st[data-tid="t${i}"]`); if (!el) bad.push(t + ': nie narysowany'); else if (/Błąd kafelka|Nie udało się/.test(el.textContent)) bad.push(t + ': ' + (el.textContent.match(/Błąd kafelka[^<]{0,80}|Nie udało się[^<]{0,60}/) || [''])[0].trim()); else if (!el.textContent.trim() && !el.querySelector('ha-icon, svg, canvas, img')) bad.push(t + ': pusty'); });
+    const errs = [...new Set(errors)].filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x));
+    const ok = !bad.length && !errs.length; if (!ok) fails++;
+    console.log(`${ok ? 'OK  ' : 'BŁĄD'} ${dev} / ${mode}: ${TILES.length} kafelków${bad.length ? ' | ' + bad.join(', ') : ''}${errs.length ? ' | ' + errs.slice(0, 5).join(' || ') : ''}`);
+    try { await win.happyDOM.close(); } catch (e) { /* ignore */ }
+  }
+}
+process.exit(fails ? 1 : 0);

@@ -1,0 +1,8 @@
+{
+  "name": "aurora-one-smoke",
+  "private": true,
+  "type": "module",
+  "description": "Test dymny karty Aurora One (happy-dom)",
+  "scripts": {"test": "node smoke.mjs"},
+  "devDependencies": {"happy-dom": "15.11.7"}
+}
