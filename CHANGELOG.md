@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.7 – w przygotowaniu
 
+- **Edytor na komputerze – podgląd telefonu:** telefon jest wyświetlany w większej skali (do 1,35×) i na całą wysokość edytora zamiast małej ramki 390×844; szerokość zostaje telefoniczna, więc układ kafelków się nie zmienia.
 - **Baner:** przy pogodzie z prognozą można wybrać własny czujnik temperatury i wilgotności (jak w kafelku Pogoda) – baner pokazuje wtedy jego wartość zamiast temperatury z encji pogody.
 
 ## 1.0.4-beta.6 (2026-12-15) – wydanie testowe
