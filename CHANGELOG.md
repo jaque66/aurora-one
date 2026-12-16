@@ -2,6 +2,11 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.10 – w przygotowaniu
+
+- Widok pokoju „Panel”: sekcja świateł i zasłon dopasowuje wysokość do liczby urządzeń w pokoju; doszedł wykres wilgotności (24 h); zamiast klikalnego kafelka ze stanem – sekcja „Stan pokoju” (temperatura, wilgotność, obecność).
+- Kafelek pokoju „Stan” w widoku własnego pokoju nie otwiera już okna tego samego pokoju.
+
 ## 1.0.4-beta.9 (2026-12-16) – wydanie testowe
 
 - **Widok pokoju – nowy układ „Panel”:** przy edycji wspólnego szablonu pokoju wybór „Sekcje” (dotychczasowy) albo „Panel”: pasek pokoi u góry, duże przyciski świateł, panel klimatu, zasłony i rolety, multimedia, stan pokoju i wykres temperatury. Każdy pokój pokazuje w nim swoje encje, a kafelki, których pokój nie ma, znikają.
