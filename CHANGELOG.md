@@ -4,6 +4,8 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.7 – w przygotowaniu
 
+- **Pokój „Własny” – wygodniejsza edycja:** element łapie się od razu, także gdy kafelek nie jest zaznaczony, i zawsze ten najmniejszy pod kursorem (zamiast całego kafelka albo sąsiedniego elementu); puste miejsce kafelka przesuwa cały kafelek. **Rozmiar kółkiem myszy:** przytrzymaj element lewym przyciskiem i kręć kółkiem (róg nadal działa).
+- Pokój „Własny”: liczby w miejscu „obok dużej” (np. wilgotność) pokazują samą wartość z jednostką, bez podpisu.
 - **Edytor na komputerze – podgląd telefonu:** telefon jest wyświetlany w większej skali (do 1,35×) i na całą wysokość edytora zamiast małej ramki 390×844; szerokość zostaje telefoniczna, więc układ kafelków się nie zmienia.
 - **Baner:** przy pogodzie z prognozą można wybrać własny czujnik temperatury i wilgotności (jak w kafelku Pogoda) – baner pokazuje wtedy jego wartość zamiast temperatury z encji pogody.
 
