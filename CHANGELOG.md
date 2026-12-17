@@ -4,7 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.10 – w przygotowaniu
 
-- **Pokój „Stan” – nowy wygląd:** ikona pokoju, wartości z pełną jednostką (np. „22,4 °C”, „58 %”) rozłożone na całą szerokość, a pod nimi **ikony monitorowanych urządzeń widoczne cały czas** – kolorowa, gdy urządzenie jest aktywne (świeci, grzeje, gra, otwarte, wykryto ruch), szara, gdy nie. W edytorze wybierasz, które urządzenia monitorować (podpowiadane z pokoju i jego obszaru), czy pokazać ikonę pokoju oraz co otwiera dotknięcie: okno pokoju albo cały widok pokoju.
+- **Pokój „Stan” – nowy wygląd:** ikona pokoju, wartości z pełną jednostką (np. „22,4 °C”, „58 %”) obok siebie w zaokrąglonym polu z delikatnym tłem (jaśniejszym w trybie ciemnym, ciemniejszym w jasnym), a pod nimi **ikony monitorowanych urządzeń widoczne cały czas** – kolorowa, gdy urządzenie jest aktywne (świeci, grzeje, gra, otwarte, wykryto ruch), szara, gdy nie. W edytorze wybierasz, które urządzenia monitorować (podpowiadane z pokoju i jego obszaru), czy pokazać ikonę pokoju oraz co otwiera dotknięcie: okno pokoju albo cały widok pokoju.
 - Widok pokoju „Panel”: dwie równe kolumny (po lewej światła, multimedia i temperatura, po prawej stan pokoju, klimat, zasłony i wilgotność) – pokój bez klimatyzacji czy zasłon nie zostawia pustej połowy, wykresy stoją obok siebie; sekcja świateł i zasłon dopasowuje wysokość do liczby urządzeń w pokoju; doszedł wykres wilgotności (24 h); zamiast klikalnego kafelka ze stanem – sekcja „Stan pokoju” (temperatura, wilgotność, obecność).
 - Kafelek pokoju „Stan” w widoku własnego pokoju nie otwiera już okna tego samego pokoju.
 
