@@ -4,6 +4,9 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.11 – w przygotowaniu
 
+- Edytor na ekranie dotykowym: listy z przeciąganiem (np. monitorowane urządzenia kafelka „Stan”) dają się przewijać palcem – kolejność zmienia się, przeciągając za uchwyt ⠿; lista monitorowanych urządzeń pokazuje się w całości.
+- Kafelek pokoju „Stan”: do monitorowania dostępne wszystkie urządzenia pokoju z dwoma stanami – także czujniki (dym, zalanie, gaz i inne), nawilżacze, podgrzewacze wody, zawory, syreny, alarmy i przełączniki pomocnicze, z pasującymi ikonami.
+- Jasny motyw – wszystkie widoki i okna: półprzezroczyste białe tła i obramowania (przyciski, kafelki godzin, etykiety, listy) dostają w trybie jasnym ciemny odpowiednik, więc są widoczne; kolejne kolory stanu przyciemnione.
 - Jasny motyw – Radio: nazwy stacji, kategorie, wyszukiwarka i „Nic nie gra” czytelne (ciemny tekst niezależnie od motywu Home Assistanta, wcześniej białe na białym).
 - Jasny motyw – Multimedia: blokady urządzeń, odtwarzacze i „Dom na TV” mają obramowanie i delikatne tło (wcześniej białe na białym).
 - Jasny motyw – dock z przezroczystością: ikony w kolorze tekstu, wyraźne na jasnym szkle (wcześniej blade).
