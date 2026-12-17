@@ -4,6 +4,9 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.11 – w przygotowaniu
 
+- Jasny motyw – Multimedia: blokady urządzeń, odtwarzacze i „Dom na TV” mają obramowanie i delikatne tło (wcześniej białe na białym).
+- Jasny motyw – dock z przezroczystością: ikony w kolorze tekstu, wyraźne na jasnym szkle (wcześniej blade).
+- Okno harmonogramu blokady w kolorze akcentu motywu zamiast złotego.
 - Edytor na telefonie: lista monitorowanych urządzeń kafelka pokoju „Stan” pokazuje się w całości (bez osobnego, małego okienka z przewijaniem), nazwy urządzeń krótsze – bez nazwy urządzenia.
 
 ## 1.0.4-beta.10 (2026-12-17) – wydanie testowe
