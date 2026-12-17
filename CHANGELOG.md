@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.11 – w przygotowaniu
+
+- Edytor na telefonie: lista monitorowanych urządzeń kafelka pokoju „Stan” pokazuje się w całości (bez osobnego, małego okienka z przewijaniem), nazwy urządzeń krótsze – bez nazwy urządzenia.
+
 ## 1.0.4-beta.10 (2026-12-17) – wydanie testowe
 
 - **Harmonogram blokady urządzeń (np. telewizora):** w widoku Multimedia pod każdą blokadą „Ustaw harmonogram” – dni tygodnia i godziny od–do (kilka przedziałów, przez północ też). O początku przedziału blokada się włącza, o końcu wyłącza; ręczna zmiana obowiązuje do następnej pory z harmonogramu. Harmonogram działa w integracji Aurora One w Home Assistancie – także gdy żaden dashboard nie jest otwarty. Ustawia go administrator.
