@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.10 – w przygotowaniu
 
+- **Harmonogram blokady urządzeń (np. telewizora):** w widoku Multimedia pod każdą blokadą „Ustaw harmonogram” – dni tygodnia i godziny od–do (kilka przedziałów, przez północ też). O początku przedziału blokada się włącza, o końcu wyłącza; ręczna zmiana obowiązuje do następnej pory z harmonogramu. Harmonogram działa w integracji Aurora One w Home Assistancie – także gdy żaden dashboard nie jest otwarty. Ustawia go administrator.
 - **Jasne motywy – czytelność we wszystkich widokach:** kolory stanu zaprojektowane pod ciemne tło (zielony „Dobre” / „online”, żółty ostrzeżeń i baterii, błękitny wilgotności, pomarańczowy, turkusowy) mają w trybie jasnym ciemniejsze, czytelne odpowiedniki; Program TV ma w trybie jasnym ciemny tekst niezależnie od motywu Home Assistanta (wcześniej nazwy kanałów były białe na białym). Sprawdzone narzędziem `tools/contrast.py` w każdym widoku.
 - Edytor: przewijane listy w panelu (np. monitorowane urządzenia, encje, światła) nie wracają już na górę po zaznaczeniu pozycji.
 - Pokój „Stan”: kolejność ikon monitorowanych urządzeń ustawiasz, przeciągając wiersze listy za ⠿.
