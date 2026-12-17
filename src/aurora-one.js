@@ -537,6 +537,26 @@ h2 ha-icon { --mdc-icon-size: 18px; }
   .tvs, .ctl { max-width: 760px; } .fm { border-radius: 28px; margin-bottom: 8vh; align-self: center; max-height: 84vh; } .sheet { align-items: center; }
 }
 `;
+
+/* Pelnoekranowy alarm (zalanie, dym, gaz, czad, syrena, centrala alarmu): wspolny dla dashboardu i wygaszacza.
+   Dotkniecie wylacza: potwierdza alarm (na tym i - jesli konto moze - na innych urzadzeniach), wylacza syreny, uruchamia wybrany skrypt. */
+const AO_ALM = {ack: null, inst: new Set(), sub: 0};
+const AO_ALM_DC = {moisture: ['ZALANIE', 'mdi:water-alert'], smoke: ['DYM', 'mdi:smoke-detector-alert'], gas: ['GAZ', 'mdi:gas-cylinder'], carbon_monoxide: ['CZAD', 'mdi:molecule-co']};
+function aoAlmAck() { if (!AO_ALM.ack) { let L = []; try { L = JSON.parse(localStorage.getItem('aone_alm_ack') || '[]'); } catch (e) { L = []; } AO_ALM.ack = new Set(Array.isArray(L) ? L : []); } return AO_ALM.ack; }
+function aoAlmSave() { try { localStorage.setItem('aone_alm_ack', JSON.stringify([...aoAlmAck()].slice(-200))); } catch (e) { /* bez pamieci */ } }
+function aoAlmCfg() { let c = {}; try { c = JSON.parse(localStorage.getItem('aone_alm_cfg') || '{}') || {}; } catch (e) { c = {}; } return c; }
+const AO_ALM_CSS = `.aoalm { position: fixed; inset: 0; z-index: 2147483600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 30px; text-align: center; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; font-family: inherit;
+  background: radial-gradient(circle at 50% 42%, #ff3b5c 0%, #b0102c 45%, #3a0410 100%); animation: aoalmbg 1.1s ease-in-out infinite alternate; }
+@keyframes aoalmbg { from { filter: brightness(.82); } to { filter: brightness(1.12); } }
+@keyframes aoalmic { 0%, 100% { transform: scale(1) rotate(0); } 25% { transform: scale(1.08) rotate(-7deg); } 75% { transform: scale(1.08) rotate(7deg); } }
+.aoalm .aoalmi { width: 150px; height: 150px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.16); box-shadow: 0 0 0 14px rgba(255,255,255,.08), 0 0 60px rgba(255,255,255,.35); }
+.aoalm .aoalmi ha-icon { --mdc-icon-size: 92px; color: #fff; animation: aoalmic .9s ease-in-out infinite; }
+.aoalm .aoalmt { font-size: clamp(34px, 8vw, 64px); font-weight: 900; letter-spacing: .1em; line-height: 1.05; text-shadow: 0 4px 24px rgba(0,0,0,.35); }
+.aoalm .aoalms { display: flex; flex-direction: column; gap: 6px; font-size: clamp(15px, 3.4vw, 20px); font-weight: 600; max-width: 720px; }
+.aoalm .aoalms small { display: block; font-size: .78em; font-weight: 500; opacity: .85; }
+.aoalm .aoalmb { margin-top: 14px; padding: 20px 40px; border-radius: 999px; background: #fff; color: #b0102c; font-size: clamp(17px, 3.6vw, 22px); font-weight: 900; letter-spacing: .08em; box-shadow: 0 0 40px rgba(255,255,255,.55); border: 0; pointer-events: none; }
+.aoalm .aoalmh { font-size: 13px; opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .aoalm, .aoalm .aoalmi ha-icon { animation: none; } }`;
 class AuroraBase extends HTMLElement {
   constructor() { super(); this.attachShadow({mode: 'open'}); aoObs(this.shadowRoot); this._sig = ''; this._events = []; this._evAt = 0; this._showAll = false; }
   _aMz(k, fn) {   /* wynik zapamietany do nastepnej zmiany stanow HA (funkcje przegladajace wszystkie encje) */
@@ -674,6 +694,37 @@ class AuroraBase extends HTMLElement {
     Object.keys(sp).forEach((e) => { if (st[e] && (st[e].state === 'playing' || (sp[e].confirmed === false && !['off', 'unavailable', 'unknown', 'standby'].includes(st[e].state))) && !out.some((x) => x.eid === e)) out.push({eid: e, name: sp[e].name, sid: sp[e].station}); });
     return out;
   }
+  _aAlmSrc() {   /* aktywne zrodla alarmu: [{e, k, t, ic, n, a, since}] */
+    const h = this._hass; if (!h) return []; const out = [], S = h.states, nm = (e) => String((S[e].attributes || {}).friendly_name || e), area = (e) => { const en = h.entities && h.entities[e], d = en && en.device_id && h.devices ? h.devices[en.device_id] : null, a = (en && en.area_id) || (d && d.area_id); return a && h.areas && h.areas[a] ? h.areas[a].name : ''; };
+    if (!this._aAlmL || Date.now() - this._aAlmLT > 60000 || this._aAlmLN !== Object.keys(S).length) { this._aAlmLN = Object.keys(S).length; this._aAlmLT = Date.now(); this._aAlmL = Object.keys(S).filter((e) => { const o = S[e], d = e.split('.')[0]; return (d === 'binary_sensor' && AO_ALM_DC[(o.attributes || {}).device_class]) || d === 'siren' || d === 'alarm_control_panel'; }); }
+    this._aAlmL.forEach((e) => { const o = S[e]; if (!o) return; const d = e.split('.')[0]; let T = null;
+      if (d === 'binary_sensor' && o.state === 'on') T = AO_ALM_DC[(o.attributes || {}).device_class]; else if (d === 'siren' && o.state === 'on') T = ['ALARM', 'mdi:alarm-light']; else if (d === 'alarm_control_panel' && o.state === 'triggered') T = ['ALARM', 'mdi:shield-alert'];
+      if (T) out.push({e, k: e + '|' + o.last_changed, t: T[0], ic: T[1], n: nm(e), a: area(e), since: o.last_changed}); });
+    return out; }
+  _aAlmChk() {   /* przy kazdej zmianie stanow: pokaz / schowaj pelnoekranowy alarm */
+    if (!this.shadowRoot || !this._hass) return; AO_ALM.inst.add(this); this._aAlmSub(); const cf = this._aAlmCfg(); if (cf.on === false && !this._aAlmTest) { this._aAlmHide(); return; }
+    const A = aoAlmAck(), L = this._aAlmTest ? [{k: 'test', t: 'ALARM', ic: 'mdi:alarm-light', n: 'Test alarmu – dotknij, aby zamknąć', a: '', since: new Date().toISOString(), test: 1}] : this._aAlmSrc().filter((x) => !A.has(x.k));
+    if (!L.length) { this._aAlmHide(); return; }
+    const sig = L.map((x) => x.k).join(','); let ov = this.shadowRoot.querySelector('.aoalm');
+    if (ov && ov.dataset.sig === sig) return;
+    if (!ov) { ov = document.createElement('div'); ov.className = 'aoalm'; ov.setAttribute('role', 'alertdialog'); ov.addEventListener('click', (ev) => { ev.stopPropagation(); this._aAlmOff(); }); this.shadowRoot.appendChild(ov); }
+    ov.dataset.sig = sig; const t = [...new Set(L.map((x) => x.t))], tm = (x) => { try { return new Date(x).toLocaleTimeString('pl-PL', {hour: '2-digit', minute: '2-digit'}); } catch (e) { return ''; } };
+    ov.innerHTML = `<style>${AO_ALM_CSS}</style><div class="aoalmi"><ha-icon icon="${L[0].ic}"></ha-icon></div><div class="aoalmt">${esc(t.join(' · '))}</div><div class="aoalms">${L.slice(0, 4).map((x) => `<div>${esc(x.n)}<small>${esc([x.a, 'od ' + tm(x.since)].filter(Boolean).join(' · '))}</small></div>`).join('')}${L.length > 4 ? `<div><small>i jeszcze ${L.length - 4}</small></div>` : ''}</div><button class="aoalmb">WYŁĄCZ ALARM</button><div class="aoalmh">Dotknij w dowolnym miejscu, aby wyłączyć</div>`; }
+  _aAlmCfg() {   /* ustawienia alarmu z konfiguracji dashboardu (zapamietane na urzadzeniu dla wygaszacza) */
+    if (this._aAlmC && Date.now() - this._aAlmCT < 30000) return this._aAlmC; let a = null;
+    try { const C = this._pStoCfg && this._pStoCfg(); if (C) { a = C.alm || {}; try { localStorage.setItem('aone_alm_cfg', JSON.stringify(a)); } catch (e) { /* bez pamieci */ } } } catch (e) { a = null; }
+    this._aAlmC = a || aoAlmCfg(); this._aAlmCT = Date.now(); return this._aAlmC; }
+  _aAlmHide() { const ov = this.shadowRoot && this.shadowRoot.querySelector('.aoalm'); if (ov) ov.remove(); }
+  _aAlmOff() {   /* wylacz alarm: potwierdz, wylacz syreny, uruchom skrypt z ustawien */
+    if (this._aAlmTest) { this._aAlmTest = 0; this._aAlmHide(); return; }
+    const L = this._aAlmSrc(), A = aoAlmAck(), h = this._hass, cf = this._aAlmCfg(); L.forEach((x) => A.add(x.k)); aoAlmSave();
+    const sir = L.filter((x) => /^siren\./.test(x.e)).map((x) => x.e); if (sir.length) h.callService('siren', 'turn_off', {entity_id: sir}).catch(() => {});
+    if (cf.script && h.states[cf.script]) h.callService('script', 'turn_on', {entity_id: cf.script}).catch(() => {});
+    if (h.callWS) h.callWS({type: 'fire_event', event_type: 'aurora_one_alarm_ack', event_data: {keys: L.map((x) => x.k)}}).catch(() => {});
+    AO_ALM.inst.forEach((c) => { try { c._aAlmChk(); } catch (e) { /* inna karta */ } }); }
+  _aAlmSub() {   /* potwierdzenie alarmu z innego urzadzenia */
+    if (AO_ALM.sub || !this._hass || !this._hass.connection) return; AO_ALM.sub = 1;
+    this._hass.connection.subscribeEvents((ev) => { const K = (ev && ev.data && ev.data.keys) || []; if (!Array.isArray(K)) return; const A = aoAlmAck(); K.forEach((k) => A.add(String(k))); aoAlmSave(); AO_ALM.inst.forEach((c) => { try { c._aAlmChk(); } catch (e) { /* inna karta */ } }); }, 'aurora_one_alarm_ack').catch(() => { AO_ALM.sub = 0; }); }
   _alarmSrc() {
     const L = []; if (PC.gas && this._s(PC.gas) === 'on') L.push('Wyciek gazu'); if (PC.floodK && this._s(PC.floodK) === 'on') L.push('Zalanie w kuchni'); if (PC.floodL && this._s(PC.floodL) === 'on') L.push('Zalanie w łazience');
     if (L.length) return L.join(' · ');
@@ -3326,7 +3377,8 @@ class AuroraPulseCard extends AuroraBase {
   disconnectedCallback() { if (this._lyUn) { try { this._lyUn(); } catch (e) { /* ignore */ } this._lyUn = null; } this._lySub = 0; this._pClay(false); this._pRib(false); if (this._aRbRaf) { cancelAnimationFrame(this._aRbRaf); this._aRbRaf = 0; } if (this._tdSub) { Object.keys(this._tdSub).forEach((k) => { const u = this._tdSub[k]; if (typeof u === 'function') { try { u(); } catch (e) { /* ignore */ } } }); this._tdSub = null; } if (this._tk) { clearInterval(this._tk); this._tk = null; } if (this._rsT) { clearInterval(this._rsT); this._rsT = null; } this._vsHide(false); const pb = document.getElementById('pulse-vs-btn'); if (pb) pb.remove(); }
   set hass(h) {
     aoLangSet(h);   /* jezyk interfejsu (profil HA albo wybor na urzadzeniu) */
-    this._hass = h; if (this._aLp) { try { this._aLpDraw(); } catch (e) { /* ignore */ } } if (this._aCp) { try { this._aCpDraw(); } catch (e) { /* ignore */ } } if (this._aRs) { try { this._aRsDraw(); } catch (e) { /* ignore */ } } if (!this._aLookL && h && h.callWS) { this._aLookL = 1; this._aLookLoad(); } if (!this._aHashL && h) { this._aHashL = 1; const hf = () => { const m = /^#pokoj-([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m || this._stEd) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) { /* ignore */ } setTimeout(() => this._aRsOpen(m[1]), 50); }; window.addEventListener('hashchange', hf); setTimeout(hf, 900); }   /* adres #pokoj-<id> otwiera okno pokoju (przycisk HA, NFC, Browser Mod) */ if (h && h.states && (!PC.out.weather || !h.states[PC.out.weather])) { const fw = Object.keys(h.states).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(h.states[e].state) && !(h.entities && h.entities[e] && h.entities[e].hidden)); if (fw && fw !== PC.out.weather) { PC.out.weather = fw; this._fcAt = 0; } }   /* bez encji pogody w konfiguracji: pierwsza dzialajaca */
+    this._hass = h; if (!this._stEd) { try { this._aAlmChk(); } catch (e) { /* alarm */ } }   /* pelnoekranowy alarm */
+    if (this._aLp) { try { this._aLpDraw(); } catch (e) { /* ignore */ } } if (this._aCp) { try { this._aCpDraw(); } catch (e) { /* ignore */ } } if (this._aRs) { try { this._aRsDraw(); } catch (e) { /* ignore */ } } if (!this._aLookL && h && h.callWS) { this._aLookL = 1; this._aLookLoad(); } if (!this._aHashL && h) { this._aHashL = 1; const hf = () => { const m = /^#pokoj-([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m || this._stEd) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) { /* ignore */ } setTimeout(() => this._aRsOpen(m[1]), 50); }; window.addEventListener('hashchange', hf); setTimeout(hf, 900); }   /* adres #pokoj-<id> otwiera okno pokoju (przycisk HA, NFC, Browser Mod) */ if (h && h.states && (!PC.out.weather || !h.states[PC.out.weather])) { const fw = Object.keys(h.states).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(h.states[e].state) && !(h.entities && h.entities[e] && h.entities[e].hidden)); if (fw && fw !== PC.out.weather) { PC.out.weather = fw; this._fcAt = 0; } }   /* bez encji pogody w konfiguracji: pierwsza dzialajaca */
     if (!this._built) return; this._pLySub();
     if (this._gdMapEl) { try { this._gdMapEl.hass = h; this._pGdMapAcc(); } catch (e) { /* ignore */ } }
     if (this._rq) return; this._rq = setTimeout(() => { this._rq = null; try { this._pRender(); if (this._ed && this._ed.dev === 'phone' && !this.shadowRoot.querySelector('#hero .edpf')) this._pEdDraw(); } catch (e) { console.error('aurora-pulse', e); } }, 120);
@@ -5748,7 +5800,8 @@ class AuroraPulseSaver extends AuroraSaverBase {
   _svDrift() { const w = this.shadowRoot.querySelector('.pvw'); if (!w || this._sed) return; const a = Date.now() / 60000; w.style.transform = `translate(${(Math.sin(a / 3) * 2.2).toFixed(2)}vw, ${(Math.cos(a / 4) * 2.4).toFixed(2)}vh)`; }
   set hass(h) {
     aoLangSet(h);   /* jezyk interfejsu (profil HA albo wybor na urzadzeniu) */
-    this._hass = h; if (!this._built || this._phone) return; auroraLySub(this, () => { this._sg = ''; if (this._hass && !this._sed) this.hass = this._hass; }); if (!this._svVis()) return;
+    this._hass = h; try { this._aAlmChk(); } catch (e) { /* alarm */ }   /* pelnoekranowy alarm takze na wygaszaczu */
+    if (!this._built || this._phone) return; auroraLySub(this, () => { this._sg = ''; if (this._hass && !this._sed) this.hass = this._hass; }); if (!this._svVis()) return;
     if (!document.getElementById('pastel-vs-hide')) { const vh = document.createElement('style'); vh.id = 'pastel-vs-hide'; vh.textContent = '#voice-satellite-ui > *:not(.vs-start-btn):not([class*="toast"]), #voice-satellite-ui canvas { display: none !important; pointer-events: none !important; }'; document.head.appendChild(vh); }   /* wygaszacz: bez nakladki asystenta (rozmyte tlo) - karta ekranu glownego usuwa ten styl przy odlaczeniu */ const c0 = this._config && this._config.cfg; if (c0 && typeof c0 === 'object') { if (!this._pcSv) this._pcSv = Object.assign({}, this._config.empty ? PC_EMPTY : PC0, c0); PC = this._pcSv; } else PC = PC0;    /* wlasne ustawienia wygaszacza, niezalezne od innych dashboardow */
     let st = this._s(PC.out.weather) || ''; const night = st === 'clear-night' || this._s('sun.sun') === 'below_horizon'; if (night && st === 'sunny') st = 'clear-night';
     const ot = this._n(PC.out.t), oh = this._n(PC.out.h), wx = this._aWxI(st) || ['mdi:weather-cloudy', st], hs = this._pHs(), th = pulseThemeId(this._config), mdv = th === 'material' ? mdVId(this._config) : '', thc = th ? (th === 'material' ? MD_V.find((x) => x.id === mdv) : (PTH_HS[th] || PTHEMES[th].hs)) : null;
