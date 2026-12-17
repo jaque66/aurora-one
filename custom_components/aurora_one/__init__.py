@@ -14,6 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
 from .const import DOMAIN, LOADER, PANEL_ELEMENT, PANEL_URL, URL_BASE
+from .schedule import async_setup_schedules
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -38,6 +39,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         require_admin=True,
         config={},
     )
+    await async_setup_schedules(hass)   # harmonogram blokad urzadzen (np. TV)
     return True
 
 

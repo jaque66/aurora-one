@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.10 – w przygotowaniu
 
+- **Jasne motywy – czytelność we wszystkich widokach:** kolory stanu zaprojektowane pod ciemne tło (zielony „Dobre” / „online”, żółty ostrzeżeń i baterii, błękitny wilgotności, pomarańczowy, turkusowy) mają w trybie jasnym ciemniejsze, czytelne odpowiedniki; Program TV ma w trybie jasnym ciemny tekst niezależnie od motywu Home Assistanta (wcześniej nazwy kanałów były białe na białym). Sprawdzone narzędziem `tools/contrast.py` w każdym widoku.
 - Edytor: przewijane listy w panelu (np. monitorowane urządzenia, encje, światła) nie wracają już na górę po zaznaczeniu pozycji.
 - Pokój „Stan”: kolejność ikon monitorowanych urządzeń ustawiasz, przeciągając wiersze listy za ⠿.
 - **Pokój „Stan” – nowy wygląd:** ikona pokoju, wartości z pełną jednostką (np. „22,4 °C”, „58 %”) obok siebie w zaokrąglonym polu z delikatnym tłem (jaśniejszym w trybie ciemnym, ciemniejszym w jasnym), a pod nimi **ikony monitorowanych urządzeń widoczne cały czas** – kolorowa, gdy urządzenie jest aktywne (świeci, grzeje, gra, otwarte, wykryto ruch), szara, gdy nie. W edytorze wybierasz, które urządzenia monitorować (podpowiadane z pokoju i jego obszaru), czy pokazać ikonę pokoju oraz co otwiera dotknięcie: okno pokoju albo cały widok pokoju.
