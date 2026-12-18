@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.11 – w przygotowaniu
 
+- Jasny motyw – Szkoła, Frekwencja: bez szarego kwadratu (przyciętej poświaty) za wskaźnikiem kołowym.
 - **Pełnoekranowy alarm:** gdy zadziała czujnik zalania, dymu, gazu lub czadu, włączy się syrena albo centrala alarmu zostanie wyzwolona, cały ekran – dashboard i wygaszacz – zmienia się w czerwony alarm z nazwą czujnika, pomieszczeniem i godziną. Dotknięcie w dowolnym miejscu wyłącza alarm: chowa go na wszystkich urządzeniach (konto administratora), wyłącza włączone syreny i opcjonalnie uruchamia wybrany skrypt. Ustawienia (włącz/wyłącz, skrypt, próbny alarm) w edytorze – ustawienia całego dashboardu.
 - Edytor na ekranie dotykowym: listy z przeciąganiem (np. monitorowane urządzenia kafelka „Stan”) dają się przewijać palcem – kolejność zmienia się, przeciągając za uchwyt ⠿; lista monitorowanych urządzeń pokazuje się w całości.
 - Kafelek pokoju „Stan”: do monitorowania dostępne wszystkie urządzenia pokoju z dwoma stanami – także czujniki (dym, zalanie, gaz i inne), nawilżacze, podgrzewacze wody, zawory, syreny, alarmy i przełączniki pomocnicze, z pasującymi ikonami.
