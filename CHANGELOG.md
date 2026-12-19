@@ -2,7 +2,7 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
-## 1.0.4-beta.11 – w przygotowaniu
+## 1.0.4-beta.11 (2026-12-19) – wydanie testowe
 
 - Pralka: gdy w konfiguracji nie wskazano pokoju pralki, pokój wykrywa się sam (obszar HA pralki, inaczej łazienka) – sekcja Pralka w widoku pokoju i przejście z powiadomień działają bez dodatkowego ustawienia.
 - **Nowy szablon pokoju „Panel”** (tablet i telefon) z nowym kafelkiem **Panel pokoju**: nagłówek z ikoną pokoju, ruchem i oknami, dużą temperaturą, wilgotnością z trendem, min/max i wygładzonym wykresem z 24 h; oświetlenie – przełącznik wszystkich świateł, główna lampa z suwakiem jasności, pozostałe światła i sceny pokoju; rolety – pozycja, góra/stop/dół i 100/80/50%; czujniki i status – ruch z czasem, okna, drzwi, klimat, oczyszczacz i inne; termostat – temperatura, cel, tryb, w górę/w dół; multimedia – okładka, sterowanie, głośność i źródła (Spotify, Netflix…). Sekcje, których pokój nie ma, nie pokazują się. Sekcje można też dodawać pojedynczo z katalogu („Panel pokoju”). Szablon wybierasz w edytorze szablonu pokoju: Układ szablonu → Panel.
