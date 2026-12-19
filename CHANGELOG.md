@@ -2,6 +2,12 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4-beta.12 – w przygotowaniu
+
+- Panel pokoju – nagłówek: przełącznik temperatura / wilgotność (duża wartość, min/max i wykres z 24 h w kolorze wartości); czujnik ruchu tylko w sekcji „Czujniki i status”.
+- Panel pokoju – oświetlenie: każda lampa pokoju osobno – włącz/wyłącz, suwak jasności (gdy lampa ma ściemnianie) i przycisk koloru i barwy bieli (gdy lampa je ma); licznik włączonych; na telefonie suwak pod nazwą lampy.
+- Panel pokoju: rolety i multimedia wykrywane także z obszaru HA pokoju; nowa sekcja **Pralka** (faza, czas do końca, pasek postępu, „czeka na wyjęcie”) – pralka z konfiguracji albo z obszaru HA pokoju.
+
 ## 1.0.4-beta.11 (2026-12-19) – wydanie testowe
 
 - Pralka: gdy w konfiguracji nie wskazano pokoju pralki, pokój wykrywa się sam (obszar HA pralki, inaczej łazienka) – sekcja Pralka w widoku pokoju i przejście z powiadomień działają bez dodatkowego ustawienia.
