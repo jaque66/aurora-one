@@ -4,6 +4,9 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.12 – w przygotowaniu
 
+- Panel pokoju: własne nazwy encji na kafelkach (pole pod encją w edytorze; puste = nazwa z Home Assistanta).
+- Szablon pokoju „Panel” bez górnego paska pokoi – nazwa pokoju w nagłówku to lista rozwijana, wybór przełącza pokój.
+- Edytor na telefonie: stronę da się przewinąć do samego końca nad panelem edytora (bez chowania panelu).
 - Panel pokoju: wybór encji na każdym kafelku, osobno dla każdego pokoju (edytor → kafelek → „Encje na kafelku”): oświetlenie, rolety, multimedia i czujniki – zaznaczanie i kolejność przeciąganiem; termostat, pralka i dodatkowy czujnik nagłówka – wybór z listy; „Wróć do automatycznego wyboru”. Rolety: kilka wybranych rolet na jednym kafelku. Czujniki i status: dowolne czujniki (CO₂, PM2.5, moc, bateria i inne).
 - Panel pokoju – nagłówek: dodatkowy czujnik z wykresem (domyślnie natężenie światła; w edytorze do wyboru moc, energia, CO₂, PM2.5, VOC, hałas, ciśnienie albo konkretny czujnik) – kolejny przycisk obok temperatury i wilgotności, a w pokoju bez tych czujników główna wartość i wykres.
 - Panel pokoju – multimedia: wszystkie odtwarzacze pokoju; wybrany z pełnym sterowaniem, pozostałe w krótkich wierszach (odtwórz/pauza, zasilanie, dotknięcie – wybór).
