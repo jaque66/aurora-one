@@ -662,8 +662,8 @@ class AuroraBase extends HTMLElement {
   _nowItems() {
     if (!this._hass) return []; const st = this._hass.states, L = [], nm = (e) => (st[e] && st[e].attributes.friendly_name) || e;
     const ws = this._s(PC.wash.status);
-    if (ws === 'end') { const o = st[PC.wash.status], m = o ? Math.max(0, Math.round((Date.now() - new Date(o.last_changed).getTime()) / 60000)) : 0; L.push({ic: 'mdi:washing-machine', t: 'Pranie zakończone', sub: m >= 5 ? 'czeka od ' + (m >= 90 ? Math.floor(m / 60) + ' godz.' : m + ' min') : 'do wyjęcia', go: 'pokoj-lazienka', w: 1}); }
-    else if (ws && !PC.wash.idle.includes(ws)) L.push({ic: 'mdi:washing-machine', t: 'Pralka pracuje', sub: ((PC.wash.phase[ws] || '') + this._washLeft()).replace(/^ · /, ''), go: 'pokoj-lazienka'});
+    if (ws === 'end') { const o = st[PC.wash.status], m = o ? Math.max(0, Math.round((Date.now() - new Date(o.last_changed).getTime()) / 60000)) : 0; L.push({ic: 'mdi:washing-machine', t: 'Pranie zakończone', sub: m >= 5 ? 'czeka od ' + (m >= 90 ? Math.floor(m / 60) + ' godz.' : m + ' min') : 'do wyjęcia', go: 'pokoj-' + (this._aWashRoom() || 'lazienka'), w: 1}); }
+    else if (ws && !PC.wash.idle.includes(ws)) L.push({ic: 'mdi:washing-machine', t: 'Pralka pracuje', sub: ((PC.wash.phase[ws] || '') + this._washLeft()).replace(/^ · /, ''), go: 'pokoj-' + (this._aWashRoom() || 'lazienka')});
     if (PC.door && this._s(PC.door) === 'on') { const m = Math.max(0, Math.round((Date.now() - new Date(st[PC.door].last_changed).getTime()) / 60000)); L.push({ic: 'mdi:door-open', t: 'Drzwi wejściowe otwarte', sub: m + ' min', go: 'pokoj-przedpokoj', w: 1}); }
     const np = this._nowPlaying(); if (np) L.push({ic: np.kind === 'radio' ? 'mdi:radio' : 'mdi:music', t: np.title, sub: [np.sub, np.where].filter(Boolean).join(' · '), go: np.go, eq: 1, qa: np.eid ? ['Pauza', 'media_player.media_pause', [np.eid]] : null});
     const tv = [], tvE = []; PC.rooms.forEach((r) => (r.mp || []).forEach((e) => { const s2 = st[e]; if (!s2 || ['off', 'unavailable', 'unknown', 'standby'].includes(s2.state)) return; if (/radio/i.test(e + ' ' + nm(e))) return; if (np && np.kind === 'media' && np.where === nm(e)) return; tv.push(r.name); tvE.push(e); }));
@@ -780,6 +780,10 @@ class AuroraBase extends HTMLElement {
     const n = Date.now(); const status = n < s ? 'Zaczyna się za ' + dur(s - n).trim() : n < e ? 'Trwa, koniec za ' + dur(e - n).trim() : 'Zakończona';
     return {line: f(s) + ' – ' + f(e), full: f(s) + ' do ' + f(e) + ' (' + dur(e - s).trim() + ')', status};
   }
+  _aWashRoom() {   /* pokoj pralki: z konfiguracji, a gdy brak – pokoj, w ktorego obszarze HA jest pralka (lub jej urzadzenie), albo lazienka */
+    const W = PC.wash || {}; if (W.room) return W.room; if (this._aWashR && Date.now() - this._aWashR.t < 60000) return this._aWashR.v; const R = PC.rooms || []; let v = '';
+    try { const r = R.find((x) => this._aAreaEnts && this._aAreaEnts(x).indexOf(W.status) >= 0); if (r) v = r.id; } catch (e) { v = ''; }
+    if (!v) { const r = R.find((x) => /łazien|lazien|bath/i.test((x.id || '') + ' ' + (x.name || ''))); if (r) v = r.id; } this._aWashR = {v, t: Date.now()}; return v; }
   _washLeft() { const t = new Date(this._s(PC.wash.end)).getTime(); if (isNaN(t)) return ''; const m = Math.max(0, Math.round((t - Date.now()) / 60000)); return ' · zostało ' + Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); }
   async _fetchEv(a, b) {
     const out = []; const cals = Object.keys(this._hass.states).filter((e) => e.startsWith('calendar.'));
@@ -4969,7 +4973,7 @@ class AuroraPulseCard extends AuroraBase {
       `${r.msg ? `<div class="vc gl"><h4>Panel w pokoju</h4><button class="row" data-a="msgdlg" data-r="${esc(r.id)}"><ha-icon icon="mdi:message-text-outline"></ha-icon><div><b>Wyślij wiadomość na panel</b><small>tekst wyświetli się na ekranie w pokoju</small></div></button></div>` : ''}`,
       `${dev.length ? '<div class="vc gl"><h4>Urządzenia</h4>' + dev.map((x) => { const s = this._s(x[0]), o = s === 'on'; return `<button class="row${o ? ' on' : ''}" data-a="tg" data-e="${esc(x[0])}"><ha-icon icon="${x[2] || 'mdi:power'}"></ha-icon><div><b>${esc(x[1])}</b><small>${o ? 'włączone' : s === 'unavailable' ? 'niedostępne' : 'wyłączone'}</small></div>${this._pBp(x[0]) ? `<i class="bp">${this._pBp(x[0])}</i>` : ''}<span class="sw"></span></button>`; }).join('') + '</div>' : ''}`,
       `${cvs.length ? '<div class="vc gl"><h4>Zasłony i bramy</h4>' + cvs.map((x) => this._pCoverRow(x[0], x[1])).join('') + '</div>' : ''}`,
-      `${(PC.wash && PC.wash.status && PC.wash.room === r.id) ? this._pWashCard() : ''}`,
+      `${(PC.wash && PC.wash.status && this._aWashRoom() === r.id) ? this._pWashCard() : ''}`,
       `${mp.length ? '<div class="vc gl"><h4>Multimedia</h4>' + mp.map((e) => this._pMp(e)).join('') + '</div>' : ''}`,
       `${(r.energy && this._pEnOn()) ? this._vw_energia() : ''}`,
       `${cT ? `<div class="vc gl"><h4>Temperatura · 24 h</h4>${cT}</div>` : ''}`,
@@ -5302,7 +5306,7 @@ class AuroraPulseCard extends AuroraBase {
     if (PC.floodK) L.push({entity: PC.floodK, type: 'leak', name: 'KUCHNIA', room: 'KUCHNIA'}); if (PC.floodL) L.push({entity: PC.floodL, type: 'leak', name: 'ŁAZIENKA', room: 'ŁAZIENKA'});
     if (PC.gas) L.push({entity: PC.gas, type: 'gas', name: 'KUCHNIA', room: 'KUCHNIA'});
     if (PC.alarm) L.push({entity: PC.alarm, type: 'alarm', name: 'ALARM', room: 'DOM'});
-    if (PC.wash && PC.wash.status) { const wr = (PC.rooms || []).find((x) => x.id === PC.wash.room); L.push({entity: PC.wash.status, type: 'washer', name: 'PRALKA', room: wr ? up(wr.name) : 'ŁAZIENKA'}); }
+    if (PC.wash && PC.wash.status) { const wr = (PC.rooms || []).find((x) => x.id === this._aWashRoom()); L.push({entity: PC.wash.status, type: 'washer', name: 'PRALKA', room: wr ? up(wr.name) : 'ŁAZIENKA'}); }
     if (PC.pm) L.push({entity: PC.pm, type: 'air', name: 'POWIETRZE', room: ''});
     return L.filter((x) => x.entity);
   }
