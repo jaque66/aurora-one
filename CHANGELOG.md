@@ -4,6 +4,9 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.4-beta.12 – w przygotowaniu
 
+- Panel pokoju – nagłówek: dodatkowy czujnik z wykresem (domyślnie natężenie światła; w edytorze do wyboru moc, energia, CO₂, PM2.5, VOC, hałas, ciśnienie albo konkretny czujnik) – kolejny przycisk obok temperatury i wilgotności, a w pokoju bez tych czujników główna wartość i wykres.
+- Panel pokoju – multimedia: wszystkie odtwarzacze pokoju; wybrany z pełnym sterowaniem, pozostałe w krótkich wierszach (odtwórz/pauza, zasilanie, dotknięcie – wybór).
+- Panel pokoju – czujniki i status: natężenie światła (lx); dotknięcie urządzenia z dodatkowymi opcjami otwiera okienko opcji: wentylator / oczyszczacz (prędkość, tryby, oscylacja, kierunek), nawilżacz (wilgotność, tryby), podgrzewacz wody (temperatura, tryb pracy), odkurzacz (start, pauza, stop, do stacji, znajdź, moc ssania), roleta (pozycja), odtwarzacz (sterowanie, głośność, źródło, tryb dźwięku); światła i klimat w swoich oknach.
 - Panel pokoju – nagłówek: przełącznik temperatura / wilgotność (duża wartość, min/max i wykres z 24 h w kolorze wartości); czujnik ruchu tylko w sekcji „Czujniki i status”.
 - Panel pokoju – oświetlenie: każda lampa pokoju osobno – włącz/wyłącz, suwak jasności (gdy lampa ma ściemnianie) i przycisk koloru i barwy bieli (gdy lampa je ma); licznik włączonych; na telefonie suwak pod nazwą lampy.
 - Panel pokoju: rolety i multimedia wykrywane także z obszaru HA pokoju; nowa sekcja **Pralka** (faza, czas do końca, pasek postępu, „czeka na wyjęcie”) – pralka z konfiguracji albo z obszaru HA pokoju.
