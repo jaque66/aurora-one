@@ -4,9 +4,9 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.5-beta.1 – w przygotowaniu
 
-- **Nagłówek każdego widoku:** przełącznik automatyzacji widoku (np. automatyczne gaszenie świateł w pokoju), dzwonek z liczbą uwag otwierający okno powiadomień (zakładki i akcje jak na kafelku Powiadomienia) i skrót do Ustawień.
+- **Nagłówek każdego widoku:** na tablecie godzina z datą i aktualna pogoda (dotknięcie – widok Pogoda); przełącznik automatyzacji widoku (np. automatyczne gaszenie świateł w pokoju), dzwonek z liczbą uwag otwierający okno powiadomień (zakładki i akcje jak na kafelku Powiadomienia) i skrót do Ustawień.
 - **Menu w nagłówku we wszystkich widokach:** nazwa widoku rozwija menu – Ekran główny, Pomieszczenia (z ikonami w kolorach pokoi) i Widoki (wszystkie dostępne, także własne); bieżący zaznaczony; na tablecie w dwóch kolumnach.
-- **Ukryj dock** (Ustawienia → Wygląd, osobno na każdym urządzeniu): pasek nawigacji chowa się, a treść zajmuje jego miejsce; uchwyt przy lewej (tablet) albo dolnej (telefon) krawędzi wysuwa dock, który po wyborze lub kilku sekundach chowa się znowu.
+- **Ukryj dock** (Ustawienia → Wygląd, osobno na każdym urządzeniu): pasek nawigacji chowa się, a treść (ekran główny i widoki) zajmuje jego miejsce; uchwyt przy lewej (tablet) albo dolnej (telefon) krawędzi wysuwa dock, który po wyborze lub kilku sekundach chowa się znowu.
 - Porządki w encjach otwierają się także z menu „Więcej” na telefonie (wcześniej komunikat „widok niedostępny”).
 - **Porządki w encjach** (nowy widok w menu „Więcej”, tylko administrator): skan rejestru Home Assistanta i lista niedziałających encji w trzech grupach – *osierocone* (integracja już ich nie dostarcza, np. stare przeglądarki z browser_mod) do usunięcia, *niedostępne* (urządzenie nie odpowiada) do wyłączenia albo ukrycia, *integracje z błędem* (tylko informacja – encji nie należy usuwać). Grupy wg integracji / urządzenia, wyszukiwarka, zaznaczanie grup i pojedynczych encji, potwierdzenie przed każdą operacją, postęp i ponowne sprawdzenie. Nic nie dzieje się samo.
 
