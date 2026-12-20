@@ -98,7 +98,7 @@ Warunek zakończenia: każdy kafelek da się w pełni ustawić bez YAML na telef
 
 ## Postęp
 
-- [ ] Etap 0 – przygotowanie
+- [x] Etap 0 – przygotowanie (2026-12-20: gałąź v2, `tools/codemap.py`, `tools/perf.py` + punkt wyjścia, test dymny z widokami i oknami, `tools/visdiff.py` + wzorzec galerii; opis w `docs/v2/README.md`)
 - [ ] Etap 1 – fundament karty
 - [ ] Etap 2 – konfiguracja w integracji
 - [ ] Etap 3 – start bez konfiguracji

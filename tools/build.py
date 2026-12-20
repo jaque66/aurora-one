@@ -88,6 +88,13 @@ if __name__ == '__main__':
         raise SystemExit(__doc__)
     ver = sys.argv[1]
     build(ver)
+    try:
+        br = subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        br = ''
+    if br == 'v2' and '--install' not in sys.argv and '--no-ha' not in sys.argv:   # galaz 2.0: bez instalacji w HA (chyba ze --install)
+        print('gałąź v2: zbudowano bez instalacji w Home Assistancie (wgranie: --install)')
+        sys.argv.append('--no-ha')
     if '--no-ha' not in sys.argv:
         os.makedirs(os.path.dirname(WWW), exist_ok=True)
         shutil.copyfile(DIST, WWW)
