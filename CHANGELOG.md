@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.5-beta.1 – w przygotowaniu
+
+- **Porządki w encjach** (Ustawienia, tylko administrator): skan rejestru Home Assistanta i lista niedziałających encji w trzech grupach – *osierocone* (integracja już ich nie dostarcza, np. stare przeglądarki z browser_mod) do usunięcia, *niedostępne* (urządzenie nie odpowiada) do wyłączenia albo ukrycia, *integracje z błędem* (tylko informacja – encji nie należy usuwać). Grupy wg integracji / urządzenia, wyszukiwarka, zaznaczanie grup i pojedynczych encji, potwierdzenie przed każdą operacją, postęp i ponowne sprawdzenie. Nic nie dzieje się samo.
+
 ## 1.0.4 (2026-12-20) – wydanie stabilne
 
 Zbiera wszystkie zmiany z wydań testowych 1.0.4-beta.1 … 1.0.4-beta.12 (szczegóły poniżej). Najważniejsze:
