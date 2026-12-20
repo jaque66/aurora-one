@@ -2,6 +2,20 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 1.0.4 (2026-12-20) – wydanie stabilne
+
+Zbiera wszystkie zmiany z wydań testowych 1.0.4-beta.1 … 1.0.4-beta.12 (szczegóły poniżej). Najważniejsze:
+
+- **Widok pokoju „Panel”** z kafelkiem **Panel pokoju**: nagłówek z temperaturą / wilgotnością / dodatkowym czujnikiem i wykresem z 24 h, oświetlenie (każda lampa z jasnością i kolorem), rolety, czujniki i status z okienkami opcji urządzeń, termostat, multimedia (wszystkie odtwarzacze), pralka; wybór encji i własne nazwy na każdym kafelku; menu pokoi w nagłówku okna.
+- **Pełnoekranowy alarm** (zalanie, dym, gaz, czad, syrena, centrala) na dashboardzie i wygaszaczu – dotknięcie wyłącza.
+- **Harmonogram blokady urządzeń** (np. telewizora) – działa w integracji, także bez otwartego dashboardu.
+- **Nowe kafelki i wyglądy:** Pasek pokoi, Światła – siatka, Sceny i tryby, Klimat i klimatyzacja (z wyglądem „Panel”), pokój „Stan” (monitorowane urządzenia, obecność, okna i drzwi), pokój „Własny” ze swobodnym rozmieszczeniem i zmianą rozmiaru elementów.
+- **Jasne motywy:** czytelne kolory, tła i obramowania we wszystkich widokach i oknach (także Radio, Program TV, dock z przezroczystością).
+- **Edytor:** szablony kafelków, kopie zapasowe układu, podgląd rozmiaru, wygodniejsza edycja na telefonie i ekranie dotykowym, przeciąganie kafelków w widokach z sekcjami.
+- Potwierdzanie wrażliwych akcji (zamki, bramy, garaż), mój wygląd na wszystkich urządzeniach, okno pokoju z dowolnego miejsca, faza księżyca na wygaszaczu, ikona integracji, testy i galeria kafelków.
+
+Aktualizacja z wersji 1.0.3: po instalacji zrestartuj Home Assistanta (nowy kod integracji – harmonogram blokad).
+
 ## 1.0.4-beta.12 (2026-12-19) – wydanie testowe
 
 - Panel pokoju: własne nazwy encji na kafelkach (pole pod encją w edytorze; puste = nazwa z Home Assistanta).
