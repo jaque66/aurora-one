@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 1.0.5-beta.1 – w przygotowaniu
 
+- Panel pokoju (sekcja Oświetlenie) i kafelek Stan: do wyboru są wszystkie światła i przełączniki pokoju – wcześniej encje z „hdmi” w nazwie (np. listwa podświetlenia za telewizorem) były pomijane i nie dało się ich dodać.
 - **Nagłówek każdego widoku:** na tablecie godzina z datą i aktualna pogoda (dotknięcie – widok Pogoda); przełącznik automatyzacji widoku (np. automatyczne gaszenie świateł w pokoju), dzwonek z liczbą uwag otwierający okno powiadomień (zakładki i akcje jak na kafelku Powiadomienia) i skrót do Ustawień.
 - **Menu w nagłówku we wszystkich widokach:** nazwa widoku rozwija menu – Ekran główny, Pomieszczenia (z ikonami w kolorach pokoi) i Widoki (wszystkie dostępne, także własne); bieżący zaznaczony; na tablecie w dwóch kolumnach.
 - **Ukryj dock** (Ustawienia → Wygląd, osobno na każdym urządzeniu): pasek nawigacji chowa się, a treść (ekran główny i widoki) zajmuje jego miejsce; uchwyt przy lewej (tablet) albo dolnej (telefon) krawędzi wysuwa dock, który po wyborze lub kilku sekundach chowa się znowu.
