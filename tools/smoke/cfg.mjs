@@ -122,6 +122,17 @@ const YAML = {type: 'custom:aurora-one-card', cfg: M.CFG, studio_theme: 'dark', 
   check('panel: import ustawień i układu', I.c.cfg.rooms[0].id === 'imp' && layoutSet && layoutSet.studio.tiles.x === 1, JSON.stringify(I.c.cfg.rooms));
   const E3 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('panel bez błędów w konsoli', !E3.length, E3.slice(0, 3).join(' || '));
 }
+{ __E(); /* 11. Wyczysc YAML: w kartach Aurora One zostaje type (i mode), kopia calej konfiguracji przed zmiana */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {studio_theme: 'dark'}, rev: 3, at: 1, src: 'migration'}); const base = I.callWS; let saved = null, bak = null;
+  const LC = {views: [{path: 'home', cards: [Object.assign({}, YAML)]}, {path: 'wygaszacz', cards: [Object.assign({}, YAML, {mode: 'saver'})]}, {path: 'inne', cards: [{type: 'entities', cfg: 'nie ruszac'}]}]};
+  I.callWS = async (m) => { if (m.type === 'lovelace/config') return JSON.parse(JSON.stringify(LC)); if (m.type === 'lovelace/config/save') { saved = m.config; return null; } if (m.type === 'frontend/set_system_data' && /^aurora_yamlbak:/.test(m.key)) { bak = m.value; return null; } return base(m); };
+  const card = mk(win, I, true, YAML); await wait(400); card._pOpen('dom'); await wait(300); const q = (x) => card.shadowRoot.querySelector(x);
+  check('przycisk Wyczyść YAML widoczny', !!q('[data-hs="yaml"]'));
+  q('[data-hs="yaml"]').click(); await wait(30); check('Wyczyść YAML pyta o potwierdzenie', !saved && /Na pewno/.test(q('[data-hs="yaml"]').textContent)); q('[data-hs="yaml"]').click(); await wait(300);
+  const c0 = saved && saved.views[0].cards[0], c1 = saved && saved.views[1].cards[0], c2 = saved && saved.views[2].cards[0];
+  check('YAML: zostaje type (i mode wygaszacza), inne karty bez zmian', c0 && JSON.stringify(c0) === '{"type":"custom:aurora-one-card","mode":"x"}' && c1.mode === 'saver' && !c1.cfg && c2.cfg === 'nie ruszac', JSON.stringify(saved && saved.views.map((v) => v.cards[0])).slice(0, 160));
+  check('kopia konfiguracji przed czyszczeniem', bak && bak.config.views[0].cards[0].cfg && !q('[data-hs="yaml"]'));
+}
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
 process.exit(fails ? 1 : 0);
