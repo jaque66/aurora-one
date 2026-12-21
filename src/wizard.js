@@ -12,7 +12,8 @@ const awSlug = (s) => String(s || '').toLowerCase().replace(/ł/g, 'l').normaliz
 const awShort = (name, area) => { let n = String(name || '').replace(new RegExp('^\\s*' + String(area || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s:\\-_]*', 'i'), '').trim() || name; n = n.replace(/\s+(light|lampa|światło|swiatlo)$/i, '').trim() || n; return (n.slice(0, 1).toUpperCase() + n.slice(1)).slice(0, 16); };
 
 Object.assign(AuroraOneCard.prototype, {
-  _awNeeded() { const c = this._config || {}; return !this._aoeInFrame() && !c.setup && !(c.cfg && Array.isArray(c.cfg.rooms) && c.cfg.rooms.length) && !(this._lyOv && this._lyOv.studio && this._lyOv.studio.tiles && Object.keys(this._lyOv.studio.tiles).length); },
+  _awNeeded() { const c = this._config || {}; if (!AO_CF.got && !AO_CF.off && this._hass && this._hass.connection && typeof this._hass.connection.subscribeMessage === 'function') return false;   /* 2.0: czekaj na konfiguracje z integracji */
+    return !this._aoeInFrame() && !c.setup && !(c.cfg && Array.isArray(c.cfg.rooms) && c.cfg.rooms.length) && !(this._lyOv && this._lyOv.studio && this._lyOv.studio.tiles && Object.keys(this._lyOv.studio.tiles).length); },
   _aoPreview() {   /* karta w podgladzie edytora karty HA (dodawanie / edycja karty) */
     if (this.preview === true || this.hasAttribute('preview')) return true; let n = this; for (let i = 0; i < 40 && n; i++) { n = n.parentNode || (n.host || null); if (n && n.nodeType === 11) n = n.host; if (n && n.tagName && /^(HUI-CARD-PREVIEW|HUI-DIALOG-EDIT-CARD|HUI-CARD-PICKER|HUI-DIALOG-CREATE-CARD|HUI-CARD-ELEMENT-EDITOR)$/.test(n.tagName)) return true; } return false; },
   _aoPrevScreen() {   /* zamiast dashboardu w malym okienku podgladu: krotka instrukcja */
@@ -30,6 +31,8 @@ Object.assign(AuroraOneCard.prototype, {
   },
   _awUrl() { if (this._awTgt) return this._awTgt; const p = location.pathname.split('/')[1] || 'lovelace'; return p === 'lovelace' ? null : p; },   /* _awTgt: nowy dashboard z panelu Aurora One */
   _awDash() { return this._awTgt || location.pathname.split('/')[1] || 'lovelace'; },
+  async _awCfgPut(card) {   /* 2.0: ustawienia do integracji Aurora One, w YAML dashboardu zostaje samo `type` (starsza integracja bez API - jak dotad, w YAML) */
+    if (!card || !card.cfg) return card; try { await this._hass.callWS({type: 'aurora_one/config/set', dashboard: this._awDash().toLowerCase(), cfg: card.cfg, opts: aoCfgOpts(card), src: 'wizard'}); return {type: card.type}; } catch (e) { console.warn('aurora-one: zapis ustawien w integracji nie powiodl sie - zostaja w YAML', e); return card; } },
   async _awSaveDash(card) {   /* zapis karty w dashboardzie: widok glowny + /wygaszacz (pozostale widoki bez zmian) */
     const url = this._awUrl(); let conf = {}; try { conf = await this._hass.callWS({type: 'lovelace/config', url_path: url}); } catch (e) { conf = {}; }
     conf = JSON.parse(JSON.stringify(conf || {})); const V = Array.isArray(conf.views) ? conf.views : [], hasOne = (v) => JSON.stringify(v).indexOf('custom:aurora-one-card') >= 0;
@@ -41,7 +44,7 @@ Object.assign(AuroraOneCard.prototype, {
     try { const card = Object.assign({type: 'custom:aurora-one-card'}, this._config || {}, {setup: 'free', empty: true, cfg: Object.assign({}, (this._config || {}).cfg || {}, {rooms: []})}); delete card.mode;
       { const H = this._hass.states, c0 = card.cfg, o0 = Object.assign({}, c0.out || {}); if (!o0.weather || !H[o0.weather]) { const fw = Object.keys(H).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(H[e].state)); if (fw) { o0.weather = fw; c0.out = o0; } } if (!c0.warn) { const wr = Object.keys(H).find((e) => Array.isArray((H[e].attributes || {}).warnings)); if (wr) c0.warn = wr; } }   /* tryb swobodny: pierwsza dzialajaca encja pogody i czujnik ostrzezen */
       const v = Object.assign({}, this._lyOv || {}, {v: 2, studio: {tiles: {}, tablet: {cols: 48, rows: 32, pos: {}}, desktop: {cols: 48, rows: 32, pos: {}}, phone: {cols: 8, rh: 16, pos: {}}}});
-      await this._hass.callWS({type: 'frontend/set_system_data', key: 'aurora_layout:' + (this._awTgt || (location.pathname.split('/')[1]) || 'default'), value: v}); this._lyOv = v; const pth = await this._awSaveDash(card); this._pToast('Pusta siatka gotowa – otwieram edytor'); setTimeout(() => { location.replace('/' + this._awDash() + '/' + pth + '?aoedit=1'); }, 600);
+      await this._hass.callWS({type: 'frontend/set_system_data', key: 'aurora_layout:' + (this._awTgt || (location.pathname.split('/')[1]) || 'default'), value: v}); this._lyOv = v; const pth = await this._awSaveDash(await this._awCfgPut(card)); this._pToast('Pusta siatka gotowa – otwieram edytor'); setTimeout(() => { location.replace('/' + this._awDash() + '/' + pth + '?aoedit=1'); }, 600);
     } catch (e) { this._pToast('Nie udało się zapisać: ' + ((e && e.message) || e)); } },
   _awInv() {   /* obszary z encjami (rejestry HA w przegladarce) */
     const H = this._hass, st = H.states, A = H.areas || {}, D = H.devices || {}, ER = H.entities || {}, areas = {}; const free = [];
@@ -141,7 +144,7 @@ Object.assign(AuroraOneCard.prototype, {
   async _awCreate() {   /* zapis konfiguracji i przejscie do dashboardu */
     const W = this._aw; if (!W || W.busy) return; W.busy = 1; const st = W.R.getElementById('wst'); st.textContent = 'Zapisuję…';
     try { const C = JSON.parse(JSON.stringify(W.P.cfg)); if (!W.mods.vac) C.vacuums = []; if (!W.mods.cov) C.covers = []; if (!W.mods.cli) C.rooms.forEach((r) => { r.climate = ''; });
-      const card = {type: 'custom:aurora-one-card', empty: true, motif: W.motif, cfg: this._awDerive(C)}, pth = await this._awSaveDash(card);
+      const card = {type: 'custom:aurora-one-card', empty: true, motif: W.motif, cfg: this._awDerive(C)}, pth = await this._awSaveDash(await this._awCfgPut(card));
       try { localStorage.setItem('aone_motif', W.motif); } catch (e) { /* ignore */ } st.textContent = 'Gotowe'; setTimeout(() => { this._awClose(true); location.replace('/' + this._awDash() + '/' + pth); }, 500);
     } catch (e) { W.busy = 0; st.textContent = 'Błąd zapisu: ' + ((e && e.message) || e); } },
 });

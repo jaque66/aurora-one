@@ -2,6 +2,14 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 2.0.0-beta.1 – w przygotowaniu (gałąź 2.0)
+
+- **Ustawienia w integracji:** ustawienia domu każdego dashboardu (pokoje, czujniki, pralka, alarm, blokady, Guard, paliwo, energia…) i opcje karty są przechowywane w integracji Aurora One – jedno źródło dla wszystkich urządzeń; zmiana pojawia się od razu na każdym otwartym ekranie (w trakcie edycji lub w otwartym widoku – po zamknięciu). Każda zmiana zostawia kopię (20 ostatnich) z możliwością przywrócenia.
+- **Automatyczne przeniesienie z 1.x:** przy pierwszym otwarciu dashboardu przez administratora ustawienia z YAML karty trafiają do integracji (komunikat z liczbą pokoi); YAML zostaje bez zmian jako kopia. Gdy integracja nie ma jeszcze nowego API (brak restartu po aktualizacji), karta działa jak dotąd na YAML.
+- **Nowe dashboardy z kreatora i kopie z panelu:** ustawienia zapisywane w integracji, w YAML dashboardu zostaje tylko `type`; usunięcie dashboardu usuwa jego ustawienia (kopie zostają).
+- Szybszy start: ostatnia konfiguracja zapamiętana na urządzeniu – ekran rysuje się bez czekania na Home Assistanta.
+- Wydajność (etap 1): lekkie ikony, kafelki bez zapytań kontenerowych, pomijanie zbędnych przerysowań, porządki w stylach – ekran główny na tablecie rysuje się o 30–37% szybciej, wygląd bez zmian.
+
 ## 1.0.5-beta.1 – w przygotowaniu
 
 - **Nagłówek każdego widoku:** na tablecie godzina z datą i aktualna pogoda (dotknięcie – widok Pogoda); przełącznik automatyzacji widoku (np. automatyczne gaszenie świateł w pokoju), dzwonek z liczbą uwag otwierający okno powiadomień (zakładki i akcje jak na kafelku Powiadomienia) i skrót do Ustawień.

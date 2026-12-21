@@ -3150,11 +3150,33 @@ const AO_MIN = {'rpanel:wash': [260, 80], 'rpanel:hero': [300, 220], 'rpanel:lig
 const ROOM_MOD = {living: 'mdi:sofa-outline', kitchen: 'mdi:pot-steam-outline', bath: 'mdi:bathtub-outline', hall: 'mdi:coat-rack', kid: 'mdi:teddy-bear', game: 'mdi:gamepad-variant-outline', bed: 'mdi:bed-king-outline', office: 'mdi:desk', generic: 'mdi:home-outline'};   /* nowoczesne ikony pokoi (styl kafelka 'm') */
 const roomArt = (r) => `<svg class="art" viewBox="0 0 24 24" aria-hidden="true">${ROOM_LINE[roomKind(r)]}</svg>`;
 
+/* ===== 2.0: konfiguracja dashboardu w integracji Aurora One (aurora_one/config/*) =====
+   Ustawienia domu (cfg) i opcje karty (opts) trzyma integracja - jedno zrodlo dla wszystkich urzadzen; YAML karty (1.x) jest przenoszony
+   automatycznie przy pierwszym uruchomieniu przez administratora i zostaje jako kopia. Kopia w localStorage = start bez czekania na HA. */
+const AO_OPT_SKIP = ['type', 'cfg', 'mode', 'style', 'draft', 'empty', 'aurora', 'view_layout', 'grid_options', 'layout_options', 'visibility'];
+const AO_CF = {dash: '', c: undefined, sub: null, cards: new Set(), mig: false};
+function aoCfgDash() { return ((location.pathname.split('/')[1]) || 'default').toLowerCase(); }
+function aoCfgOpts(y) { const o = {}; Object.keys(y || {}).forEach((k) => { if (AO_OPT_SKIP.indexOf(k) < 0) o[k] = y[k]; }); return o; }
+function aoCfgCache(dash, c) { const k = 'aone_cfg:' + dash; try { if (c === undefined) { const v = localStorage.getItem(k); return v ? JSON.parse(v) : undefined; } if (c) localStorage.setItem(k, JSON.stringify({cfg: c.cfg, opts: c.opts, rev: c.rev})); else localStorage.removeItem(k); } catch (e) { /* brak pamieci / tryb prywatny */ } return undefined; }
+function aoCfgCur() { const d = aoCfgDash(); if (AO_CF.dash !== d) { AO_CF.dash = d; AO_CF.c = aoCfgCache(d); if (AO_CF.sub) { try { AO_CF.sub(); } catch (e) { /* ignore */ } AO_CF.sub = null; } } return AO_CF.c || null; }
+function aoCfgMerge(y) { const c = aoCfgCur(); if (!c || !c.cfg || (y && y.draft)) return y; return Object.assign({}, y, c.opts || {}, {cfg: c.cfg}); }   /* integracja ma pierwszenstwo przed YAML (szkic z kreatora - nie) */
+function aoCfgSub(card) {
+  AO_CF.cards.add(card); aoCfgCur(); const h = card._hass, cn = h && h.connection; if (AO_CF.sub || AO_CF.off || !cn || typeof cn.subscribeMessage !== 'function') return;   /* off: integracja bez API - bez ponawiania */ const dash = AO_CF.dash; AO_CF.sub = () => {};
+  cn.subscribeMessage((c) => { if (dash !== AO_CF.dash) return; const first = !AO_CF.got; AO_CF.got = true; const old = JSON.stringify(AO_CF.c ? {cfg: AO_CF.c.cfg, opts: AO_CF.c.opts} : null), nw = JSON.stringify(c ? {cfg: c.cfg, opts: c.opts} : null); AO_CF.c = c || null; aoCfgCache(dash, AO_CF.c);
+    const poke = () => { if (first) AO_CF.cards.forEach((x) => { try { x._aDep = null; if (x._hass && x.isConnected) x.hass = x._hass; } catch (e) { /* ignore */ } }); };   /* pierwsza odpowiedz: kreator mogl czekac na konfiguracje */
+    if (!c) { aoCfgMigrate(dash); if (old === 'null') { poke(); return; } } if (old === nw) { poke(); return; } AO_CF.cards.forEach((x) => { try { if (x.isConnected) x._aCfgUpd(); else AO_CF.cards.delete(x); } catch (e) { console.error('aurora-one cfg', e); } }); },
+  {type: 'aurora_one/config/subscribe', dashboard: dash}).then((un) => { if (dash === AO_CF.dash) AO_CF.sub = un; else un(); }).catch(() => { if (dash === AO_CF.dash) AO_CF.sub = null; AO_CF.off = 1; AO_CF.got = true; AO_CF.cards.forEach((x) => { try { x._aDep = null; if (x._hass && x.isConnected) x.hass = x._hass; } catch (e) { /* ignore */ } }); });   /* starsza integracja bez API - zostaje YAML */
+}
+function aoCfgMigrate(dash) {   /* pierwsze uruchomienie 2.0: przeniesienie ustawien z YAML karty (tylko administrator, raz) */
+  if (AO_CF.mig) return; const card = [...AO_CF.cards].find((x) => x.isConnected && x._aYaml && x._aYaml.cfg && typeof x._aYaml.cfg === 'object' && !x._aYaml.draft && !x._aSaverC); const h = card && card._hass; if (!h || !(h.user || {}).is_admin) return; AO_CF.mig = true;
+  const y = card._aYaml; h.callWS({type: 'aurora_one/config/migrate', dashboard: dash, cfg: y.cfg, opts: aoCfgOpts(y)}).then((r) => { if (r && r.migrated) { const n = ((y.cfg.rooms) || []).length; try { card._pToast(aoT('Ustawienia przeniesione do integracji Aurora One') + ' (' + n + ' ' + aoT('pokoi') + ')'); } catch (e) { /* ignore */ } console.info('aurora-one: ustawienia dashboardu ' + dash + ' przeniesione do integracji (' + n + ' pokoi); YAML karty zostaje jako kopia'); } }).catch((e) => { AO_CF.mig = false; console.warn('aurora-one: przeniesienie ustawien nie powiodlo sie', e); });
+}
 class AuroraPulseCard extends AuroraBase {
   constructor() { super(); this._vw = null; this._vst = []; this._view = 'home'; this._pExp = new Set(); this._pEvR = 7; this._pSk = {k: '', t: 'przeglad'}; this._pSkx = new Set(); }
   /* parent wywoluje te metody po zaladowaniu danych - w tej karcie nie ma ich elementow */
   _renderSub() { } _applyView() { } _route() { } _school() { } _now() { }
   setConfig(cfg) {
+    this._aYaml = cfg || {}; cfg = aoCfgMerge(this._aYaml); this._aDep = null; this._aCfgPend = false;   /* 2.0: ustawienia z integracji (YAML = przed przeniesieniem) */
     this._config = Object.assign({aurora: true}, cfg || {}); this._stDefC = null; this._stDefSv = null;   /* nowa konfiguracja (np. szkic z kreatora): przelicz domyslny uklad Studio */
     this._pcOwn = null; PC = PC0; if (this._config.cfg && typeof this._config.cfg === 'object') { PC = Object.assign({}, this._config.empty ? PC_EMPTY : PC0, this._config.cfg); this._pcOwn = PC;  }
     if (AO_LIGHT_CSS === null) { try { AO_LIGHT_CSS = aoLightGen(PULSE_CSS); } catch (e) { AO_LIGHT_CSS = ''; } }
@@ -3580,10 +3602,12 @@ class AuroraPulseCard extends AuroraBase {
     aoLangSet(h);   /* jezyk interfejsu (profil HA albo wybor na urzadzeniu) */
     this._hass = h; if (!this._stEd) { try { this._aAlmChk(); } catch (e) { /* alarm */ } }   /* pelnoekranowy alarm */
     if (this._aLp) { try { this._aLpDraw(); } catch (e) { /* ignore */ } } if (this._aOp) { try { this._aOpDraw(); } catch (e) { /* ignore */ } } if (this._vw) { try { this._aVhDraw(); } catch (e) { /* ignore */ } } if (this._aNt) { try { this._aNtDraw(); } catch (e) { /* ignore */ } } if (this._aCp) { try { this._aCpDraw(); } catch (e) { /* ignore */ } } if (this._aRs) { try { this._aRsDraw(); } catch (e) { /* ignore */ } } if (!this._aLookL && h && h.callWS) { this._aLookL = 1; this._aLookLoad(); } if (!this._aHashL && h) { this._aHashL = 1; const hf = () => { const m = /^#pokoj-([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m || this._stEd) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) { /* ignore */ } setTimeout(() => this._aRsOpen(m[1]), 50); }; window.addEventListener('hashchange', hf); setTimeout(hf, 900); }   /* adres #pokoj-<id> otwiera okno pokoju (przycisk HA, NFC, Browser Mod) */ if (h && h.states && (!PC.out.weather || !h.states[PC.out.weather])) { const fw = Object.keys(h.states).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(h.states[e].state) && !(h.entities && h.entities[e] && h.entities[e].hidden)); if (fw && fw !== PC.out.weather) { PC.out.weather = fw; this._fcAt = 0; } }   /* bez encji pogody w konfiguracji: pierwsza dzialajaca */
-    if (!this._built) return; this._pLySub();
+    if (!this._built) return; this._pLySub(); aoCfgSub(this); if (this._aCfgPend && !this._vw && !this._stEd && !this._ed && !this._aoe) { this._aCfgUpd(); return; }
     if (this._gdMapEl) { try { this._gdMapEl.hass = h; this._pGdMapAcc(); } catch (e) { /* ignore */ } }
     if (this._rq) return; this._rq = setTimeout(() => { this._rq = null; try { if (this._aDepSkip()) return; this._pRender(); if (this._ed && this._ed.dev === 'phone' && !this.shadowRoot.querySelector('#hero .edpf')) this._pEdDraw(); } catch (e) { console.error('aurora-pulse', e); } }, 120);
   }
+  _aCfgUpd() {   /* zmiana konfiguracji w integracji: przebuduj karte (w trakcie edycji / w otwartym widoku - po zamknieciu) */
+    if (this._vw || this._stEd || this._ed || this._aoe) { this._aCfgPend = true; return; } const h = this._hass; this.setConfig(this._aYaml || {}); if (h) { this._pg = {}; this.hass = h; } }
   _aIcH() { if (this._aIcHT) return; this._aIcHT = setTimeout(() => { this._aIcHT = 0; try { aoIcHarvest(this.shadowRoot); } catch (e) { /* ignore */ } }, 1500); }   /* 2.0: zapamietanie ksztaltow wczytanych ikon */
   _pSet(id, html) { html = aoIc(html); this._aIcH(); if (id === 'bento') Promise.resolve().then(() => this._aCqObs(this.shadowRoot.getElementById('bento'))); if (this._pg[id] === html) return false; if (AO_LEG.has(id) && this._pStudio && this._pStudio()) { this._pg[id] = html; return false; }   /* tryb kafelkowy: dawny ekran Pulse jest ukryty */
     if (id === 'bento' && this._vw && !this._stEd && !this._edExt) { this._pg.bento = null; return false; }   /* pod otwartym widokiem ekran glowny nie jest widoczny - narysuje sie po zamknieciu */
@@ -5932,15 +5956,18 @@ const SV_ED_CSS = `
 #svtoast { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); z-index: 2147483001; padding: 10px 16px; border-radius: 14px; background: rgba(14,20,38,.95); color: #eaf2ff; font: 14px Roboto, sans-serif; opacity: 0; transition: opacity .3s; pointer-events: none; } #svtoast.on { opacity: 1; }
 `;
 class AuroraPulseSaver extends AuroraSaverBase {
+  _aCfgUpd() { const h = this._hass; this.setConfig(this._aYaml || {}); this._sg = ''; if (h) this.hass = h; }   /* 2.0: zmiana konfiguracji w integracji */
   _pHs() { let k = ''; try { k = localStorage.getItem('hud_scheme') || ''; } catch (e) { k = ''; } k = k || (this._config && this._config.scheme) || ''; return HUD_SCH.find((x) => x.id === k) || hudSch(); }
   setConfig(cfg) {
     const HOME = '/' + location.pathname.split('/')[1] + '/home', go = () => { try { history.replaceState(null, '', HOME); window.dispatchEvent(new CustomEvent('location-changed', {detail: {replace: true}})); } catch (e) { /* ignore */ } };
+    this._aYaml = cfg || {}; this._aSaverC = true; cfg = aoCfgMerge(this._aYaml); if (cfg && cfg.cfg && typeof cfg.cfg === 'object' && cfg !== this._aYaml) PC = Object.assign({}, cfg.empty ? PC_EMPTY : PC0, cfg.cfg);   /* 2.0: ustawienia z integracji */
     this._config = Object.assign({aurora: true}, cfg || {}); this._wasAur = true;
     this.shadowRoot.innerHTML = `<div id="sty">${this._svStyles()}<style>${SAVER_CSS}${SV_ED_CSS}</style></div><div class="sv" id="sv"></div><div id="svtoast"></div>`;
     this._built = true; this._sg = '';
     if (Math.min(window.innerWidth, window.innerHeight) < 500) { this._phone = true; this.shadowRoot.getElementById('sv').style.display = 'none'; setTimeout(go, 0); return; }
     this.shadowRoot.getElementById('sv').addEventListener('pointerdown', () => { if (!this._sed) go(); });   /* dotkniecie = powrot do Pulse (nie w trybie edycji ukladu) */
-    if (!this._tk) this._tk = setInterval(() => { this._svClock(); this._svDrift(); this._svMq(); }, 5000); try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._svMq()); } catch (e) { /* ignore */ } window.addEventListener('resize', () => this._svMq());
+    if (!this._tk) this._tk = setInterval(() => { this._svClock(); this._svDrift(); this._svMq(); }, 5000); try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._svMq()); } catch (e) { /* ignore */ } if (!this._svRz) { this._svRz = 1; window.addEventListener('resize', () => this._svMq()); }   /* ponowne setConfig (2.0) - bez dublowania */
+    if (this._svVis) { window.removeEventListener('location-changed', this._svVis); window.removeEventListener('popstate', this._svVis); }
     this._svVis = () => { const on = /\/wygaszacz\/?$/.test(location.pathname); const sv = this.shadowRoot.getElementById('sv'); if (sv) sv.style.display = on ? '' : 'none'; return on; };
     window.addEventListener('location-changed', this._svVis); window.addEventListener('popstate', this._svVis); this._svVis();
   }
@@ -6012,7 +6039,7 @@ class AuroraPulseSaver extends AuroraSaverBase {
   set hass(h) {
     aoLangSet(h);   /* jezyk interfejsu (profil HA albo wybor na urzadzeniu) */
     this._hass = h; try { this._aAlmChk(); } catch (e) { /* alarm */ }   /* pelnoekranowy alarm takze na wygaszaczu */
-    if (!this._built || this._phone) return; auroraLySub(this, () => { this._sg = ''; if (this._hass && !this._sed) this.hass = this._hass; }); if (!this._svVis()) return;
+    if (!this._built || this._phone) return; aoCfgSub(this); auroraLySub(this, () => { this._sg = ''; if (this._hass && !this._sed) this.hass = this._hass; }); if (!this._svVis()) return;
     if (!document.getElementById('pastel-vs-hide')) { const vh = document.createElement('style'); vh.id = 'pastel-vs-hide'; vh.textContent = '#voice-satellite-ui > *:not(.vs-start-btn):not([class*="toast"]), #voice-satellite-ui canvas { display: none !important; pointer-events: none !important; }'; document.head.appendChild(vh); }   /* wygaszacz: bez nakladki asystenta (rozmyte tlo) - karta ekranu glownego usuwa ten styl przy odlaczeniu */ const c0 = this._config && this._config.cfg; if (c0 && typeof c0 === 'object') { if (!this._pcSv) this._pcSv = Object.assign({}, this._config.empty ? PC_EMPTY : PC0, c0); PC = this._pcSv; } else PC = PC0;    /* wlasne ustawienia wygaszacza, niezalezne od innych dashboardow */
     let st = this._s(PC.out.weather) || ''; const night = st === 'clear-night' || this._s('sun.sun') === 'below_horizon'; if (night && st === 'sunny') st = 'clear-night';
     const ot = this._n(PC.out.t), oh = this._n(PC.out.h), wx = this._aWxI(st) || ['mdi:weather-cloudy', st], hs = this._pHs(), th = pulseThemeId(this._config), mdv = th === 'material' ? mdVId(this._config) : '', thc = th ? (th === 'material' ? MD_V.find((x) => x.id === mdv) : (PTH_HS[th] || PTHEMES[th].hs)) : null;

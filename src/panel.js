@@ -77,7 +77,7 @@ class AuroraOnePanel extends HTMLElement {
     if (a === 'edit') { this._go('/' + b.dataset.u + '/' + (b.dataset.h || 'home') + '?aoedit=1'); return; }
     if (a === 'del') { s.del = b.dataset.id; this._draw(); return; }
     if (a === 'delno') { s.del = null; this._draw(); return; }
-    if (a === 'delok') { try { await this._hass.callWS({type: 'lovelace/dashboards/delete', dashboard_id: b.dataset.id}); this._toast('Dashboard usunięty'); } catch (er) { this._toast('Nie udało się usunąć: ' + ((er && er.message) || er)); } s.del = null; this._load(); return; }
+    if (a === 'delok') { try { await this._hass.callWS({type: 'lovelace/dashboards/delete', dashboard_id: b.dataset.id}); this._toast('Dashboard usunięty'); if (b.dataset.u) this._hass.callWS({type: 'aurora_one/config/delete', dashboard: String(b.dataset.u).toLowerCase()}).catch(() => {});   /* 2.0: ustawienia w integracji (kopie zostaja) */ } catch (er) { this._toast('Nie udało się usunąć: ' + ((er && er.message) || er)); } s.del = null; this._load(); return; }
     if (a === 'bak') { s.bak = {u: b.dataset.u, L: null}; this._draw(); try { const r = await this._hass.callWS({type: 'frontend/get_system_data', key: 'aurora_bak:' + b.dataset.u}); s.bak.L = (r && Array.isArray(r.value)) ? r.value : []; } catch (er) { s.bak.L = []; } this._draw(); return; }
     if (a === 'bakx') { s.bak = null; this._draw(); return; }
     if (a === 'bakrs') { s.bak.ok = +b.dataset.i; this._draw(); return; }
@@ -98,6 +98,7 @@ class AuroraOnePanel extends HTMLElement {
       if (F.mode === 'dup') {
         const c = await H.callWS({type: 'lovelace/config', url_path: F.src}); await H.callWS({type: 'lovelace/config/save', url_path: F.url, config: c});
         try { const ly = await H.callWS({type: 'frontend/get_system_data', key: 'aurora_layout:' + F.src}); if (ly && ly.value) await H.callWS({type: 'frontend/set_system_data', key: 'aurora_layout:' + F.url, value: ly.value}); } catch (e) { /* bez ukladu */ }
+        try { const ic = await H.callWS({type: 'aurora_one/config/get', dashboard: F.src.toLowerCase()}); if (ic && ic.cfg) await H.callWS({type: 'aurora_one/config/set', dashboard: F.url.toLowerCase(), cfg: ic.cfg, opts: ic.opts || {}, src: 'wizard'}); } catch (e) { /* starsza integracja - ustawienia sa w YAML */ }   /* 2.0: ustawienia z integracji */
         s.busy = false; s.form = null; this._toast('Kopia gotowa'); this._go('/' + F.url); return; }
       await H.callWS({type: 'lovelace/config/save', url_path: F.url, config: {views: [{title: 'Dom', path: 'home', icon: 'mdi:home-heart', type: 'panel', cards: [{type: 'custom:aurora-one-card'}]}]}});
       const c = document.createElement('aurora-one-card'); c.setConfig({type: 'custom:aurora-one-card'}); c._hass = H; c._awTgt = F.url; c._pToast = (m) => this._toast(m); c._awOnClose = () => { this._load(); };
