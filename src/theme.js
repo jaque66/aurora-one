@@ -1,0 +1,44 @@
+/* ===== Aurora One 2.0 (etap 4): silnik motywow =====
+   Jedno zrodlo kolorow: tokeny kazdego motywu dla trybu jasnego i ciemnego. Z tej tabeli powstaja reguly CSS motywow
+   (PULSE_CSS) i z niej korzysta audyt kontrastu (tools/contrast.mjs). Tokeny:
+   bg (tlo), card (kafelek), soft (pole w kafelku), ink (tekst), mut (tekst pomocniczy), bd (obramowanie), sh (cien),
+   grn / grn2 (akcent ciemny / glowny), mint / mint2 (akcent jasny / jego tlo), or / orl (cieply akcent / jego tlo), on (wlaczone),
+   ok / warn / bad / info (kolory stanu - tekst i ikony na kafelku). */
+const AO_TOK_KEYS = ['bg', 'card', 'ink', 'mut', 'grn', 'grn2', 'mint', 'mint2', 'or', 'orl', 'bd', 'sh', 'soft', 'on', 'ok', 'warn', 'bad', 'info'];
+const AO_TOK = {
+  studio: {
+    light: {bg: 'linear-gradient(135deg, #d9e8f4 0%, #eef2f7 45%, #f3ede6 100%)', card: '#ffffff', ink: '#101d2b', mut: '#65707f', grn: '#0f2e4d', grn2: '#1f63a3', mint: '#7cc6f2', mint2: '#d4ebfa', or: '#f6a56f', orl: '#fbd9c4', bd: 'rgba(16,29,43,.06)', sh: '0 10px 30px rgba(16,29,43,.07)', soft: '#f1f4f8', on: '#2f8fdc',
+      ok: '#13855c', warn: '#9a6400', bad: '#c8283f', info: '#1f6fae'},
+    dark: {bg: 'linear-gradient(135deg, #0a111a 0%, #0d141d 50%, #15120f 100%)', card: '#141d28', ink: '#e6edf5', mut: '#8d9bad', grn: '#0d2340', grn2: '#2c6db0', mint: '#6cc0f0', mint2: '#1a3550', or: '#f0a06a', orl: '#4a3326', bd: 'rgba(255,255,255,.06)', sh: '0 10px 30px rgba(0,0,0,.35)', soft: '#1b2533', on: '#5ab4f0',
+      ok: '#3fe0a5', warn: '#ffc24b', bad: '#ff5d73', info: '#5ec8f0'}},
+  pulse: {   /* ciemne szklo; akcent z AO_PL_SETS */
+    dark: {bg: 'linear-gradient(160deg, #050a1c 0%, #0a1430 48%, #12092a 100%)', card: 'rgba(20, 30, 62, .52)', ink: '#eef3ff', mut: 'rgba(206, 220, 255, .64)', grn: '#1b2c66', grn2: '#4d7cff', mint: '#66e3ff', mint2: 'rgba(102, 227, 255, .16)', or: '#ffb86b', orl: 'rgba(255, 184, 107, .18)', bd: 'rgba(150, 185, 255, .16)', sh: '0 18px 48px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .07)', soft: 'rgba(255, 255, 255, .06)', on: '#7aa8ff',
+      ok: '#3fe0a5', warn: '#ffc24b', bad: '#ff5d73', info: '#67e8f9'}},
+  winter: {base: 'pulse', dark: {grn2: '#3f8fe0', mint: '#bfe6ff', on: '#9fd8ff'}, pl: ['#3f8fe0', '#9fd8ff', '#e6f6ff']},
+  xmas: {base: 'pulse', dark: {bg: 'linear-gradient(160deg, #1a0a12 0%, #0d1a12 55%, #1a1208 100%)', card: 'rgba(70, 20, 30, .5)', ink: '#fff6ec', mut: 'rgba(255, 228, 200, .7)', grn: '#7a1624', grn2: '#e0414e', mint: '#ffd36b', mint2: 'rgba(255, 211, 107, .16)', bd: 'rgba(255, 211, 107, .2)', on: '#ffd36b', soft: 'rgba(255, 236, 200, .07)'}, pl: ['#c62d3a', '#1f7a4a', '#ffd36b'], js: {grn2: '#c62d3a', mint: '#ffd36b', on: '#ffd36b'}}};
+const AO_PL_SETS = [['night', 'Nocny błękit', '#2a5fd6', '#7a3fd0', '#00e5ff'], ['emerald', 'Szmaragd', '#0f9f7a', '#2a6fd6', '#5dffc8'], ['sunset', 'Zachód słońca', '#e8603c', '#b03a8c', '#ffc46b'], ['rose', 'Róż', '#d6407a', '#7a3fd0', '#ff9ad5'], ['ocean', 'Ocean', '#1279b8', '#0e4d92', '#4fe3ff'], ['amber', 'Bursztyn', '#c98a14', '#c2451e', '#ffe08a']];
+const AO_MY_ACC = [['blue', 'Błękit', '#2f6fd6'], ['green', 'Zieleń', '#2e8b57'], ['violet', 'Fiolet', '#6750a4'], ['coral', 'Koral', '#d0584a'], ['amber', 'Bursztyn', '#b8860b'], ['teal', 'Morski', '#00838f'], ['graphite', 'Grafit', '#5f6b7a'], ['ha', 'Z motywu HA', '']];
+function aoTok(mo, dark) {   /* pelny zestaw tokenow motywu (bez akcentu wybranego przez uzytkownika) */
+  const M = AO_TOK[mo] || AO_TOK.studio, B = M.base ? AO_TOK[M.base] : null;
+  if (B) return Object.assign({}, B.dark, M.dark);
+  return Object.assign({}, M.light || M.dark, dark && M.dark ? M.dark : {}); }
+function aoTokVars(T) { const o = {}; Object.keys(T).forEach((k) => { o['--s-' + k] = T[k]; }); return o; }
+const AO_TOK_ORD = ['bg', 'card', 'ink', 'mut', 'grn', 'grn2', 'mint', 'mint2', 'or', 'orl', 'bd', 'sh', 'soft', 'on'];
+function aoTokBlk(sel, T, extra) { const K = AO_TOK_ORD.filter((k) => k in T).concat(Object.keys(T).filter((k) => AO_TOK_ORD.indexOf(k) < 0)); return `${sel} { ${K.map((k) => `--s-${k}: ${T[k]};`).join(' ')}${extra ? ' ' + extra : ''} }`; }
+function aoTokCss(k) {   /* reguly CSS motywow z tabeli */
+  if (k === 'studio') return aoTokBlk('#root.sto', AO_TOK.studio.light) + '\n' + aoTokBlk('#root.sto.sto-d', AO_TOK.studio.dark);
+  if (k === 'pulse') return aoTokBlk('#root.sto.mo-pl', AO_TOK.pulse.dark, '--pl-a: #2a5fd6; --pl-b: #7a3fd0; --pl-c: #00e5ff;');
+  if (k === 'xmas') return aoTokBlk('#root.sto.mo-pl.mo-xm', AO_TOK.xmas.dark, '--a: #ffd36b !important; --b: #e0414e !important; --c: #3fe07a !important;');
+  return ''; }
+function aoPlVars(mo, accId) {   /* zmienne akcentu motywow na bazie Pulse (ustawiane na #root) */
+  if (mo === 'pulse') { const x = AO_PL_SETS.find((y) => y[0] === accId) || AO_PL_SETS[0]; return {'--pl-a': x[2], '--pl-b': x[3], '--pl-c': x[4], '--s-grn2': x[2], '--s-mint': x[4], '--s-on': x[4], '--s-grn': `color-mix(in srgb, ${x[2]} 55%, #0b1030)`}; }
+  const M = AO_TOK[mo]; if (!M || !M.pl) return {}; const J = M.js || M.dark; return {'--pl-a': M.pl[0], '--pl-b': M.pl[1], '--pl-c': M.pl[2], '--s-grn2': J.grn2, '--s-mint': J.mint, '--s-on': J.on}; }
+function aoHsl(c) {   /* kolor (#hex / rgb()) -> [h, s, l] */
+  let r = 0, g = 0, b = 0; const m = /^#([0-9a-f]{6}|[0-9a-f]{3})(?![0-9a-f])/i.exec(c || ''); if (m) { let x = m[1]; if (x.length === 3) x = x.split('').map((y) => y + y).join(''); r = parseInt(x.slice(0, 2), 16); g = parseInt(x.slice(2, 4), 16); b = parseInt(x.slice(4, 6), 16); } else { const q = /rgba?\(\s*(\d+)[ ,]+(\d+)[ ,]+(\d+)/.exec(c || ''); if (q) { r = +q[1]; g = +q[2]; b = +q[3]; } }
+  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2; let h = 0, sa = 0; if (mx !== mn) { const d = mx - mn; sa = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; } return [Math.round(h), Math.round(sa * 100), Math.round(l * 100)]; }
+function aoHslLum(h, s, l) { s /= 100; l /= 100; const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); const v = [f(0), f(8), f(4)].map((x) => x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4)); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
+function aoMyTokens(seed, dk) {   /* Material You: paleta tonalna z jednego koloru (przyblizenie M3) */
+  const [h, s0] = aoHsl(seed), s = Math.max(28, Math.min(80, s0)), n = Math.min(s, 22), H = (sa, l) => `hsl(${h} ${sa}% ${l}%)`;
+  let pl = 40; if (!dk) { const cl = aoHslLum(h, Math.min(s, 24), 96.5); while (pl > 20 && (cl + 0.05) / (aoHslLum(h, s, pl) + 0.05) < 3.1) pl -= 1; }   /* akcent w trybie jasnym: min. 3:1 do kafelka (zolte i turkusowe odcienie ciemniej) */
+  return dk ? {'--s-bg': `linear-gradient(160deg, ${H(n, 7)} 0%, ${H(n, 9)} 100%)`, '--s-card': H(n, 13), '--s-ink': H(Math.min(s, 20), 92), '--s-mut': H(Math.min(s, 14), 70), '--s-grn': H(Math.round(s * .6), 26), '--s-grn2': H(s, 72), '--s-mint': H(s, 80), '--s-mint2': H(Math.round(s * .6), 28), '--s-or': H(s, 80), '--s-orl': H(Math.round(s * .5), 24), '--s-bd': 'transparent', '--s-sh': 'none', '--s-soft': H(n, 18), '--s-on': H(s, 80), '--my-p': H(s, 80), '--my-op': H(s, 18), '--my-pc': H(Math.round(s * .6), 30), '--my-opc': H(s, 90)}
+    : {'--s-bg': H(Math.min(s, 26), 92), '--s-card': H(Math.min(s, 24), 96.5), '--s-ink': H(Math.min(s, 18), 11), '--s-mut': H(Math.min(s, 12), 34), '--s-grn': H(s, 36), '--s-grn2': H(s, pl), '--s-mint': H(s, Math.min(42, pl + 2)), '--s-mint2': H(Math.round(s * .85), 87), '--s-or': H(s, pl), '--s-orl': H(Math.round(s * .85), 87), '--s-bd': 'transparent', '--s-sh': 'none', '--s-soft': H(Math.min(s, 22), 89.5), '--s-on': H(s, pl), '--my-p': H(s, pl), '--my-op': '#fff', '--my-pc': H(Math.round(s * .85), 86), '--my-opc': H(s, 12), '--my-sc': H(Math.min(s, 22), 84)}; }
