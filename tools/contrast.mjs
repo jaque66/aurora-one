@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const T = new Function(readFileSync(path.join(HERE, '../src/theme.js'), 'utf8') + '; return {AO_TOK, AO_PL_SETS, AO_MY_ACC, aoTok, aoPlVars, aoMyTokens};')();
+const T = new Function(readFileSync(path.join(HERE, '../src/theme.js'), 'utf8') + '; return {AO_TOK, AO_PL_SETS, AO_MY_ACC, AO_ST_ACC, AO_LCOL, aoTok, aoPlVars, aoMyTokens};')();
 
 function hsl2rgb(h, s, l) { s /= 100; l /= 100; const k = (n) => (n + h / 30) % 12, a = s * Math.min(l, 1 - l), f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0) * 255, f(8) * 255, f(4) * 255]; }
 function parse(c) {   /* -> [r, g, b, a] */
@@ -37,6 +37,7 @@ const rows = [], all = process.argv.includes('--all');
 for (const dk of [false, true]) {
   const mode = dk ? 'ciemny' : 'jasny';
   rows.push(...check('Studio / ' + mode, T.aoTok('studio', dk)));
+  Object.keys(T.AO_ST_ACC).forEach((k) => { const V = Object.assign(T.aoTok('studio', dk), T.AO_ST_ACC[k][dk ? 'dark' : 'light']); Object.keys(V).forEach((x) => { V[x] = String(V[x]).replace(/var\(--tc-([0-9a-f]{6}), (#[0-9a-f]{6})\)/g, (m, h, f) => (dk ? f : T.AO_LCOL['#' + h] || f)); }); rows.push(...check('Studio akcent ' + k + ' / ' + mode, V)); });
   T.AO_MY_ACC.filter((x) => x[2]).forEach((x) => { const v = T.aoMyTokens(x[2], dk), V = Object.assign(T.aoTok('studio', dk), {}); Object.keys(v).forEach((k) => { if (k.indexOf('--s-') === 0) V[k.slice(4)] = v[k]; }); rows.push(...check('Material You ' + x[1] + ' / ' + mode, V)); });
 }
 T.AO_PL_SETS.forEach((x) => { const V = T.aoTok('pulse', true), v = T.aoPlVars('pulse', x[0]); ['grn2', 'mint', 'on'].forEach((k) => { V[k] = v['--s-' + k]; }); rows.push(...check('Pulse ' + x[1], V)); });
