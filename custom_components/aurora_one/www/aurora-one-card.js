@@ -3801,7 +3801,7 @@ class AuroraPulseCard extends AuroraBase {
     if (this._aLp) { try { this._aLpDraw(); } catch (e) { /* ignore */ } } if (this._aOp) { try { this._aOpDraw(); } catch (e) { /* ignore */ } } if (this._vw) { try { this._aVhDraw(); } catch (e) { /* ignore */ } } if (this._aNt) { try { this._aNtDraw(); } catch (e) { /* ignore */ } } if (this._aCp) { try { this._aCpDraw(); } catch (e) { /* ignore */ } } if (this._aRs) { try { this._aRsDraw(); } catch (e) { /* ignore */ } } if (!this._aLookL && h && h.callWS) { this._aLookL = 1; this._aLookLoad(); } if (!this._aHashL && h) { this._aHashL = 1; const hf = () => { const m = /^#pokoj-([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m || this._stEd) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) { /* ignore */ } setTimeout(() => this._aRsOpen(m[1]), 50); }; window.addEventListener('hashchange', hf); setTimeout(hf, 900); }   /* adres #pokoj-<id> otwiera okno pokoju (przycisk HA, NFC, Browser Mod) */ if (h && h.states && (!PC.out.weather || !h.states[PC.out.weather])) { const fw = Object.keys(h.states).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(h.states[e].state) && !(h.entities && h.entities[e] && h.entities[e].hidden)); if (fw && fw !== PC.out.weather) { PC.out.weather = fw; this._fcAt = 0; } }   /* bez encji pogody w konfiguracji: pierwsza dzialajaca */
     if (!this._built) return; this._pLySub();
     if (this._gdMapEl) { try { this._gdMapEl.hass = h; this._pGdMapAcc(); } catch (e) { /* ignore */ } }
-    if (this._rq) return; this._rq = setTimeout(() => { this._rq = null; try { this._pRender(); if (this._ed && this._ed.dev === 'phone' && !this.shadowRoot.querySelector('#hero .edpf')) this._pEdDraw(); } catch (e) { console.error('aurora-pulse', e); } }, 120);
+    if (this._rq) return; this._rq = setTimeout(() => { this._rq = null; try { if (this._aDepSkip()) return; this._pRender(); if (this._ed && this._ed.dev === 'phone' && !this.shadowRoot.querySelector('#hero .edpf')) this._pEdDraw(); } catch (e) { console.error('aurora-pulse', e); } }, 120);
   }
   _aIcH() { if (this._aIcHT) return; this._aIcHT = setTimeout(() => { this._aIcHT = 0; try { aoIcHarvest(this.shadowRoot); } catch (e) { /* ignore */ } }, 1500); }   /* 2.0: zapamietanie ksztaltow wczytanych ikon */
   _pSet(id, html) { html = aoIc(html); this._aIcH(); if (id === 'bento') Promise.resolve().then(() => this._aCqObs(this.shadowRoot.getElementById('bento'))); if (this._pg[id] === html) return false; if (AO_LEG.has(id) && this._pStudio && this._pStudio()) { this._pg[id] = html; return false; }   /* tryb kafelkowy: dawny ekran Pulse jest ukryty */
@@ -3876,7 +3876,14 @@ class AuroraPulseCard extends AuroraBase {
     init(); step();
   }
   _pXmDeco(on) { /* Aurora One: dekoracje swiateczne motywu Pulse usuniete */ }
-  _pRender() {
+  _pRender() {   /* 2.0: rysowanie z zapisem encji, ktore przeczytalo (do pomijania zbednych przerysowan przy aktualizacjach z HA) */
+    const real = this._hass; if (!real || !real.states || typeof Proxy === 'undefined') return this._pRender0(); const used = new Set();
+    let h2 = real; try { const px = new Proxy(real.states, {get(t, k) { if (typeof k === 'string') used.add(k); return t[k]; }, has(t, k) { if (typeof k === 'string') used.add(k); return k in t; }}); h2 = Object.assign(Object.create(Object.getPrototypeOf(real)), real, {states: px}); } catch (e) { h2 = real; }
+    this._hass = h2; try { return this._pRender0(); } finally { if (this._hass === h2) this._hass = real; this._aDep = {used, st: real.states, n: Object.keys(real.states).length, t: Date.now()}; } }
+  _aDepSkip() {   /* czy aktualizacja z HA moze pominac przerysowanie ekranu glownego: zadna z pokazanych encji sie nie zmienila */
+    const D = this._aDep, st = this._hass && this._hass.states; if (!D || !st) return false; if (this._vw || this._stEd || this._ed || this._ovK || this._aoe || this._sed) return false; if (Date.now() - D.t > 30000) return false;
+    for (const k of D.used) { if (st[k] !== D.st[k]) return false; } if (Object.keys(st).length !== D.n) return false; this._aDepN = (this._aDepN || 0) + 1; return true; }
+  _pRender0() {
     if (this._pcOwn) { PC = this._pcOwn;  } else { PC = PC0;  }   /* karta bez wlasnego cfg zawsze uzywa ustawien z generatora (nie cudzych z innego dashboardu) */
     if (!this._hass || !this._hass.states) return;
     if (this._aoPreview && this._aoPreview()) { this._aoPrevScreen(); return; }   /* podglad w edytorze karty HA */

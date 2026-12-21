@@ -49,6 +49,7 @@ function fakeHass(mode) {
   add('fan.oczyszczacz', 'on');
   add('lock.zamek', 'locked'); add('alarm_control_panel.alarm', 'disarmed');
   add('person.ja', 'home'); add('timer.kuchnia', 'idle'); add('calendar.dom', 'off'); add('todo.zakupy', '2');
+  add('sensor.niewidoczny_licznik', '7', {unit_of_measurement: 'x'});   /* encja, ktorej zaden kafelek nie pokazuje (test pomijania przerysowan) */
   add('camera.wejscie', 'idle', {entity_picture: '/api/camera_proxy/camera.wejscie'});
   return {states: S, entities: {}, devices: {}, areas: {}, floors: {}, user: {id: 'u', name: 'Test', is_admin: true}, language: 'pl', locale: {language: 'pl', number_format: 'language'}, themes: {darkMode: true}, config: {unit_system: {temperature: '°C'}, time_zone: 'Europe/Warsaw', version: '2026.12.0'},
     hassUrl: (p) => p, callService: async () => ({}), callWS: async (m) => (m && m.type === 'frontend/get_system_data' ? {value: null} : m && /history/.test(m.type) ? {} : []), callApi: async () => ([]),
@@ -90,6 +91,14 @@ for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
     const errs = [...new Set(errors)].filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x));
     const ok = !bad.length && !errs.length; if (!ok) fails++;
     console.log(`${ok ? 'OK  ' : 'BŁĄD'} ${dev} / ${mode}: ${TILES.length} kafelków${bad.length ? ' | ' + bad.join(', ') : ''}${errs.length ? ' | ' + errs.slice(0, 5).join(' || ') : ''}`);
+    /* 2.0: pomijanie zbednych przerysowan (encje przeczytane przez ostatnie rysowanie) */
+    if (mode === 'ok' && card._aDepSkip) { const dbad = []; card._pg.bento = null; card._pRender(); const h0 = card._hass, st0 = h0.states;
+      const withSt = (k, v) => Object.assign({}, h0, {states: Object.assign({}, st0, {[k]: Object.assign({}, st0[k], {state: v})})});
+      card._hass = Object.assign({}, h0, {states: Object.assign({}, st0)}); if (!card._aDepSkip()) dbad.push('ta sama aktualizacja nie pominieta');
+      card._hass = withSt('sensor.niewidoczny_licznik', '8'); if (!card._aDepSkip()) dbad.push('zmiana niewidocznej encji nie pominieta');
+      card._hass = withSt('sensor.temp', '25.1'); if (card._aDepSkip()) dbad.push('zmiana widocznej encji pominieta!');
+      card._hass = h0; if (!card._aDep || card._aDep.used.size < 3) dbad.push('brak zapisu encji');
+      if (dbad.length) { fails++; console.log(`BŁĄD ${dev} / pomijanie przerysowań: ${dbad.join(', ')}`); } else console.log(`OK   ${dev} / pomijanie przerysowań (${card._aDep.used.size} encji)`); }
     /* widoki, okna i naglowek widoku (etap 0 planu 2.0) */
     { const VW = ['pogoda', 'kalendarz', 'szkola', 'klimat', 'powietrze', 'baterie', 'multimedia', 'radio', 'tv', 'historia', 'serwer', 'automatyzacje', 'ogrzewanie', 'bramy', 'odkurzacz', 'energia', 'ustawienia', 'zadania', 'guard', 'asystent', 'porzadki', ['pokoj', 'salon']], vbad = [];
       const step = async (nm, fn) => { const e0 = errors.length; try { await fn(); } catch (e) { vbad.push(nm + ': ' + e.message); return; } await wait(60); const ne = errors.slice(e0).filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); if (ne.length) vbad.push(nm + ': ' + ne[0].slice(0, 140)); };
