@@ -31,7 +31,7 @@ def run(motif='studio', dash='aurora-one-dash'):
     tag = 'AOLA%d' % int(time.time())
     st = steps(dash)
     js = ("const fd=(r,t)=>{const x=r.querySelector(t);if(x)return x;for(const e of r.querySelectorAll('*')){if(e.shadowRoot){const y=fd(e.shadowRoot,t);if(y)return y;}}return null;};"
-          "setTimeout(()=>{const c=fd(W.document,'aurora-one-card');c._pStoDark=()=>false;c._aMotif=()=>'%s';c._pg.bento=null;c._pRender();const h=W.top.document.querySelector('home-assistant').hass;"
+          "setTimeout(()=>{" + ("W.__aoPath=1;" if os.environ.get('AO_PATH') else '') + "const c=fd(W.document,'aurora-one-card');c._pStoDark=()=>false;c._aMotif=()=>'%s';c._pg.bento=null;c._pRender();const h=W.top.document.querySelector('home-assistant').hass;"
           "(%s)(W,c,%s,'%s',(n,L)=>h.callService('system_log','write',{message:'%s '+n+' || '+JSON.stringify(L),level:'warning'}));},4500)" % (motif, src, json.dumps(st, ensure_ascii=False), motif, tag))
     wait = 6 + int(sum(x[2] for x in st) / 1000 * 1.25) + 8
     if dash.startswith('/'):   # strona (np. demo z wersja rozwojowa: /local/ao-dev/demo/one.html) - w ramce na biezacym dashboardzie
