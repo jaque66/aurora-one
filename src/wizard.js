@@ -102,7 +102,7 @@ Object.assign(AuroraOneCard.prototype, {
   _awAct(x) { const W = this._aw; if (!W) return;
     if (x === 'close') { this._awClose(); return; }
     if (x === 'prev') { if (W.step > 0) { W.step--; this._awDraw(); } return; }
-    if (x === 'next') { if (W.step === 0) { if (!W.areas.length) { W.R.getElementById('wst').textContent = 'Wybierz co najmniej jeden obszar'; return; } const keep = W.P && JSON.stringify(W.P.ids) === JSON.stringify(W.areas); if (!keep) { const pr = this._awPropose(W.areas); W.P = {ids: W.areas.slice(), cfg: pr.cfg, G: pr.G}; W.room = 0; } }
+    if (x === 'next') { if (W.step === 0) { if (!W.areas.length) { W.R.getElementById('wst').textContent = 'Wybierz co najmniej jeden obszar'; return; } const keep = W.P && JSON.stringify(W.P.ids) === JSON.stringify(W.areas); if (!keep) { const pr = this._awPropose(W.areas); W.P = {ids: W.areas.slice(), cfg: pr.cfg, G: pr.G, orig: JSON.parse(JSON.stringify(pr.cfg.rooms))}; W.room = 0; } }
       if (W.step === 4) { this._awCreate(); return; } W.step++; this._awDraw(); } },
   _awDraw() {   /* krok kreatora */
     const W = this._aw, R = W.R, box = R.getElementById('wz'), STEPS = ['1 · Start', '2 · Pokoje', '3 · Dom', '4 · Moduły', '5 · Podsumowanie'], fn = (e) => String(((this._hass.states[e] || {}).attributes || {}).friendly_name || e);
@@ -151,8 +151,10 @@ Object.assign(AuroraOneCard.prototype, {
     } },
   async _awCreate() {   /* zapis konfiguracji i przejscie do dashboardu */
     const W = this._aw; if (!W || W.busy) return; W.busy = 1; const st = W.R.getElementById('wst'); st.textContent = 'Zapisuję…';
-    try { const C = JSON.parse(JSON.stringify(W.P.cfg)); if (!W.mods.vac) C.vacuums = []; if (!W.mods.cov) C.covers = []; if (!W.mods.cli) C.rooms.forEach((r) => { r.climate = ''; });
-      const card = {type: 'custom:aurora-one-card', empty: true, motif: W.motif, cfg: this._awDerive(C)}, pth = await this._awSaveDash(await this._awCfgPut(card));
+    try { const C = JSON.parse(JSON.stringify(W.P.cfg)); if (!W.mods.vac) C.vacuums = []; if (!W.mods.cov) C.covers = []; if (!W.mods.cli) C.rooms.forEach((r) => { r.climate = '-'; });   /* '-' = celowo brak (bez uzupelniania z obszaru) */
+      const D = this._awDerive(C), O = {}; (W.P.orig || []).forEach((r) => { O[r.id] = r; });
+      D.rooms.forEach((r) => { const o = O[r.id]; if (!r.area || !o) return; ['t', 'h', 'lux', 'occ', 'climate', 'door', 'leak'].forEach((k) => { if ((r[k] || '') === (o[k] || '')) delete r[k]; }); ['dev', 'mp'].forEach((k) => { if (JSON.stringify(r[k] || []) === JSON.stringify(o[k] || [])) delete r[k]; }); });   /* 2.0: niezmienione w kreatorze = na biezaco z obszaru */
+      const card = {type: 'custom:aurora-one-card', empty: true, motif: W.motif, cfg: D}, pth = await this._awSaveDash(await this._awCfgPut(card));
       try { localStorage.setItem('aone_motif', W.motif); } catch (e) { /* ignore */ } st.textContent = 'Gotowe'; setTimeout(() => { this._awClose(true); location.replace('/' + this._awDash() + '/' + pth); }, 500);
     } catch (e) { W.busy = 0; st.textContent = 'Błąd zapisu: ' + ((e && e.message) || e); } },
 });

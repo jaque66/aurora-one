@@ -181,6 +181,16 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
   check('pokój bez szablonu otwiera Panel pokoju', v.k === 'studiov' && v.a === 'rtpl:salon' && !!card.shadowRoot.querySelector('#vb .st'), JSON.stringify(v) + ' kafelki: ' + card.shadowRoot.querySelectorAll('#vb .st').length + ' | ' + (card.shadowRoot.querySelector('#vb') || {}).textContent.slice(0, 120) + ' | PXo=' + !!card._stoPXo);
   const E5 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('Panel pokoju bez błędów', !E5.length, E5.slice(0, 3).join(' || '));
 }
+{ __E(); /* 16. kreator: pola niezmienione = na biezaco z obszaru, zmienione - zapisane */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt(null); const h = areaHass(true); h.connection = I.conn; const base = I.callWS; h.callWS = async (m) => { if (m.type === 'lovelace/config/save') return null; if (m.type === 'lovelace/config') return {views: []}; return base(m); };
+  const card = win.document.createElement('aurora-one-card'); card.setConfig({type: 'custom:aurora-one-card'}); win.document.body.appendChild(card); card.hass = h; await wait(500);
+  card._awOpen(); const W = card._aw; W.areas = ['kuchnia', 'salon']; card._awAct('next'); W.P.cfg.rooms.find((r) => r.area === 'salon').t = 'sensor.wilg'; W.step = 4; await card._awCreate(); await wait(300);
+  const R = (I.c && I.c.cfg.rooms) || [], k = R.find((r) => r.area === 'kuchnia') || {}, s2 = R.find((r) => r.area === 'salon') || {};
+  check('kreator: niezmienione pola pokoju zostają z obszaru', !('t' in k) && !('dev' in k) && !('occ' in k) && k.name === 'Kuchnia', JSON.stringify(k));
+  check('kreator: zmienione w kreatorze pole zapisane', s2.t === 'sensor.wilg', JSON.stringify(s2));
+  check('kreator: listy temperatur liczone z pełnych pokoi', (I.c.cfg.temps || []).length === 2, JSON.stringify(I.c.cfg.temps));
+  try { card._awClose(true); } catch (e) { /* ignore */ }
+}
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
 process.exit(fails ? 1 : 0);
