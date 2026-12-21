@@ -78,6 +78,8 @@ Cel: ta sama obsługa wszędzie.
 
 Warunek zakończenia: każdy kafelek da się w pełni ustawić bez YAML na telefonie, tablecie i komputerze.
 
+Stan (w toku): jeden silnik edycji (`_stEd`) dla ekranu głównego, widoków, szablonu pokoju, pokoi i wygaszacza – dawne edytory usunięte; na miejscu domyślnie na ekranach dotykowych (tablet: panel z prawej), ramka na komputerze, przełącznik w nagłówku; schemat opcji `src/tiles.js` (14 kafelków), audyt `tools/optaudit.py` (opcje czytane przez kafelek, a nieustawiane w panelu). Dalej: pozostałe kafelki na schemat.
+
 ## Etap 7 – jakość i wydanie (rc.1 → 2.0.0)
 
 - Pełne tłumaczenie angielskie, README z galerią każdego kafelka.

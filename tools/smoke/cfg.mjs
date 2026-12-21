@@ -234,6 +234,36 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
   const nu = {is_admin: false}; card._hass = Object.assign({}, h, {user: Object.assign({}, h.user, nu)}); card._aMzM = null; check('zdrowie: bez uprawnień – brak spraw systemowych', !card._issues().some((x) => x.cat === 'SYSTEM'));
   const E8 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('zdrowie: bez błędów', !E8.length, E8.slice(0, 3).join(' || '));
 }
+{ __E(); /* 19. edytor: na miejscu z panelem z prawej (tablet), wlasna ikona encji, przelacznik trybu */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 1}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(400);
+  win.localStorage.setItem('aone_ed_mode', 'ip'); card._aoeOpen(); await wait(1500); const A = card._aoe || {}, rt = card.shadowRoot.getElementById('root');
+  check('edytor: na miejscu, panel z prawej, przełącznik trybu', A.ip && A.R && !!A.R.querySelector('.w.ip.side') && rt.classList.contains('aoeips') && !!A.R.querySelector('[data-x="mode"]') && !!card._stEd, JSON.stringify({ip: A.ip, ed: !!card._stEd, cls: rt.className}));
+  const E = card._stEd; if (E) { E.cfg.tiles.lgt = {t: 'lightgrid', p: {e: ['light.salon', 'light.lampa']}}; (E.cfg[E.dev] = E.cfg[E.dev] || {pos: {}}).pos.lgt = {x: 0, y: 0, w: 12, h: 8}; card._stEdSel('lgt'); card._aoePanel(); await wait(200);
+    const b = A.R.querySelector('[data-exic="light.lampa"]'); card._aoeIconPick = (cur, cb) => cb('mdi:star'); if (b) b.click(); await wait(200); const T = card._aTE(card._stEd.cfg.tiles.lgt, card._stEd.dev);
+    check('edytor: własna ikona encji (Światła – siatka) bez YAML', !!b && T.p && T.p.exi && T.p.exi['light.lampa'] === 'mdi:star', JSON.stringify(T.p));
+    check('edytor: kafelek rysuje własną ikonę', /icon="mdi:star"/.test(card._pStoT('lgt', 'lightgrid', T.p, {}, card._pStoX ? card._pStoX() : {st: card._hass.states}, {})), ''); }
+  card._aoeAct('pan'); check('edytor: zwinięty panel = pełna szerokość', !rt.classList.contains('aoeips')); card._aoeAct('pan');
+  card._stEdAct && card._stEd && card._stEdAct('cancel'); await wait(300); card._aoeAct('mode'); await wait(800);
+  check('edytor: przełączenie na ramkę zapamiętane', win.localStorage.getItem('aone_ed_mode') === 'frame' && card._aoe && card._aoe.ip === false && !rt.classList.contains('aoeips'), JSON.stringify({m: win.localStorage.getItem('aone_ed_mode'), ip: card._aoe && card._aoe.ip}));
+  try { card._aoeClose(); } catch (e) { /* ignore */ } win.localStorage.removeItem('aone_ed_mode');
+  const E9 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented|iframe|Failed to load|fetch|NetworkError|ECONNREFUSED/i.test(x)); check('edytor: bez błędów', !E9.length, E9.slice(0, 3).join(' || '));
+}
+{ __E(); /* 20. schemat opcji kafelkow: kazdy kafelek ze schematu w panelu, zapis, wartosci domyslne, ostrzezenia */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 1}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(400);
+  win.localStorage.setItem('aone_ed_mode', 'ip'); card._aoeOpen(); await wait(1500); const A = card._aoe, E = card._stEd, T = new Function(readFileSync(path.join(HERE, '../../src/tiles.js'), 'utf8') + ';return {AO_TS, aoTsFields};')(); const bad = [];
+  for (const t of Object.keys(T.AO_TS)) { const id = 'ts_' + t; E.cfg.tiles[id] = {t, p: {}}; (E.cfg[E.dev] = E.cfg[E.dev] || {pos: {}}).pos[id] = {x: 0, y: 40, w: 12, h: 8}; card._stEdSel(id); card._aoePanel(); await wait(30);
+    const F = T.aoTsFields(t).filter((f) => f.k && !f.show), got = [...A.R.querySelectorAll('[data-tsk]')].map((x) => x.dataset.tsk); const miss = F.filter((f) => got.indexOf(f.k) < 0).map((f) => f.k); if (miss.length) bad.push(t + ': brak pól ' + miss.join(','));
+    let rendered = ''; try { rendered = card._pStoT(id, t, {}, {}, card._pStoX ? card._pStoX() : {st: card._hass.states, f1: (x) => x}, {}); } catch (e) { bad.push(t + ': kafelek bez opcji – ' + e.message); } }
+  check('schemat: wszystkie kafelki ze schematu mają panel', !bad.length, bad.slice(0, 4).join(' | '));
+  card._stEdSel('ts_weather'); card._aoePanel(); await wait(30); let x = A.R.querySelector('[data-tsk="hum"]'); x.checked = false; x.dispatchEvent(new win.Event('change')); await wait(30);
+  const pw = () => card._aTE(card._stEd.cfg.tiles.ts_weather, card._stEd.dev).p || {}; const v1 = pw().hum; x = A.R.querySelector('[data-tsk="hum"]'); x.checked = true; x.dispatchEvent(new win.Event('change')); await wait(30);
+  check('schemat: wyłączenie opcji domyślnie włączonej zapisuje false, włączenie usuwa klucz', v1 === false && !('hum' in pw()), JSON.stringify([v1, pw()]));
+  card._stEdSel('ts_gauge'); card._aoePanel(); await wait(30); for (const [k, v] of [['e', 'sensor.nie_ma'], ['min', '50'], ['max', '10']]) { const q = A.R.querySelector(`[data-tsk="${k}"]`); q.value = v; q.dispatchEvent(new win.Event('change')); await wait(20); }
+  const W = A.R.querySelector('.aots-w'); check('schemat: ostrzeżenia (nieistniejąca encja, min ≥ max)', W && /nie istnieje/.test(W.textContent) && /Minimum musi/.test(W.textContent), W ? W.textContent : 'brak');
+  card._stEdSel('ts_camera'); card._aoePanel(); await wait(30); const W2 = A.R.querySelector('.aots-w'); check('schemat: wymagane pole', W2 && /Uzupełnij: Kamera/.test(W2.textContent), W2 ? W2.textContent : 'brak');
+  try { card._stEdAct('cancel'); card._aoeClose(); } catch (e) { /* ignore */ } win.localStorage.removeItem('aone_ed_mode');
+  const E10 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented|iframe|Failed to load|fetch|NetworkError|ECONNREFUSED/i.test(x)); check('schemat: bez błędów', !E10.length, E10.slice(0, 3).join(' || '));
+}
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
 process.exit(fails ? 1 : 0);

@@ -3055,6 +3055,7 @@ ${aoStAccCss()}
 .rp-sep { height: 1px; background: var(--rpd); margin: 2px 0; } .rp-cvn { cursor: pointer; } .rp-cvn b { display: block; font-size: 14px; font-weight: 600; } .rp-cvn small { opacity: .6; font-size: 12px; }
 
 #root.aoeip #bento::after, #root.aoeip #vb::after { content: ''; display: block; flex: none; width: 100%; height: calc(48vh + 24px); grid-column: 1 / -1; pointer-events: none; }   /* edytor na telefonie: koniec strony da sie przewinac ponad panel edytora */
+#root.aoeips #bento::after, #root.aoeips #vb::after { display: none; } #root.aoeips { width: calc(100% - min(400px, 36vw)) !important; }   /* tablet: edycja na miejscu z panelem z prawej - dashboard w pozostalej szerokosci */
 
 .rp-rsel { position: relative; display: inline-flex; align-items: center; gap: 4px; max-width: 100%; cursor: pointer; } .rp-rsel b { font-size: 19px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .rp-rsel :is(ha-icon, ao-i) { --mdc-icon-size: 22px; opacity: .6; flex: none; } .rp-rsel select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 
@@ -3319,145 +3320,7 @@ class AuroraPulseCard extends AuroraBase {
     try { c.subscribeMessage((m) => { const v = m && m.value && typeof m.value === 'object' ? m.value : null; LC[LK] = v; try { if (v) localStorage.setItem('aurora_ly:' + LK, JSON.stringify(v)); else localStorage.removeItem('aurora_ly:' + LK); } catch (x) { /* ignore */ } if (JSON.stringify(v) === JSON.stringify(this._lyOv || null)) return; this._lyOv = v; if (!this._ed) this._pTb(); if (this._vw && !this._ved) this._pVRender(true); if (!this._bed && this._pg) { this._pg.bento = null; if (this._hass) this._pRender(); } }, {type: 'frontend/subscribe_system_data', key: this._pLyKey()})
       .then((u) => { this._lyUn = u; }).catch(() => { this._lySub = 0; }); } catch (e) { this._lySub = 0; }
   }
-  _pEdDef(rows) {   /* domyslny uklad na gestej siatce 48 kolumn: uklad 24-kolumnowy w podwojnej rozdzielczosci, ostatni rzad dociagniety do dolu */
-    const f = Math.max(1, Math.round(((this._ed && this._ed.cols) || 96) / 24)), r = Math.max(8, Math.floor(rows / f)), b = this._pEdDef24(r), o = {};
-    Object.keys(b).forEach((k) => { const x = b[k]; o[k] = {x: x.x * f, y: x.y * f, w: x.w * f, h: x.h * f}; if (x.y + x.h === r) o[k].h = rows - o[k].y; }); return o;
-  }
-  _pEdDef24(rows) {   /* domyslny swobodny uklad (24 kolumny) - odpowiada klasycznemu ukladowi Pulse */
-    const R = rows, ch = Math.max(2, Math.round(R * .2)), lh = Math.max(2, Math.round(R * .27)), ph = Math.max(3, R - ch - lh), wh = Math.max(2, Math.round(R * .2)), sh = Math.max(2, Math.round((R - wh) * .45)), nh = Math.max(2, R - wh - sh);
-    return {weather: {x: 0, y: 0, w: 6, h: wh}, school: {x: 0, y: wh, w: 6, h: sh}, now: {x: 0, y: wh + sh, w: 6, h: nh}, clock: {x: 6, y: 0, w: 12, h: ch}, pulse: {x: 6, y: ch, w: 12, h: ph}, lights: {x: 6, y: ch + ph, w: 12, h: lh}, rooms: {x: 18, y: 0, w: 6, h: R}};
-  }
-  _pEdOpen() {
-    if (!this._hass || !(this._hass.user || {}).is_admin) { this._pToast('Układ może zmieniać tylko administrator'); return; }
-    this._pCloseV(); const dev = this._pDev(), cur = this._pLay(), ids = ['clock', 'weather', 'school', 'now', 'pulse', 'lights', 'rooms'];
-    if (!this._tb) { const P = (cur && cur.phone) || {}, ord = (P.order || []).filter((k) => ids.indexOf(k) >= 0); ids.forEach((k) => { if (ord.indexOf(k) < 0) ord.push(k); }); this._ed = {dev: 'phone', order: ord, hide: (cur && cur.phone ? (P.hide || []) : ['lights']).slice(), size: JSON.parse(JSON.stringify(P.size || {})), hist: []}; }
-    else {
-      const sc = this.shadowRoot.getElementById('scroll'), W = sc ? sc.clientWidth : window.innerWidth, H = sc ? sc.clientHeight : window.innerHeight, R = Math.max(32, Math.min(128, Math.round(96 * H / Math.max(W, 1))));   /* gesta siatka: 96 kolumn, kwadratowe kratki (wiersze wg proporcji ekranu) */
-      const T = cur && cur.tablet && !cur.tablet.native && cur.tablet.blocks ? cur.tablet : null; let B, rows = R, hide = T ? (T.hide || []).slice() : ((cur && cur.tablet && cur.tablet.hide) || []).slice();
-      if (T) { const kx = 96 / (T.cols || 24), ky = R / (T.rows || R); B = {}; Object.keys(T.blocks).forEach((k) => { const b = T.blocks[k]; B[k] = {x: Math.round(b.x * kx), y: Math.round(b.y * ky), w: Math.max(2, Math.round(b.w * kx)), h: Math.max(2, Math.round(b.h * ky))}; }); }
-      else B = this._pEdDef(rows);
-      const tiles = !!(T && T.tiles), base = tiles ? ['clock', 'weather', 'school', 'now', 'pulse'] : ids;
-      base.forEach((k) => { if (!B[k]) { B[k] = this._pEdDef(rows)[k]; if (hide.indexOf(k) < 0) hide.push(k); } });
-      this._ed = {dev, cols: 96, rows, blocks: B, hide, hist: [], tiles: true};
-      if (!tiles) { const t = this._pEdTiles(B, hide); this._ed.blocks = t.B; this._ed.hide = t.H; this._ed.opt0 = t.O; this._ed.conv = true; }   /* uklad sekcji -> kafelki (pokoje i swiatla osobno) */
-      else this._roomsL().forEach((r) => { const k = 'room:' + r.id; if (!B[k]) { B[k] = {x: 0, y: 0, w: 24, h: 8}; hide.push(k); } });   /* nowy pokoj: ukryty, do pokazania */
-    }
-    this._ed.opt = JSON.parse(JSON.stringify(this._pOptSaved())); if (this._ed.opt0) { Object.assign(this._ed.opt, this._ed.opt0); delete this._ed.opt0; } this._ed.lim = JSON.parse(JSON.stringify((this._lyOv || {}).lim || {}));
-    this._ed.orig = this._ed.conv ? '' : this._pEdKey();   /* przejscie z sekcji na kafelki mozna od razu zapisac */
-    this.shadowRoot.getElementById('root').classList.add('ed'); this._pTb(); this._pRender(); this._pApplyLayout(); this._pEdDraw();
-  }
-  _pEdKey() { const E = this._ed; return JSON.stringify([E.blocks, E.order, E.hide, E.size, E.opt, E.lim]); }
-  _pEdSnap() { const E = this._ed; E.hist.push(this._pEdKey()); if (E.hist.length > 50) E.hist.shift(); }
   _pOptSaved() { const E = this._ed; this._ed = null; const o = this._pOpt(); this._ed = E; return o || {}; }
-  _pEdNm(k) { const NM = {clock: 'Zegar', weather: 'Pogoda', school: 'Szkoła', now: 'Teraz', pulse: 'Puls domu', lights: 'Światła', rooms: 'Pokoje'}; if (NM[k]) return NM[k];
-    if (/^room:/.test(k)) { const r = this._roomsL().find((x) => 'room:' + x.id === k); return r ? r.name : ''; }
-    if (/^light:/.test(k)) { const E = this._ed, o = ((E && E.opt) || this._pOpt())[k] || {}, st = o.e && this._hass && this._hass.states[o.e]; return o.n || (st ? String(st.attributes.friendly_name || o.e) : 'Światło'); } return ''; }
-  _pEdArea(r, n, mw, mh) {   /* podzial prostokata na n kafelkow (kolumny dobrane tak, by kafelek mial co najmniej mw x mh) */
-    let c = 1; const maxc = Math.max(1, Math.floor(r.w / mw)); while (c < maxc && Math.floor(r.h / Math.ceil(n / c)) < mh) c++;
-    const ww = Math.floor(r.w / c), hh = Math.max(mh, Math.floor(r.h / Math.max(1, Math.ceil(n / c)))), cap = c * Math.max(1, Math.floor(r.h / hh));
-    return Array.from({length: Math.min(n, cap)}, (x, i) => ({x: r.x + (i % c) * ww, y: r.y + Math.floor(i / c) * hh, w: ww, h: hh}));
-  }
-  _pEdTiles(B, hide) {   /* uklad sekcji -> uklad kafelkowy: pole Pokoje dzielone na kafelki pokoi, pole Swiatla na kafelki swiatel */
-    const out = {}, H = hide.filter((k) => k !== 'rooms' && k !== 'lights'), O = {}; ['clock', 'weather', 'school', 'now', 'pulse'].forEach((k) => { if (B[k]) out[k] = Object.assign({}, B[k]); });
-    const rooms = this._roomsL(), rb = B.rooms && hide.indexOf('rooms') < 0 ? B.rooms : null, f = this._ed ? this._ed.cols / 24 : 4, ra = rb ? this._pEdArea(rb, rooms.length, 3 * f, 2 * f) : [];
-    rooms.forEach((r, i) => { const k = 'room:' + r.id; if (ra[i]) out[k] = ra[i]; else { out[k] = {x: 0, y: 0, w: 6 * f, h: 2 * f}; H.push(k); } });
-    const lb = B.lights && hide.indexOf('lights') < 0 ? B.lights : null;
-    if (lb) { const LP = this._pLP || [], c = Math.max(1, Math.floor(lb.w / (4 * f))), ww = Math.floor(lb.w / c), cap = c * Math.max(1, Math.floor(lb.h / (2 * f)));
-      LP.slice(0, cap).forEach((x, i) => { const k = 'light:' + (i + 1); out[k] = {x: lb.x + (i % c) * ww, y: lb.y + Math.floor(i / c) * 2 * f, w: ww, h: 2 * f}; O[k] = {e: x[0]}; }); }
-    return {B: out, H, O};
-  }
-  _pEdSpot(k, w, h) { const E = this._ed; for (let hh = h; hh >= 2; hh--) for (let ww = w; ww >= 2; ww--) for (let y = 0; y + hh <= E.rows; y++) for (let x = 0; x + ww <= E.cols; x++) if (this._pEdFits(k, x, y, ww, hh)) return {x, y, w: ww, h: hh}; return null; }
-  /* API dla Aurora Managera (panel ustawien wybranego kafelka) */
-  _pEdSel(k) { const E = this._ed; if (!E) return; E.sel = k || null; this._pEdDraw(); }
-  _pEdOptSet(k, patch) { const E = this._ed; if (!E) return; this._pEdSnap(); const o = Object.assign({}, E.opt[k] || {}, patch); Object.keys(o).forEach((x) => { if (o[x] === undefined || o[x] === null || (Array.isArray(o[x]) && !o[x].length && x !== 'show')) delete o[x]; }); if (Object.keys(o).length) E.opt[k] = o; else delete E.opt[k]; this._pRender(); this._pApplyLayout(); this._pEdDraw(); }
-  _pEdLimSet(k, n) { const E = this._ed; if (!E) return; this._pEdSnap(); const d = Object.assign({}, E.lim[E.dev] || {}); if (n > 0) d[k] = n; else delete d[k]; if (Object.keys(d).length) E.lim[E.dev] = d; else delete E.lim[E.dev]; this._pRender(); this._pEdDraw(); }
-  _pEdAddLight(e) { const E = this._ed; if (!E || !E.tiles) return false; let n = 1; while (E.blocks['light:' + n]) n++; const k = 'light:' + n, sp = this._pEdSpot(k, E.cols / 6, E.cols / 12); if (!sp) { this._pToast('Brak miejsca – zmniejsz inne kafelki'); return false; }
-    this._pEdSnap(); E.blocks[k] = sp; E.opt[k] = {e}; E.sel = k; this._pRender(); this._pApplyLayout(); this._pEdDraw(); return true; }
-  _pEdShow(k) { const b = document.createElement('button'); b.dataset.ed = 'show'; b.dataset.k = k; this._pEdAct({target: b}); }
-  _pEdClose() { const sr = this.shadowRoot; this._ed = null; sr.querySelectorAll('.edf, #edgrid, #edbar, #edph').forEach((x) => x.remove()); if (typeof this._edOnDraw === 'function') this._edOnDraw(); sr.getElementById('root').classList.remove('ed'); this._pTb(); if (this._hass) this._pRender(); }
-  _pEdSave(clear) {
-    const E = this._ed; if (!E) return; const k = E.dev === 'phone' ? 'phone' : E.dev, v = Object.assign({}, this._lyOv || {}, {v: 2});
-    if (clear) delete v[k]; else v[k] = E.dev === 'phone' ? {order: E.order, hide: E.hide, size: E.size} : {native: false, cols: E.cols, rows: E.rows, blocks: E.blocks, hide: E.hide, tiles: !!E.tiles, g: 2};
-    if (!clear) { if (E.opt && Object.keys(E.opt).length) v.opt = E.opt; else delete v.opt; if (E.lim && Object.keys(E.lim).length) v.lim = E.lim; else delete v.lim; }
-    if (v.phone && v.phone.size) { Object.keys(v.phone.size).forEach((k) => { const z = v.phone.size[k]; if (!z || (z.w !== 1 && !z.h)) delete v.phone.size[k]; }); if (!Object.keys(v.phone.size).length) delete v.phone.size; }
-    const val = ['tablet', 'desktop', 'phone', 'views', 'bento', 'saver', 'lim', 'opt'].some((x) => v[x]) ? v : null;
-    this._aLySet(val).then(() => { this._lyOv = val; this._pEdClose(); this._pToast(clear ? 'Przywrócono układ klasyczny' : 'Układ zapisany – widać go na wszystkich ekranach'); })
-      .catch((e) => this._pToast('Nie udało się zapisać: ' + ((e && e.message) || e)));
-  }
-  _pEdDraw() {
-    const E = this._ed, sr = this.shadowRoot; if (!E) return; const NM = {clock: 'Zegar', weather: 'Pogoda', school: 'Szkoła', now: 'Teraz', pulse: 'Puls domu', lights: 'Światła', rooms: 'Pokoje'}, DV = {tablet: 'tablet', desktop: 'komputer', phone: 'telefon'};
-    sr.querySelectorAll('.edf, #edgrid, #edbar, #edph').forEach((x) => x.remove()); const root = sr.getElementById('root'), sc = sr.getElementById('scroll');
-    const hid = (E.dev === 'phone' ? Object.keys(NM) : Object.keys(E.blocks)).filter((k) => E.hide.indexOf(k) >= 0 && this._pEdNm(k)), dirty = this._pEdKey() !== E.orig;
-    const bar = document.createElement('div'); bar.id = 'edbar';
-    bar.innerHTML = `<div class="edt"><ha-icon icon="mdi:pencil-ruler"></ha-icon><b>Układ · ${DV[E.dev]}</b><small>${E.dev === 'phone' ? 'kolejność i widoczność bloków' : 'przeciągnij blok, rozmiar zmienisz narożnikiem'}</small></div>${hid.length ? `<div class="edh">${hid.map((k) => `<button data-ed="show" data-k="${esc(k)}"><ha-icon icon="mdi:plus"></ha-icon>${esc(this._pEdNm(k))}</button>`).join('')}</div>` : ''}<div class="edb"><button data-ed="undo"${E.hist.length ? '' : ' disabled'}><ha-icon icon="mdi:undo"></ha-icon>Cofnij</button>${E.dev === 'phone' ? '' : '<button data-ed="def"><ha-icon icon="mdi:view-grid-outline"></ha-icon>Siatka domyślna</button>'}<button data-ed="classic"><ha-icon icon="mdi:backup-restore"></ha-icon>Klasyczny</button><button data-ed="cancel">Anuluj</button><button class="pri" data-ed="save"${dirty ? '' : ' disabled'}>Zapisz</button></div>`;
-    root.appendChild(bar); bar.onclick = (ev) => this._pEdAct(ev);
-    if (E.dev === 'phone') {
-      this._pEdPhFrames(NM); if (this._edExt) { if (typeof this._edOnDraw === 'function') this._edOnDraw(); return; }   /* Manager pokazuje liste kolejnosci w swoim panelu */
-      const ph = document.createElement('div'); ph.id = 'edph';
-      ph.innerHTML = `<h4>Kolejność na telefonie</h4>${E.order.filter((k) => NM[k] && k !== 'weather').map((k, i, a) => `<div class="edr${E.hide.indexOf(k) >= 0 ? ' off' : ''}"><b>${NM[k]}</b><button data-ed="up" data-k="${k}"${i ? '' : ' disabled'} aria-label="W górę"><ha-icon icon="mdi:arrow-up"></ha-icon></button><button data-ed="down" data-k="${k}"${i < a.length - 1 ? '' : ' disabled'} aria-label="W dół"><ha-icon icon="mdi:arrow-down"></ha-icon></button><button data-ed="pw" data-k="${k}" aria-label="Szerokość">${(E.size[k] || {}).w === 1 ? '½' : '1'}</button><button data-ed="eye" data-k="${k}" aria-label="Pokaż / ukryj"><ha-icon icon="${E.hide.indexOf(k) >= 0 ? 'mdi:eye-off-outline' : 'mdi:eye-outline'}"></ha-icon></button></div>`).join('')}`;
-      root.appendChild(ph); ph.onclick = (ev) => this._pEdAct(ev); return;
-    }
-    const g = document.createElement('div'); g.id = 'edgrid'; g.style.gridColumn = '1 / span ' + E.cols; g.style.gridRow = '1 / span ' + E.rows; g.style.setProperty('--ec', E.cols); g.style.setProperty('--er', E.rows); sc.appendChild(g);
-    Object.keys(E.blocks).forEach((k) => { const nm = this._pEdNm(k); if (E.hide.indexOf(k) >= 0 || !nm) return; const b = E.blocks[k], f = document.createElement('div'); f.className = 'edf' + (E.sel === k ? ' sel' : ''); f.dataset.k = k;
-      f.style.gridColumn = (b.x + 1) + ' / span ' + b.w; f.style.gridRow = (b.y + 1) + ' / span ' + b.h;
-      f.innerHTML = `<span class="edn">${esc(nm)}<small>${b.w}×${b.h}</small></span><button class="edx" data-ed="hide" data-k="${esc(k)}" aria-label="${/^light:/.test(k) ? 'Usuń' : 'Ukryj'}"><ha-icon icon="${/^light:/.test(k) ? 'mdi:close' : 'mdi:eye-off-outline'}"></ha-icon></button><i class="edz" aria-label="Zmień rozmiar"></i>`;
-      sc.appendChild(f); f.addEventListener('pointerdown', (ev) => this._pEdDown(ev, k)); f.querySelector('.edx').onclick = (ev) => { ev.stopPropagation(); this._pEdAct(ev); }; });
-    if (typeof this._edOnDraw === 'function') this._edOnDraw();
-  }
-  _pEdPhFrames(NM) {   /* telefon: ramka na kazdym kafelku - narozkiem zmieniasz szerokosc (cala / polowa) i wysokosc, przeciagniecie zmienia kolejnosc */
-    const E = this._ed, sr = this.shadowRoot, R = (id) => sr.getElementById(id), map = {clock: 'hero', school: 'schl', now: 'b-now', pulse: 'pulse', rooms: 'b-rooms', lights: 'b-lights'};
-    sr.getElementById('root').classList.add('pgrid'); this._pApplyLayout();
-    Object.keys(map).forEach((k) => { const el = R(map[k]); if (!el || E.hide.indexOf(k) >= 0) return; const z = E.size[k] || {}, f = document.createElement('div'); f.className = 'edf edpf' + (E.sel === k ? ' sel' : ''); f.dataset.k = k;
-      f.innerHTML = `<span class="edn">${NM[k]}<small>${z.w === 1 ? '½' : 'cała'}${z.h ? ' · ' + z.h + ' px' : ''}</small></span><button class="edx" data-ed="hide" data-k="${k}" aria-label="Ukryj"><ha-icon icon="mdi:eye-off-outline"></ha-icon></button><i class="edz"></i>`;
-      el.appendChild(f); f.querySelector('.edx').onclick = (ev) => { ev.stopPropagation(); this._pEdAct(ev); };
-      f.addEventListener('pointerdown', (ev) => {
-        if (ev.target.closest('.edx')) return; ev.preventDefault(); const rz = !!ev.target.closest('.edz'), x0 = ev.clientX, y0 = ev.clientY, r0 = el.getBoundingClientRect(), sc = R('scroll'), full = sc ? sc.clientWidth : r0.width; let moved = false; try { f.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } f.classList.add('drag');
-        const mv = (e) => { const dx = e.clientX - x0, dy = e.clientY - y0; if (!moved && Math.hypot(dx, dy) < 6) return; if (!moved) { this._pEdSnap(); moved = true; }
-          if (rz) { const nz = Object.assign({}, E.size[k] || {}), w2 = r0.width + dx; nz.w = w2 < full * .72 ? 1 : 2; const h = Math.max(60, Math.round((r0.height + dy) / 10) * 10); nz.h = h; E.size[k] = nz; el.classList.toggle('pw1', nz.w === 1); el.classList.add('pfh'); el.style.height = h + 'px'; const sm = f.querySelector('.edn small'); if (sm) sm.textContent = (nz.w === 1 ? '½' : 'cała') + ' · ' + h + ' px'; }
-          else { f.style.transform = `translate(${dx}px, ${dy}px)`; } };
-        const up = (e) => { f.removeEventListener('pointermove', mv); f.removeEventListener('pointerup', up); f.removeEventListener('pointercancel', up); f.classList.remove('drag'); f.style.transform = '';
-          if (moved && !rz) {   /* upuszczenie: kafelek trafia przed ten, nad ktorego srodkiem jest wskaznik */
-            const vis = E.order.filter((x) => x !== k && x !== 'weather' && E.hide.indexOf(x) < 0 && R(map[x])); let at = vis.length;
-            for (let i = 0; i < vis.length; i++) { const rr = R(map[vis[i]]).getBoundingClientRect(); if (e.clientY < rr.top + rr.height / 2 || (e.clientY < rr.bottom && e.clientX < rr.left + rr.width / 2)) { at = i; break; } }
-            const rest = E.order.filter((x) => x !== k), anchor = vis[at]; rest.splice(anchor ? rest.indexOf(anchor) : rest.length, 0, k); E.order = rest; }
-          if (moved) { this._pApplyLayout(); this._pEdDraw(); } else this._pEdSel(k); };
-        f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
-      }); });
-  }
-  _pEdFits(k, x, y, w, h) { const E = this._ed; if (x < 0 || y < 0 || x + w > E.cols || y + h > E.rows) return false;
-    return !Object.keys(E.blocks).some((j) => { if (j === k || E.hide.indexOf(j) >= 0) return false; const b = E.blocks[j]; return x < b.x + b.w && b.x < x + w && y < b.y + b.h && b.y < y + h; }); }
-  _pEdDown(ev, k) {
-    if (ev.target.closest('.edx')) return; ev.preventDefault(); const E = this._ed, sc = this.shadowRoot.getElementById('scroll'), cs = getComputedStyle(sc), gap = parseFloat(cs.columnGap) || 12, rgap = parseFloat(cs.rowGap) || gap;
-    const r = sc.getBoundingClientRect(), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0;
-    const cw = (r.width - pl - pr - gap * (E.cols - 1)) / E.cols + gap, rh = (r.height - pt - pb - rgap * (E.rows - 1)) / E.rows + rgap, b0 = Object.assign({}, E.blocks[k]), rz = !!ev.target.closest('.edz'), x0 = ev.clientX, y0 = ev.clientY, f = ev.currentTarget;
-    let moved = false; try { f.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } f.classList.add('drag');
-    const mv = (e) => { const dx = Math.round((e.clientX - x0) / cw), dy = Math.round((e.clientY - y0) / rh), b = E.blocks[k];
-      const n = rz ? {x: b0.x, y: b0.y, w: Math.max(2, b0.w + dx), h: Math.max(2, b0.h + dy)} : {x: b0.x + dx, y: b0.y + dy, w: b0.w, h: b0.h};
-      if ((n.x !== b.x || n.y !== b.y || n.w !== b.w || n.h !== b.h) && this._pEdFits(k, n.x, n.y, n.w, n.h)) { if (!moved) { E.blocks[k] = b0; this._pEdSnap(); moved = true; } E.blocks[k] = n; f.style.gridColumn = (n.x + 1) + ' / span ' + n.w; f.style.gridRow = (n.y + 1) + ' / span ' + n.h; const sm = f.querySelector('.edn small'); if (sm) sm.textContent = n.w + '×' + n.h; this._pApplyLayout(); } };
-    const up = () => { f.removeEventListener('pointermove', mv); f.removeEventListener('pointerup', up); f.removeEventListener('pointercancel', up); f.classList.remove('drag'); if (moved) this._pEdDraw(); else this._pEdSel(k); };   /* klikniecie = wybor kafelka (ustawienia w Managerze) */
-    f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
-  }
-  _pEdAct(ev) {
-    const b = ev.target.closest('[data-ed]'); if (!b || b.disabled) return; const E = this._ed, a = b.dataset.ed, k = b.dataset.k; if (!E) return;
-    if (a === 'cancel') { this._pEdClose(); return; }
-    if (a === 'save') { this._pEdSave(false); return; }
-    if (a === 'classic') { if (!this._edCf) { this._edCf = 1; b.innerHTML = '<ha-icon icon="mdi:alert-outline"></ha-icon>Na pewno?'; setTimeout(() => { this._edCf = 0; if (this._ed) this._pEdDraw(); }, 3000); return; } this._edCf = 0; this._pEdSave(true); return; }
-    if (a === 'undo') { const h = E.hist.pop(); if (h) { const x = JSON.parse(h); E.blocks = x[0]; if (x[1]) E.order = x[1]; E.hide = x[2]; if (x[3]) E.size = x[3]; if (x[4]) E.opt = x[4]; if (x[5]) E.lim = x[5]; } this._pRender(); }
-    else { this._pEdSnap();
-      if (a === 'def') { E.blocks = this._pEdDef(E.rows); E.hide = []; if (E.tiles) { const t = this._pEdTiles(E.blocks, E.hide); E.blocks = t.B; E.hide = t.H; Object.keys(E.opt).forEach((x) => { if (/^light:/.test(x)) delete E.opt[x]; }); Object.assign(E.opt, t.O); } this._pRender(); }
-      else if (a === 'hide' && /^light:/.test(k)) { delete E.blocks[k]; delete E.opt[k]; if (E.sel === k) E.sel = null; this._pRender(); }   /* kafelek swiatla: usuniecie */
-      else if (a === 'hide' || (a === 'eye' && E.hide.indexOf(k) < 0)) E.hide.push(k);
-      else if (a === 'eye') E.hide = E.hide.filter((x) => x !== k);
-      else if (a === 'pw') { const z = Object.assign({}, E.size[k] || {}); z.w = z.w === 1 ? 2 : 1; E.size[k] = z; }   /* telefon: cala szerokosc <-> polowa */
-      else if (a === 'ph0') { const z = Object.assign({}, E.size[k] || {}); delete z.h; E.size[k] = z; }   /* telefon: wysokosc automatyczna */
-      else if (a === 'show') { E.hide = E.hide.filter((x) => x !== k); if (E.blocks && E.blocks[k]) { const b = E.blocks[k]; if (!this._pEdFits(k, b.x, b.y, b.w, b.h)) { let done = false; for (let h = Math.min(b.h, E.rows); h >= 2 && !done; h--) for (let w = Math.min(b.w, E.cols); w >= 2 && !done; w--) for (let y = 0; y + h <= E.rows && !done; y++) for (let x = 0; x + w <= E.cols && !done; x++) if (this._pEdFits(k, x, y, w, h)) { E.blocks[k] = {x, y, w, h}; done = true; } if (!done) { E.hide.push(k); E.hist.pop(); this._pToast('Brak miejsca – zmniejsz inne bloki'); } } } }
-      else if (a === 'up' || a === 'down') { const vis = E.order.filter((x) => x !== 'weather'), i = vis.indexOf(k), j = a === 'up' ? i - 1 : i + 1; if (i >= 0 && j >= 0 && j < vis.length) { vis.splice(i, 1); vis.splice(j, 0, k); E.order = vis.concat('weather'); } }   /* pogoda nie jest na liscie telefonu */
-    }
-    this._pApplyLayout(); this._pEdDraw();
-  }
-  /* swobodny uklad: zawartosc bloku skaluje sie (CSS zoom), by zmiescic sie w jego polu.
-     Pokoje / zegar / pogoda / szkola: calosc musi sie zmiescic; Teraz i swiatla to listy przewijane - skala tylko, gdy blok jest za waski na kafelek.
-     Liczone tylko przy zmianie rozmiaru bloku lub liczby elementow (slaby tablet). */
   _pLtTiles(LP, TB, tpos, OPT) {   /* uklad kafelkowy: kafelki swiatel z wybrana encja */
     return Object.keys(TB).filter((k) => /^light:/.test(k)).map((k) => { const o = OPT[k] || {}, e = o.e, st = e && this._hass.states[e], lx = e ? LP.find((x) => x[0] === e) : null;
       if (!st) return `<div class="lp" data-lk="${esc(k)}" style="${tpos(k)}"><ha-icon icon="mdi:lightbulb-question-outline"></ha-icon><span><b>${e ? 'Brak encji' : 'Wybierz światło'}</b><small>${esc(e || 'w Aurora Managerze')}</small></span></div>`;
@@ -3611,7 +3474,7 @@ class AuroraPulseCard extends AuroraBase {
     if (this._aLp) { try { this._aLpDraw(); } catch (e) { /* ignore */ } } if (this._aOp) { try { this._aOpDraw(); } catch (e) { /* ignore */ } } if (this._vw) { try { this._aVhDraw(); } catch (e) { /* ignore */ } } if (this._aNt) { try { this._aNtDraw(); } catch (e) { /* ignore */ } } if (this._aCp) { try { this._aCpDraw(); } catch (e) { /* ignore */ } } if (this._aRs) { try { this._aRsDraw(); } catch (e) { /* ignore */ } } if (!this._aLookL && h && h.callWS) { this._aLookL = 1; this._aLookLoad(); } if (!this._aHashL && h) { this._aHashL = 1; const hf = () => { const m = /^#pokoj-([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m || this._stEd) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) { /* ignore */ } setTimeout(() => this._aRsOpen(m[1]), 50); }; window.addEventListener('hashchange', hf); setTimeout(hf, 900); }   /* adres #pokoj-<id> otwiera okno pokoju (przycisk HA, NFC, Browser Mod) */ if (h && h.states && (!PC.out.weather || !h.states[PC.out.weather])) { const fw = Object.keys(h.states).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(h.states[e].state) && !(h.entities && h.entities[e] && h.entities[e].hidden)); if (fw && fw !== PC.out.weather) { PC.out.weather = fw; this._fcAt = 0; } }   /* bez encji pogody w konfiguracji: pierwsza dzialajaca */
     if (!this._built) return; this._pLySub(); aoCfgSub(this); if (aoPcLive(h)) { this._pg = {}; this._aDep = null; this._stDefC = null; this._stDefSv = null; }   /* 2.0: zmiana obszarow / urzadzen w HA */ if (this._aCfgPend && !this._vw && !this._stEd && !this._ed && !this._aoe) { this._aCfgUpd(); return; }
     if (this._gdMapEl) { try { this._gdMapEl.hass = h; this._pGdMapAcc(); } catch (e) { /* ignore */ } }
-    if (this._rq) return; this._rq = setTimeout(() => { this._rq = null; try { if (this._aDepSkip()) return; this._pRender(); if (this._ed && this._ed.dev === 'phone' && !this.shadowRoot.querySelector('#hero .edpf')) this._pEdDraw(); } catch (e) { console.error('aurora-pulse', e); } }, 120);
+    if (this._rq) return; this._rq = setTimeout(() => { this._rq = null; try { if (this._aDepSkip()) return; this._pRender(); } catch (e) { console.error('aurora-pulse', e); } }, 120);
   }
   _aCfgUpd() {   /* zmiana konfiguracji w integracji: przebuduj karte (w trakcie edycji / w otwartym widoku - po zamknieciu) */
     if (this._vw || this._stEd || this._ed || this._aoe) { this._aCfgPend = true; return; } const h = this._hass; this.setConfig(this._aYaml || {}); if (h) { this._pg = {}; this.hass = h; } }
@@ -6000,64 +5863,8 @@ class AuroraPulseSaver extends AuroraSaverBase {
     this.shadowRoot.querySelectorAll('.svfree > .svb:not([data-sb="alarms"])').forEach((el) => { const fits = () => el.scrollHeight <= el.clientHeight + 2 && el.scrollWidth <= el.clientWidth + 2; el.style.zoom = '1'; if (fits()) return; let lo = .2, hi = 1; for (let i = 0; i < 7; i++) { const m = (lo + hi) / 2; el.style.zoom = String(m); if (fits()) lo = m; else hi = m; } el.style.zoom = String(Math.floor(lo * 100) / 100); });
   }
   _svToast(t) { const e = this.shadowRoot.getElementById('svtoast'); if (!e) return; e.textContent = t; e.classList.add('on'); clearTimeout(this._svTT); this._svTT = setTimeout(() => e.classList.remove('on'), 2400); }
-  _svEdOpen() {
-    if (!this._hass || !(this._hass.user || {}).is_admin) { this._svToast('Układ może zmieniać tylko administrator'); return; }
-    const sv = this.shadowRoot.getElementById('sv'); if (!sv) return; const dev = auroraDev() === 'desktop' ? 'desktop' : 'tablet', W = sv.clientWidth || window.innerWidth, H = sv.clientHeight || window.innerHeight, R = Math.max(32, Math.min(128, Math.round(96 * H / Math.max(W, 1))));   /* gesta siatka: 96 kolumn, kwadratowe kratki */
-    const S = this._lyOv && this._lyOv.saver, cur = S && ((dev === 'desktop' && S.desktop) || S.tablet), bl = {};
-    if (cur && cur.blocks) { const kx = 96 / (cur.cols || 24), ky = R / (cur.rows || R); Object.keys(cur.blocks).forEach((id) => { const b = cur.blocks[id]; bl[id] = {x: Math.round(b.x * kx), y: Math.round(b.y * ky), w: Math.max(1, Math.round(b.w * kx)), h: Math.max(1, Math.round(b.h * ky))}; }); }
-    else {   /* pomiar obecnego wygladu -> siatka */
-      const br = sv.getBoundingClientRect(), cp = br.width / 96, rp = br.height / R, pv = sv.querySelector('.pvw'), tiles = pv ? pv.querySelectorAll('.tl > .t') : [];
-      const meas = (id, els) => { const R2 = els.filter(Boolean).map((e) => e.getBoundingClientRect()).filter((r) => r.width); if (!R2.length) return; const l = Math.min(...R2.map((r) => r.left)), t = Math.min(...R2.map((r) => r.top)), r = Math.max(...R2.map((r) => r.right)), b = Math.max(...R2.map((r) => r.bottom)); const x = Math.max(0, Math.min(95, Math.floor((l - br.left) / cp))), y = Math.max(0, Math.min(R - 1, Math.floor((t - br.top) / rp))); bl[id] = {x, y, w: Math.max(1, Math.min(96 - x, Math.ceil((r - br.left) / cp) - x)), h: Math.max(1, Math.min(R - y, Math.ceil((b - br.top) / rp) - y))}; };   /* krawedzie na zewnatrz - element nie mniejszy niz oryginal */
-      if (pv) { meas('hello', [pv.querySelector('.hello')]); meas('clock', [pv.querySelector('.tm'), pv.querySelector('.dt')]); meas('temp', [tiles[0]]); meas('weather', [tiles[1]]); meas('hum', [tiles[2]]); meas('alarms', [pv.querySelector('.al')]); }
-      const k2 = R / 15, dflt = {hello: [6, 1, 12, 1], clock: [3, 2, 18, 5], temp: [2, 8, 6, 2], weather: [9, 8, 6, 2], hum: [16, 8, 6, 2], alarms: [2, 12, 20, 2]};
-      Object.keys(dflt).forEach((id) => { if (!bl[id]) { const d = dflt[id], h = Math.max(1, Math.round(d[3] * k2)); bl[id] = {x: d[0] * 4, y: Math.min(Math.round(d[1] * k2), R - h), w: d[2] * 4, h}; } });
-      /* zaokraglenie na zewnatrz daje nakladanie o 1 kratke: skracamy blok od strony sasiada (po rowno w poziomie lub w pionie), dopiero potem przesuwamy w dol */
-      const ids = Object.keys(bl).sort((i, j) => bl[i].y - bl[j].y || bl[i].x - bl[j].x), put = [], ov = (b, o) => b.x < o.x + o.w && o.x < b.x + b.w && b.y < o.y + o.h && o.y < b.y + b.h;
-      ids.forEach((id) => { const b = bl[id]; put.forEach((o) => { if (!ov(b, o)) return; const dx = o.x + o.w - b.x, dy = o.y + o.h - b.y; if (b.x > o.x && dx > 0 && dx < b.w && (dy >= b.h || dx <= dy)) { b.x += dx; b.w -= dx; } else if (dy > 0 && dy < b.h) { b.y += dy; b.h -= dy; } });
-        let g = 0; while (put.some((o) => ov(b, o)) && g++ < 60) { if (b.y + b.h < R) b.y++; else break; } put.push(b); });
-    }
-    this._sed = {dev, cols: 96, rows: R, blocks: bl, hide: ((cur && cur.hide) || []).slice(), hist: []}; this._sed.orig = JSON.stringify([bl, this._sed.hide]); const svR = this.shadowRoot.getElementById('sv'); if (svR) svR.classList.add('sved');
-    this._sg = ''; this.hass = this._hass;
-  }
   _svName(id) { return ({hello: 'Powitanie', clock: 'Zegar i data', temp: 'Temperatura', weather: 'Pogoda', hum: 'Wilgotność', alarms: 'Alarmy'})[id] || id; }
   _svFits(id, x, y, w, h) { const E = this._sed; if (x < 0 || y < 0 || x + w > E.cols || y + h > E.rows) return false; return !Object.keys(E.blocks).some((j) => { if (j === id || E.hide.indexOf(j) >= 0) return false; const b = E.blocks[j]; return x < b.x + b.w && b.x < x + w && y < b.y + b.h && b.y < y + h; }); }
-  _svEdDraw() {
-    const E = this._sed, sr = this.shadowRoot, box = sr.querySelector('.pvw.svfree'); if (!E || !box) return; sr.querySelectorAll('.edf, #edbar').forEach((x) => x.remove());
-    const DV = {tablet: 'tablet', desktop: 'komputer'}, dirty = JSON.stringify([E.blocks, E.hide]) !== E.orig, hid = (this._svItems || []).filter((id) => E.hide.indexOf(id) >= 0);
-    const bar = document.createElement('div'); bar.id = 'edbar';
-    bar.innerHTML = `<div class="edt"><ha-icon icon="mdi:pencil-ruler"></ha-icon><b>Wygaszacz · ${DV[E.dev]}</b><small>przeciągnij element, rozmiar narożnikiem</small></div>${hid.length ? `<div class="edh">${hid.map((id) => `<button data-sed="show" data-k="${id}"><ha-icon icon="mdi:plus"></ha-icon>${this._svName(id)}</button>`).join('')}</div>` : ''}<div class="edb"><button data-sed="undo"${E.hist.length ? '' : ' disabled'}><ha-icon icon="mdi:undo"></ha-icon>Cofnij</button><button data-sed="def"><ha-icon icon="mdi:backup-restore"></ha-icon>Domyślny</button><button data-sed="cancel">Anuluj</button><button class="pri" data-sed="save"${dirty ? '' : ' disabled'}>Zapisz</button></div>`;
-    sr.appendChild(bar); bar.onclick = (ev) => this._svEdAct(ev);
-    { const gl = document.createElement('div'); gl.className = 'edf vgrid'; gl.style.cssText = 'grid-column:1 / -1;grid-row:1 / -1;margin:0 !important;border:0;border-radius:0;background-color:transparent;background-size:calc(100% / ' + E.cols + ') calc(100% / ' + E.rows + ')'; box.appendChild(gl); }
-    (this._svItems || []).forEach((id) => { if (E.hide.indexOf(id) >= 0 || !E.blocks[id]) return; const p = E.blocks[id], f = document.createElement('div'); f.className = 'edf'; f.dataset.k = id; f.style.gridColumn = (p.x + 1) + ' / span ' + p.w; f.style.gridRow = (p.y + 1) + ' / span ' + p.h;
-      f.innerHTML = `<span class="edn">${this._svName(id)}<small>${p.w}×${p.h}</small></span><button class="edx" data-sed="hide" data-k="${id}" aria-label="Ukryj"><ha-icon icon="mdi:eye-off-outline"></ha-icon></button><i class="edz"></i>`;
-      box.appendChild(f); f.addEventListener('pointerdown', (ev) => this._svEdDown(ev, id, box)); f.querySelector('.edx').onclick = (ev) => { ev.stopPropagation(); this._svEdAct(ev); }; });
-  }
-  _svEdDown(ev, id, box) {
-    if (ev.target.closest('.edx')) return; ev.preventDefault(); ev.stopPropagation(); const E = this._sed, cs = getComputedStyle(box), r = box.getBoundingClientRect(), pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0, pb = parseFloat(cs.paddingBottom) || 0, g = isNaN(parseFloat(cs.columnGap)) ? 10 : parseFloat(cs.columnGap);
-    const cp = (r.width - pl - pr + g) / E.cols, rp = (r.height - pt - pb + g) / E.rows, b0 = Object.assign({}, E.blocks[id]), rz = !!ev.target.closest('.edz'), x0 = ev.clientX, y0 = ev.clientY, f = ev.currentTarget, el = box.querySelector('[data-sb="' + id + '"]'); let moved = false; try { f.setPointerCapture(ev.pointerId); } catch (e) { /* ignore */ } f.classList.add('drag');
-    const mv = (e) => { const dx = Math.round((e.clientX - x0) / cp), dy = Math.round((e.clientY - y0) / rp), b = E.blocks[id], n = rz ? {x: b0.x, y: b0.y, w: Math.max(1, b0.w + dx), h: Math.max(1, b0.h + dy)} : {x: b0.x + dx, y: b0.y + dy, w: b0.w, h: b0.h};
-      if ((n.x !== b.x || n.y !== b.y || n.w !== b.w || n.h !== b.h) && this._svFits(id, n.x, n.y, n.w, n.h)) { if (!moved) { E.blocks[id] = b0; E.hist.push(JSON.stringify([E.blocks, E.hide])); moved = true; } E.blocks[id] = n; const gc = (n.x + 1) + ' / span ' + n.w, gr = (n.y + 1) + ' / span ' + n.h; f.style.gridColumn = gc; f.style.gridRow = gr; if (el) { el.style.gridColumn = gc; el.style.gridRow = gr; } const sm = f.querySelector('.edn small'); if (sm) sm.textContent = n.w + '×' + n.h; } };
-    const up = () => { f.removeEventListener('pointermove', mv); f.removeEventListener('pointerup', up); f.removeEventListener('pointercancel', up); f.classList.remove('drag'); if (moved) { this._sg = ''; this.hass = this._hass; } };
-    f.addEventListener('pointermove', mv); f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
-  }
-  _svEdClose() { this._sed = null; const svR = this.shadowRoot.getElementById('sv'); if (svR) svR.classList.remove('sved'); this.shadowRoot.querySelectorAll('.edf, #edbar').forEach((x) => x.remove()); this._sg = ''; if (this._hass) this.hass = this._hass; }
-  _svEdAct(ev) {
-    ev.stopPropagation(); const b = ev.target.closest('[data-sed]'); if (!b || b.disabled) return; const E = this._sed, a = b.dataset.sed, k = b.dataset.k; if (!E) return;
-    if (a === 'cancel') { this._svEdClose(); return; }
-    if (a === 'save' || a === 'def') {
-      if (a === 'def' && !this._svCf) { this._svCf = 1; b.innerHTML = '<ha-icon icon="mdi:alert-outline"></ha-icon>Na pewno?'; setTimeout(() => { this._svCf = 0; if (this._sed) this._svEdDraw(); }, 3000); return; } this._svCf = 0;
-      const v = Object.assign({}, this._lyOv || {}, {v: 2}), sv = Object.assign({}, v.saver || {}); if (a === 'def') delete sv[E.dev]; else sv[E.dev] = {native: false, cols: E.cols, rows: E.rows, blocks: E.blocks, hide: E.hide, g: 2};
-      if (Object.keys(sv).length) v.saver = sv; else delete v.saver; const val = ['tablet', 'desktop', 'phone', 'views', 'bento', 'saver', 'lim', 'opt'].some((x) => v[x]) ? v : null;
-      this._hass.callWS({type: 'frontend/set_system_data', key: auroraLyKey(), value: val}).then(() => { this._lyOv = val; this._svEdClose(); this._svToast(a === 'def' ? 'Przywrócono domyślny wygaszacz' : 'Układ wygaszacza zapisany'); }).catch((e) => this._svToast('Nie udało się zapisać: ' + ((e && e.message) || e)));
-      return;
-    }
-    if (a === 'undo') { const h = E.hist.pop(); if (h) { const x = JSON.parse(h); E.blocks = x[0]; E.hide = x[1]; } }
-    else { E.hist.push(JSON.stringify([E.blocks, E.hide]));
-      if (a === 'hide') E.hide.push(k);
-      else if (a === 'show') { E.hide = E.hide.filter((x) => x !== k); const bb = E.blocks[k]; if (bb && !this._svFits(k, bb.x, bb.y, bb.w, bb.h)) { let ok = false; for (let h = bb.h; h >= 1 && !ok; h--) for (let w = bb.w; w >= 2 && !ok; w--) for (let y = 0; y + h <= E.rows && !ok; y++) for (let x = 0; x + w <= E.cols && !ok; x++) if (this._svFits(k, x, y, w, h)) { E.blocks[k] = {x, y, w, h}; ok = true; } if (!ok) { E.hide.push(k); this._svToast('Brak miejsca – zmniejsz inne elementy'); } } }
-    }
-    this._sg = ''; this.hass = this._hass;
-  }
   _svDrift() { const w = this.shadowRoot.querySelector('.pvw'); if (!w || this._sed) return; const a = Date.now() / 60000; w.style.transform = `translate(${(Math.sin(a / 3) * 2.2).toFixed(2)}vw, ${(Math.cos(a / 4) * 2.4).toFixed(2)}vh)`; }
   set hass(h) {
     aoLangSet(h);   /* jezyk interfejsu (profil HA albo wybor na urzadzeniu) */
@@ -6092,7 +5899,7 @@ class AuroraPulseSaver extends AuroraSaverBase {
       <div class="tl">${T1}${T2}${T3}</div>
       ${ALH}</div>`;
     sv.classList.toggle('sed', !!E);
-    this._svClock(); this._svDrift(); requestAnimationFrame(() => { this._svMq(); if (L) this._svFit(); if (E) this._svEdDraw(); });
+    this._svClock(); this._svDrift(); requestAnimationFrame(() => { this._svMq(); if (L) this._svFit(); });
   }
   _svStoMq() {   /* wygaszacz Studio: powiadomienia wysrodkowane; gdy sie nie mieszcza - przewijaja sie w kolko */
     const al = this.shadowRoot.querySelector('.ssv-al'), t = al && al.querySelector('.ssv-alt'); if (!t) return;
