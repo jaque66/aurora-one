@@ -12,6 +12,7 @@ const head = sm.slice(0, sm.indexOf('const TILES = ['));
 const tmp = path.join(HERE, '.cfg-tmp.mjs');
 writeFileSync(tmp, head + '\nexport {makeWindow, fakeHass, CFG, BUNDLE, errors};\n');
 const M = await import(pathToFileURL(tmp).href); unlinkSync(tmp);
+const __E = () => { M.errors.length = 0; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* atrapa integracji: magazyn + subskrypcje jak w custom_components/aurora_one/config.py */
@@ -22,7 +23,10 @@ function fakeInt(initial) {
     subscribeMessage: async (cb, m) => { I.calls.push(m.type + ':' + m.dashboard); if (m.type !== 'aurora_one/config/subscribe') return () => {}; I.subs.push(cb); setTimeout(() => cb(I.c ? JSON.parse(JSON.stringify(I.c)) : null), 5); return () => { I.subs = I.subs.filter((x) => x !== cb); }; },
     subscribeEvents: async () => () => {}, sendMessagePromise: async () => ({}),
   };
-  I.callWS = async (m) => { I.calls.push(m.type); if (m.type === 'aurora_one/config/migrate') { if (I.c) return {migrated: false, config: I.c}; I.c = {cfg: m.cfg, opts: m.opts, rev: 1, at: 1, src: 'migration'}; setTimeout(I.push, 5); return {migrated: true, config: I.c}; } return m && m.type === 'frontend/get_system_data' ? {value: null} : []; };
+  I.callWS = async (m) => { I.calls.push(m.type); if (m.type === 'aurora_one/config/set') { if (I.c && m.rev != null && m.rev !== I.c.rev) { const e = new Error('configuration changed elsewhere'); e.code = 'conflict'; throw e; } (I.bak = I.bak || []).push(I.c); I.c = {cfg: m.cfg, opts: m.opts || (I.c || {}).opts || {}, rev: ((I.c || {}).rev || 0) + 1, at: Date.now() / 1000, src: m.src}; setTimeout(I.push, 5); return I.c; }
+    if (m.type === 'aurora_one/config/backups') return (I.bak || []).filter(Boolean).map((b) => ({at: b.at, rev: b.rev, src: b.src, rooms: (b.cfg.rooms || []).length})).reverse();
+    if (m.type === 'aurora_one/config/restore') { const b = (I.bak || []).find((x) => x && x.at === m.at); I.bak.push(I.c); I.c = Object.assign({}, b, {rev: I.c.rev + 1, src: 'restore'}); setTimeout(I.push, 5); return I.c; }
+    if (m.type === 'aurora_one/config/migrate') { if (I.c) return {migrated: false, config: I.c}; I.c = {cfg: m.cfg, opts: m.opts, rev: 1, at: 1, src: 'migration'}; setTimeout(I.push, 5); return {migrated: true, config: I.c}; } return m && m.type === 'frontend/get_system_data' ? {value: null} : []; };
   return I;
 }
 
@@ -75,6 +79,31 @@ const YAML = {type: 'custom:aurora-one-card', cfg: M.CFG, studio_theme: 'dark', 
   check('samo type: pokoje z integracji, bez kreatora', rooms(card) === M.CFG.rooms.map((r) => r.id).join(',') && !card.shadowRoot.getElementById('awst'), rooms(card));
   const win2 = M.makeWindow(1280, 800); load(win2); const I2 = fakeInt(null); const c2 = mk(win2, I2, true, {type: 'custom:aurora-one-card'}); const early = c2._awNeeded(); await wait(500);
   check('pusta integracja: kreator po odpowiedzi (nie przed)', early === false && c2._awNeeded() === true, early + ' / ' + c2._awNeeded());
+}
+{ __E(); /* 9. Ustawienia domu: edycja i zapis do integracji */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 4, at: 100, src: 'migration'}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(400);
+  card._pOpen('dom'); await wait(300); const R = card.shadowRoot, q = (s2) => R.querySelector(s2), clk = (s2) => { const b = q(s2); if (!b) throw new Error('brak ' + s2); b.click(); };
+  check('widok Ustawienia domu', !!q('.aohs .aohst') && /Salon/.test(q('.aohs').textContent), (q('#vb') || {}).textContent ? q('#vb').textContent.slice(0, 80) : 'pusty');
+  clk('[data-hs="tab"][data-v="out"]'); await wait(50); const inp = q('[data-hf="out.t"]'); inp.value = 'sensor.wilg'; inp.dispatchEvent(new win.Event('change', {bubbles: true})); await wait(50);
+  check('zmiana pola + podpowiedź nazwy', card._aHs.d.out.t === 'sensor.wilg' && card._aHs.dirty && /wilg/.test((q('[data-hf="out.t"]').nextElementSibling || {}).textContent || ''), (q('[data-hf="out.t"]').nextElementSibling || {}).textContent);
+  check('lista podpowiedzi encji', !!q('datalist#aohsdl-sensor') && q('datalist#aohsdl-sensor').children.length >= 3);
+  clk('[data-hs="tab"][data-v="rooms"]'); await wait(50); clk('[data-hs="radd"]'); await wait(50); const nm = q('[data-hf="name"]'); nm.value = 'Gabinet'; nm.dispatchEvent(new win.Event('change', {bubbles: true})); await wait(50);
+  const dv = q('[data-hs="add"][data-p="dev"]'); dv.click(); await wait(30); const de = q('[data-hf="dev"][data-hi="0"][data-hj2="0"]'); de.value = 'light.salon'; de.dispatchEvent(new win.Event('change', {bubbles: true})); await wait(30);
+  clk('[data-hs="rooms"]'); await wait(30); const n0 = card._aHs.d.rooms.length; clk(`[data-hs="rmv"][data-v="${n0 - 1}"][data-d="-1"]`); await wait(30);
+  check('nowy pokój z urządzeniem, przesunięty w górę', card._aHs.d.rooms[n0 - 2].name === 'Gabinet' && (card._aHs.d.rooms[n0 - 2].dev[0] || [])[0] === 'light.salon', JSON.stringify(card._aHs.d.rooms.map((r) => r.name)));
+  clk('[data-hs="save"]'); await wait(400);
+  check('zapis do integracji z wersją', I.c.rev === 5 && I.c.src === 'editor' && I.c.cfg.out.t === 'sensor.wilg' && I.c.cfg.rooms.some((r) => r.name === 'Gabinet'), 'rev ' + I.c.rev);
+  check('po zapisie karta ma nowe pokoje (po zamknięciu widoku)', (card._pCloseV(), await wait(300), rooms(card).indexOf('pokoj_') >= 0), rooms(card));
+  card._pOpen('dom'); await wait(300); clk('[data-hs="tab"][data-v="json"]'); await wait(30); const ta = q('[data-hj]'); const o = JSON.parse(ta.value); o.calDays = 9; ta.value = JSON.stringify(o); ta.dispatchEvent(new win.Event('input', {bubbles: true}));
+  I.c = Object.assign({}, I.c, {rev: 77}); /* zmiana z innego urzadzenia w miedzyczasie */ clk('[data-hs="save"]'); await wait(200);
+  check('konflikt wersji – bez nadpisania', I.c.rev === 77 && /innym urządzeniu/.test(card._aHs.msg), card._aHs.msg);
+  ta.value = '{zly json'; ta.dispatchEvent(new win.Event('input', {bubbles: true})); clk('[data-hs="save"]'); await wait(50);
+  check('błędny JSON – komunikat', /Błąd w JSON/.test(card._aHs.msg), card._aHs.msg);
+  card._aHs.json = null; clk('[data-hs="undo"]'); await wait(30); clk('[data-hs="tab"][data-v="bak"]'); await wait(200);
+  const rb = q('[data-hs="restore"]'); check('lista kopii', !!rb && R.querySelectorAll('[data-hs="restore"]').length >= 1);
+  rb.click(); await wait(20); q('[data-hs="restore"]').click(); await wait(300);
+  check('przywrócenie kopii', I.c.src === 'restore', I.c.src);
+  const E2 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('edytor bez błędów w konsoli', !E2.length, E2.slice(0, 3).join(' || '));
 }
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
