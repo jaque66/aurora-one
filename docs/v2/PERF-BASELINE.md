@@ -48,3 +48,4 @@ Tablet testowy (słabszy), przeglądarka kiosku. Mediana z kilku przebiegów; `t
 | Widoki | – | bez zmian (±10%) |
 | Pierwsze wyświetlenie | ≈ 704 ms | ≈ 684 ms |
 | Wygląd | – | 0 zmienionych elementów (ekran główny, 7 widoków, galeria 40 kafelków) |
+- **2026-12-21 – test na żywo etapu 2 (v2 + restart HA, potem 1.0.4 + restart):** przeniesienie ustawień `/aurora-one-test` z YAML do integracji automatycznie przy pierwszym otwarciu (cfg identyczne z YAML obu kart, opcje: studio_calendars, studio_theme, tv); wygląd bez zmian; zmiana nazwy pokoju w integracji widoczna na Tab10 bez przeładowania; przywrócenie z kopii też na żywo. Po teście konfiguracja testowa usunięta z integracji (przy instalacji 2.0 ustawienia przeniosą się świeże), pamięć podręczna Tab10 wyczyszczona.
