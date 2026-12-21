@@ -146,7 +146,8 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
     'sensor.ogrod_t': {entity_id: 'sensor.ogrod_t', area_id: 'ogrod'}, 'light.strych_lampa': {entity_id: 'light.strych_lampa', area_id: 'strych'}};
   return h; };
 { __E(); /* 12. pokoj z obszaru: puste pola z obszaru, reczne wygrywaja, nowe urzadzenie pojawia sie samo */
-  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: {rooms: [{id: 'k', area: 'kuchnia'}, {id: 's', area: 'salon', name: 'Mój salon', t: 'sensor.wilg', dev: [['light.lampa', 'Lampa', 'mdi:lamp']]}]}, opts: {}, rev: 1}); const h = areaHass(true); h.connection = I.conn; h.callWS = I.callWS;
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: {rooms: [{id: 'k', area: 'kuchnia'}, {id: 's', area: 'salon', name: 'Mój salon', t: 'sensor.wilg', dev: [['light.lampa', 'Lampa', 'mdi:lamp']]}, {id: 'st', area: 'strych'}]}, opts: {}, rev: 1}); const h = areaHass(true); h.connection = I.conn; h.callWS = I.callWS;
+  [['light.panel_led', 'Panel LED'], ['light.hdmi_sync_box_2', 'Ambient light strip'], ['light.hdmi_sync_box_screen_sync', 'Ambient light strip Screen sync'], ['switch.kiosk_ekran', 'Kiosk ekran']].forEach(([e, n]) => { h.states[e] = {entity_id: e, state: 'off', attributes: {friendly_name: n}, last_changed: '', last_updated: '', context: {}}; h.entities[e] = {entity_id: e, area_id: 'strych'}; });
   ['switch.oczy_blokada', 'fan.oczy', 'light.oczy_indicator'].forEach((e) => { h.states[e] = {entity_id: e, state: 'off', attributes: {friendly_name: e}, last_changed: '', last_updated: '', context: {}}; h.entities[e] = {entity_id: e, device_id: 'd2'}; }); h.devices.d2 = {id: 'd2', area_id: 'kuchnia'};
   const card = win.document.createElement('aurora-one-card'); card.setConfig({type: 'custom:aurora-one-card'}); win.document.body.appendChild(card); card.hass = h; await wait(500);
   let R = card._roomsL();
@@ -154,6 +155,7 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
   check('obszar: nazwa, ikona, czujniki i urządzenia z obszaru (także przez urządzenie)', k.name === 'Kuchnia' && k.icon === 'mdi:chef-hat' && k.t === 'sensor.kuchnia_t' && k.occ === 'binary_sensor.kuchnia_ruch' && (k.dev || []).length === 2 && k.dev[0][0] === 'light.kuchnia_sufit', JSON.stringify(k).slice(0, 200));
   check('obszar: ręczne pola wygrywają, ręczna lista urządzeń zastępuje', s2.name === 'Mój salon' && s2.t === 'sensor.wilg' && s2.occ === 'binary_sensor.ruch' && s2.dev.length === 1 && s2.dev[0][0] === 'light.lampa' && (s2.mp || [])[0] === 'media_player.tv', JSON.stringify(s2).slice(0, 200));
   check('obszar: piętro z HA', k.floor === 'parter');
+  { const D3 = ((R.find((r) => r.id === 'st') || {}).dev || []).map((d) => d[0]); check('obszar: Panel LED i listwa HDMI są, tryb Screen sync i kiosk nie', D3.includes('light.panel_led') && D3.includes('light.hdmi_sync_box_2') && !D3.includes('light.hdmi_sync_box_screen_sync') && !D3.includes('switch.kiosk_ekran'), JSON.stringify(D3)); }
   check('obszar: ustawienia urządzeń (blokada, wskaźnik) poza listą, wentylator jest', (k.dev || []).every((d) => !/oczy_blokada|oczy_indicator/.test(d[0])) && (k.dev || []).some((d) => d[0] === 'fan.oczy'), JSON.stringify(k.dev));
   const h2 = Object.assign({}, h, {entities: Object.assign({}, h.entities, {'light.lampa': {entity_id: 'light.lampa', area_id: 'kuchnia'}})}); card.hass = h2; await wait(400); R = card._roomsL();
   check('nowe urządzenie w obszarze pojawia się samo', ((R.find((r) => r.id === 'k') || {}).dev || []).length === 3, JSON.stringify((R.find((r) => r.id === 'k') || {}).dev));
@@ -179,6 +181,7 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
 { __E(); /* 15. Panel pokoju domyslnym widokiem pokoju (bez wlasnego szablonu) */
   const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 1}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(500);
   card._pOpen('pokoj', 'salon'); await wait(500); const v = card._vw || {};
+  { const r0 = card._roomsL()[0]; const e0 = 'light.hdmi_sync_box_2'; card._hass.states[e0] = {entity_id: e0, state: 'off', attributes: {friendly_name: 'Ambient light strip'}, last_changed: '', last_updated: '', context: {}}; r0.dev = (r0.dev || []).concat([[e0, 'Listwa', 'mdi:led-strip']]); check('Panel pokoju: listwa HDMI do wyboru w Oświetleniu', card._aRpCand(r0.id, 'light').includes(e0)); }
   check('pokój bez szablonu otwiera Panel pokoju', v.k === 'studiov' && v.a === 'rtpl:salon' && !!card.shadowRoot.querySelector('#vb .st'), JSON.stringify(v) + ' kafelki: ' + card.shadowRoot.querySelectorAll('#vb .st').length + ' | ' + (card.shadowRoot.querySelector('#vb') || {}).textContent.slice(0, 120) + ' | PXo=' + !!card._stoPXo);
   const E5 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('Panel pokoju bez błędów', !E5.length, E5.slice(0, 3).join(' || '));
 }

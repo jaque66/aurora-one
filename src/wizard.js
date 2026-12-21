@@ -4,7 +4,7 @@
    i zapisuje konfiguracje w tym samym dashboardzie: widok glowny z karta Aurora One + widok /wygaszacz (tryb wygaszacza).
    Dalsza edycja – tryb swobodny (edytor). */
 const AW_OUT = /zewn|outdoor|outside|ogr[oó]d|garden|taras|balkon|patio|gara[zż]|garage/i;
-const AW_JUNK = /permit|screen|saver|tablet|tab10|bridge|alarm|muffl|doorbell|hdmi|sync|satellite|voice|update|restart|identify|reboot|power$|usb|browser_mod|panel/i;
+const AW_JUNK = /permit|screen|saver|tablet|tab10|bridge|alarm|muffl|doorbell|satellite|voice|update|restart|identify|reboot|power$|usb|browser_mod|kiosk/i;   /* bez 'panel' / 'hdmi' / 'sync' - odcinaly zwykle lampy (Panel LED, listwy za telewizorem) */
 const AW_PAL = ['lav', 'peach', 'butter', 'rose', 'sky', 'aqua', 'mint', 'sand'];
 const AW_ICONS = [[/salon|dzienny|living/i, 'mdi:sofa'], [/kuchn/i, 'mdi:chef-hat'], [/sypial|bed/i, 'mdi:bed'], [/łazien|lazien|toalet|wc|bath/i, 'mdi:shower-head'], [/przedpok|korytarz|hol|wiatrołap|wejści|wejsci/i, 'mdi:door-open'], [/biur|gabinet|praco|office/i, 'mdi:desk'], [/gara/i, 'mdi:garage'], [/dziec|pokój|pokoj/i, 'mdi:teddy-bear']];
 const AW_DEVIC = {light: 'mdi:lightbulb-outline', switch: 'mdi:power-socket-eu', fan: 'mdi:fan', cover: 'mdi:blinds'};

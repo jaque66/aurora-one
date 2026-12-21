@@ -1140,7 +1140,7 @@ class AuroraBase extends HTMLElement {
     return {st, LL, lo: LL.filter((x) => st[x[0]].state === 'on').length, cl, cs: cl && st[cl], mp, mpl: mpl2, cv, act, ms, wd}; }
   _aRsMon(r) {   /* kafelek Stan: urzadzenia, ktore mozna monitorowac (pokoj + obszar HA): swiatla, klimat, media, zaslony, okna i drzwi, obecnosc i ruch, wentylatory, zamki, odkurzacze */
     const I = this._aRsInfo(r), st = I.st, AE = this._aAreaEnts ? this._aAreaEnts(r) : [], ok = (e) => st[e] && (!this._aVis || this._aVis(e) || [r.occ, r.door, r.clim].concat(r.mp || [], (r.dev || []).map((x) => (Array.isArray(x) ? x[0] : x))).indexOf(e) >= 0);
-    const area = AE.filter((e) => /^(light|switch|fan|lock|vacuum|climate|media_player|cover|binary_sensor|humidifier|water_heater|input_boolean|siren|valve|alarm_control_panel)\./.test(e) && !/browser_mod|hdmi/i.test(e));   /* wszystkie urzadzenia pokoju z dwoma stanami */
+    const area = AE.filter((e) => /^(light|switch|fan|lock|vacuum|climate|media_player|cover|binary_sensor|humidifier|water_heater|input_boolean|siren|valve|alarm_control_panel)\./.test(e) && !/browser_mod/i.test(e));   /* wszystkie urzadzenia pokoju z dwoma stanami */
     return [].concat(I.ms, I.wd, I.LL.map((x) => x[0]), I.cl ? [I.cl] : [], I.mp, I.cv.map((x) => x[0]), area).filter((e, i, a) => e && a.indexOf(e) === i && ok(e)); }
   _aRsAct(e) {   /* [aktywne, kolor, ikona] urzadzenia na kafelku Stan */
     const o = this._hass.states[e]; if (!o) return [false, '', 'mdi:help']; const a = o.attributes || {}, d = e.split('.')[0], s0 = o.state, dc = a.device_class || '';
@@ -1173,7 +1173,7 @@ class AuroraBase extends HTMLElement {
   _aRpSel(p, rid) { const S = p && p.ents && p.ents[rid], st = this._hass.states; return Array.isArray(S) && S.length ? S.filter((e) => st[e]) : null; }   /* panel pokoju: encje wybrane w edytorze dla tego pokoju (null = automatycznie) */
   _aRpCand(rid, k) {   /* panel pokoju: encje do wyboru w edytorze (wg sekcji) */
     const r = (PC.rooms || []).find((x) => x.id === rid); if (!r || !this._hass) return []; const I = this._aRsInfo(r), st = I.st, AE = this._aAreaEnts ? this._aAreaEnts(r) : [], vis = (e) => !this._aVis || this._aVis(e), dc = (e) => ((st[e] || {}).attributes || {}).device_class || '', num = (e) => st[e] && !isNaN(parseFloat(st[e].state)), u = (L) => L.filter((e, i, a) => e && st[e] && a.indexOf(e) === i);
-    if (k === 'light') return u(I.LL.map((x) => x[0]).concat(AE.filter((e) => /^(light|switch)\./.test(e) && vis(e) && !/browser_mod|hdmi/i.test(e))));
+    if (k === 'light') return u(I.LL.map((x) => x[0]).concat((r.dev || []).map((x) => (Array.isArray(x) ? x[0] : x)).filter((e) => /^(light|switch)\./.test(e) && st[e]), AE.filter((e) => /^(light|switch)\./.test(e) && vis(e) && !/browser_mod/i.test(e))));   /* do wyboru takze listwy HDMI (wczesniej pomijane) */
     if (k === 'cov') return u(I.cv.map((x) => x[0])); if (k === 'media') return u(I.mp.slice());
     if (k === 'thermo') return u([I.cl].concat(AE.filter((e) => /^climate\./.test(e))));
     if (k === 'wash') { const W = PC.wash || {}; return u([W.status].concat(AE.filter((e) => /^sensor\./.test(e) && /(pralk|washer|washing)/i.test(e)))); }
@@ -6707,7 +6707,7 @@ Object.assign(AuroraOneCard.prototype, {
    i zapisuje konfiguracje w tym samym dashboardzie: widok glowny z karta Aurora One + widok /wygaszacz (tryb wygaszacza).
    Dalsza edycja – tryb swobodny (edytor). */
 const AW_OUT = /zewn|outdoor|outside|ogr[oó]d|garden|taras|balkon|patio|gara[zż]|garage/i;
-const AW_JUNK = /permit|screen|saver|tablet|tab10|bridge|alarm|muffl|doorbell|hdmi|sync|satellite|voice|update|restart|identify|reboot|power$|usb|browser_mod|panel/i;
+const AW_JUNK = /permit|screen|saver|tablet|tab10|bridge|alarm|muffl|doorbell|satellite|voice|update|restart|identify|reboot|power$|usb|browser_mod|kiosk/i;   /* bez 'panel' / 'hdmi' / 'sync' - odcinaly zwykle lampy (Panel LED, listwy za telewizorem) */
 const AW_PAL = ['lav', 'peach', 'butter', 'rose', 'sky', 'aqua', 'mint', 'sand'];
 const AW_ICONS = [[/salon|dzienny|living/i, 'mdi:sofa'], [/kuchn/i, 'mdi:chef-hat'], [/sypial|bed/i, 'mdi:bed'], [/łazien|lazien|toalet|wc|bath/i, 'mdi:shower-head'], [/przedpok|korytarz|hol|wiatrołap|wejści|wejsci/i, 'mdi:door-open'], [/biur|gabinet|praco|office/i, 'mdi:desk'], [/gara/i, 'mdi:garage'], [/dziec|pokój|pokoj/i, 'mdi:teddy-bear']];
 const AW_DEVIC = {light: 'mdi:lightbulb-outline', switch: 'mdi:power-socket-eu', fan: 'mdi:fan', cover: 'mdi:blinds'};
