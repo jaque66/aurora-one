@@ -59,6 +59,29 @@ const AO_TS = {
     {t: 'html', h: (C, p) => `<div class="sub" style="margin-top:6px">Sekcja widoku <b>${esc((PULSE_VIEWS[p.v] || [p.v])[0])}</b> – wygląda i działa jak w gotowym widoku. W widoku z sekcjami jej wysokość dopasowuje się do treści; na ekranie głównym ma rozmiar kafelka (treść przewija się).</div>`}],
   ribbon: [{t: 'note', sub: 'Wstęga domu: pierścień splecionych nitek w kolorach stanu domu (uwagi, powietrze, światła, komfort) z procentem zdrowia domu; co jakiś czas zamienia się w znak statusu. Dotknięcie otwiera szczegóły.'}],
   pulse: [{t: 'note', sub: 'Puls domu: pierścień z 4 łukami (uwagi, powietrze, światła, komfort) i procent zdrowia domu. Dotknięcie otwiera szczegóły.'}],
+  banner: [{k: 'bh', t: 'bool', l: 'Domek / Puls domu / Wstęga', d: true}, {k: 'hk', t: 'radio', o: [['', 'Żywy domek'], ['pulse', 'Puls domu'], ['ribbon', 'Wstęga']], ind: true, show: (p) => p.bh !== false},
+    {k: 'bc', t: 'bool', l: 'Zegar z powitaniem i datą', d: true}, {k: 'bw', t: 'bool', l: 'Pogoda z prognozą', d: true},
+    {k: 'we', t: 'ent', l: 'Encja pogody', re: /^weather\./, e: 'domyślna (z ustawień dashboardu)', ind: true, show: (p) => p.bw !== false},
+    {t: 'note', sub: 'Temperatura, wilgotność, stan i prognoza godzinowa na banerze z tej encji.', ind: true, show: (p) => p.bw !== false},
+    {k: 'te', t: 'ent', l: 'Czujnik temperatury', re: /^sensor\./, f: (o) => o.attributes.device_class === 'temperature', e: 'z encji pogody / domyślny', ind: true, show: (p) => p.bw !== false},
+    {k: 'he', t: 'ent', l: 'Czujnik wilgotności', re: /^sensor\./, f: (o) => o.attributes.device_class === 'humidity', e: 'z encji pogody / domyślny', ind: true, show: (p) => p.bw !== false},
+    {k: 'bt', t: 'bool', l: 'Przełącznik jasny / ciemny', d: true}, {k: 'bs', t: 'bool', l: 'Przycisk ludka z łopatą (Zima) / Mikołaja (Święta)'}],
+  rooms: [{k: 'n', t: 'text', l: 'Nagłówek (opcjonalnie)', ph: 'np. Pokoje'}, {k: 'sty', t: 'sel', l: 'Wygląd pokoi', o: [['c', 'Klasyczny'], ['m', 'Nowoczesny']], e: 'Kafelkowy'},
+    {t: 'row', r: [{k: 'mw', t: 'num', int: true, l: 'Szerokość pokoju (px)', d: 170, min: 120, max: 400}, {k: 'mh', t: 'num', int: true, l: 'Wysokość pokoju (px)', d: 116, min: 70, max: 300}]},
+    {k: 'hide', t: 'list', inv: true, l: 'Pokoje', o: (C) => C.c._roomsL().map((r) => [r.id, r.name])},
+    {k: 'show', t: 'list', l: 'Co widać na pokojach', d: ['t', 'h', 'lux', 'occ', 'light', 'art'], o: [['t', 'Temperatura'], ['h', 'Wilgotność'], ['lux', 'Jasność (lx)'], ['occ', 'Obecność'], ['light', 'Światła (przełączniki)'], ['clim', 'Klimat (termostat)'], ['media', 'Media (co gra, pauza)'], ['cover', 'Zasłony'], ['art', 'Ikona pokoju']], show: (p) => !(p.sty === 'c' || p.sty === 'm')},
+    {t: 'note', sub: 'Wszystkie pokoje w jednej siatce – liczba kolumn dopasowuje się do szerokości kafelka. Dotknięcie pokoju otwiera jego widok.'}],
+  logo: [{k: 'tx', t: 'text', l: 'Napis', ph: 'Aurora One'}, {k: 'sub', t: 'text', l: 'Podpis pod napisem (opcjonalnie)', ph: 'np. Dom Kowalskich'},
+    {k: 'an', t: 'sel', l: 'Animacja', d: 'aurora', o: [['aurora', 'Zorza – płynący gradient'], ['glow', 'Poświata – pulsujące światło'], ['wave', 'Fala – litery falują'], ['type', 'Pisanie – napis pisze się i znika'], ['float', 'Unoszenie – lekkie kołysanie'], ['breath', 'Oddech – delikatne powiększanie'], ['none', 'bez animacji']]},
+    {k: 'col', t: 'sel', l: 'Kolor napisu', o: [['w', 'biały'], ['a', 'akcent motywu'], ['c', 'własny kolor']], e: 'gradient zorzy'}, {k: 'colc', t: 'color', dv: '#7aa8ff', show: (p) => p.col === 'c'},
+    {k: 'al', t: 'sel', l: 'Wyrównanie', o: [['l', 'do lewej']], e: 'do środka'}, {k: 'ic', t: 'icon', l: 'Ikona (opcjonalnie)', ph: 'bez ikony'},
+    {t: 'note', sub: 'Napis dopasowuje się do rozmiaru kafelka. Animacje są lekkie (CSS); w trybie lekkim i przy ograniczonym ruchu w systemie są wyłączone. Kafelek pasuje na ekran główny i na wygaszacz.'}],
+  text: [{k: 'txt', t: 'area', l: 'Treść', ph: '# Nagłówek\nZwykły tekst, **pogrubienie**\nTemperatura: [[sensor.temperatura]]'}, {t: 'note', sub: '# nagłówek, ## podtytuł, **pogrubienie**, [[encja]] wstawia jej stan.'}],
+  room: [{t: 'blk', b: 'room', ks: ['ex', 'exi', 'mon', 'n', 'r', 'ric', 'show', 'sty', 'sv', 'tap', 'wfree', 'wic']}],
+  rpanel: [{t: 'blk', b: 'rpanel', ks: ['alt', 'e1', 'nm', 'r', 's', 'es']}],
+  lightgrid: [{t: 'blk', b: 'lightgrid', ks: ['e', 'exi', 'exn', 'n', 'lay']}],
+  scenes: [{t: 'blk', b: 'scenes', ks: ['cf', 'e', 'exi', 'exn', 'n']}],
+  clockhouse: [], energy: [], fuel: [], house: [], school: [],   /* bez opcji tresci: polozenie, rozmiar, styl, akcje, widocznosc */
 };
 const AO_TS_CHK = {   /* reguly miedzy polami */
   gauge: (p) => (p.min != null && p.min !== '' && p.max != null && p.max !== '' && +p.min >= +p.max ? ['Minimum musi być mniejsze od maksimum'] : []),
@@ -70,21 +93,21 @@ function aoTsFields(t) { const out = []; (AO_TS[t] || []).forEach((f) => { if (f
 function aoTsDef(t) { const o = {}; aoTsFields(t).forEach((f) => { if (f.k && f.d !== undefined) o[f.k] = f.d; }); return o; }   /* wartosci domyslne kafelka */
 function aoTsV(t, p, k) { const v = (p || {})[k]; if (v !== undefined && v !== null && v !== '') return v; const f = aoTsFields(t).find((x) => x.k === k); return f ? f.d : undefined; }   /* wartosc albo domyslna */
 function aoTsParse(f, x) {   /* wartosc pola z formularza -> do zapisu (domyslna = brak klucza) */
-  let v; if (f.t === 'bool' && f.val !== undefined) return x.checked ? f.val : undefined; if (f.t === 'bool') v = !!x.checked; else if (f.t === 'sel' || f.t === 'ent') v = x.value ? (f.num ? +x.value : x.value) : undefined; else v = String(x.value || '').trim() || undefined;
+  let v; if (f.t === 'bool' && f.val !== undefined) return x.checked ? f.val : undefined; if (f.t === 'bool') v = !!x.checked; else if (f.t === 'sel' || f.t === 'ent' || f.t === 'radio') v = x.value ? (f.num ? +x.value : x.value) : undefined; else v = String(x.value || '').trim() || undefined; if (v !== undefined && f.int) { v = parseInt(v, 10); if (isNaN(v)) v = undefined; }
   if (v !== undefined && f.d !== undefined && String(v).toLowerCase() === String(f.d).toLowerCase()) v = undefined; if (f.t === 'bool' && v === false && f.d === undefined) v = undefined; return v; }
 function aoTsCheck(t, p, hass) {   /* ostrzezenia: brak wymaganego pola, nieistniejaca encja, zla domena, liczba */
   const st = (hass && hass.states) || {}, W = []; p = p || {};
   aoTsFields(t).forEach((f) => { if (!f.k || (f.show && !f.show(p))) return; const l = aoTsL(f, p); if (f.t === 'list') { if (f.re && Array.isArray(p[f.k])) p[f.k].forEach((e) => { if (!st[e]) W.push(`${l}: encja ${e} nie istnieje`); }); return; } const v = f.t === 'ent' ? aoTs1(p[f.k]) : p[f.k], has = v !== undefined && v !== null && v !== '';
     if (!has) { if (f.req) W.push(`Uzupełnij: ${l}`); return; }
     if (f.t === 'ent' || f.t === 'entx') { if (!st[v]) W.push(`${l}: encja ${v} nie istnieje`); else if (f.re && !f.re.test(v)) W.push(`${l}: encja ${v} ma nieodpowiedni typ`); else if (f.num && isNaN(parseFloat(st[v].state)) && !['unavailable', 'unknown'].includes(st[v].state)) W.push(`${l}: ${v} nie podaje liczby`); }
-    if (f.t === 'num' && isNaN(parseFloat(String(v).replace(',', '.')))) W.push(`${l}: to nie jest liczba`); });
+    if (f.t === 'num') { const n = parseFloat(String(v).replace(',', '.')); if (isNaN(n)) W.push(`${l}: to nie jest liczba`); else if ((f.min != null && n < f.min) || (f.max != null && n > f.max)) W.push(`${l}: poza zakresem ${f.min}–${f.max}`); } });
   return W.concat(AO_TS_CHK[t] ? AO_TS_CHK[t](p) : []); }
 function aoTsHtml(t, p, C) {   /* pola panelu (C: {h, fn, ents, esc}) */
-  p = p || {}; const one = (f) => { if (f.show && !f.show(p)) return ''; const v = p[f.k], L0 = aoTsL(f, p), lb = L0 ? `<label class="f">${esc(L0)}</label>` : '';
+  p = p || {}; const one = (f) => { if (f.show && !f.show(p)) return ''; if (f.ind) { const g = Object.assign({}, f, {ind: false}), x = one(g); return x ? `<div style="margin-left:14px">${x}</div>` : ''; } const v = p[f.k], L0 = aoTsL(f, p), lb = L0 ? `<label class="f">${esc(L0)}</label>` : '';
     if (f.t === 'note') return `<div class="sub" style="margin-top:6px">${esc(f.sub)}</div>`;
     if (f.t === 'html') return f.h(C, p);
-    if (f.t === 'blk') return C.blk && C.blk[f.b] ? C.blk[f.b](f.of(C, p)) : '';   /* bloki edytora: kolejnosc, nazwy i ikony encji */
-    if (f.t === 'list') { const O = f.re ? C.ents(f.re, f.f).filter((e) => !/browser_mod/i.test(e)).map((e) => [e, C.fn(e)]) : (typeof f.o === 'function' ? f.o(C, p) : f.o), on = Array.isArray(v) ? v.map(String) : [];
+    if (f.t === 'blk') return C.blk && C.blk[f.b] ? C.blk[f.b](f.of ? f.of(C, p) : p) : '';   /* bloki edytora: kolejnosc, nazwy i ikony encji */
+    if (f.t === 'list') { const O = f.re ? C.ents(f.re, f.f).filter((e) => !/browser_mod/i.test(e)).map((e) => [e, C.fn(e)]) : (typeof f.o === 'function' ? f.o(C, p) : f.o), on = Array.isArray(v) ? v.map(String) : (f.d || []).map(String);
       if (!O.length) return f.none ? (f.re ? lb : '') + `<div class="sub">${esc(f.none)}</div>` : '';
       const it = O.map((o) => `<label class="c"><input type="checkbox" data-tsl="${f.k}" data-v="${esc(String(o[0]))}"${(on.indexOf(String(o[0])) >= 0) !== !!f.inv ? ' checked' : ''}>${esc(o[1])}${f.id ? `<small>${esc(String(o[0]))}</small>` : ''}</label>`).join('');
       return lb + (f.hmax ? `<div style="max-height:${f.hmax}px;overflow:auto">${it}</div>` : it); }
@@ -95,7 +118,10 @@ function aoTsHtml(t, p, C) {   /* pola panelu (C: {h, fn, ents, esc}) */
       const O2 = cur && !O.some((o) => String(o[0]) === cur) ? O.concat([[cur, cur + ' (teraz brak)']]) : O;
       return lb + `<select data-tsk="${f.k}">${E0 !== undefined ? `<option value="">${esc(E0)}</option>` : ''}${O2.map((o) => `<option value="${esc(String(o[0]))}"${String(o[0]) === cur ? ' selected' : ''}>${esc(o[1])}</option>`).join('')}</select>`; }
     if (f.t === 'entx') { const id = 'tsl_' + f.k; return lb + `<input type="text" list="${id}" data-tsk="${f.k}" value="${esc(v || '')}" placeholder="${esc(f.ph || '')}"><datalist id="${id}">${C.ents(f.re, f.f).filter((e) => !/browser_mod/i.test(e) && (!f.num || !isNaN(parseFloat(C.h.states[e].state)))).map((e) => `<option value="${esc(e)}">${esc(C.fn(e))}</option>`).join('')}</datalist>`; }
-    if (f.t === 'color') return lb + `<input type="color" data-tsk="${f.k}" value="${esc(v || f.d || '#6ea8ff')}" style="width:100%;height:38px">`;
-    return lb + `<input type="text" data-tsk="${f.k}" value="${esc(v != null ? v : '')}" placeholder="${esc((typeof f.ph === 'function' ? f.ph(C, p) : f.ph) || (f.d !== undefined ? String(f.d) : ''))}"${f.t === 'num' ? ' inputmode="decimal"' : ''}>`; };
+    if (f.t === 'color') return lb + `<input type="color" data-tsk="${f.k}" value="${esc(/^#[0-9a-f]{6}$/i.test(v || '') ? v : (f.d || f.dv || '#6ea8ff'))}" style="width:100%;height:38px">`;
+    if (f.t === 'radio') { const cur = v == null ? '' : String(v); return lb + `<div class="row" style="gap:12px;flex-wrap:wrap;margin:0 0 6px">${f.o.map((o) => `<label class="c" style="padding:2px 0"><input type="radio" name="tsr_${f.k}" data-tsk="${f.k}" value="${esc(String(o[0]))}"${String(o[0]) === cur ? ' checked' : ''}>${esc(o[1])}</label>`).join('')}</div>`; }
+    if (f.t === 'area') return lb + `<textarea data-tsk="${f.k}" rows="${f.rows || 6}" placeholder="${esc(f.ph || '')}">${esc(v || '')}</textarea>`;
+    return lb + `<input type="text" data-tsk="${f.k}" value="${esc(v != null ? v : '')}" placeholder="${esc((typeof f.ph === 'function' ? f.ph(C, p) : f.ph) || (f.d !== undefined ? String(f.d) : ''))}"${f.t === 'num' ? (f.int ? ` inputmode="numeric"${f.min != null ? ` data-min="${f.min}"` : ''}` : ' inputmode="decimal"') : ''}>`; };
   const W = aoTsCheck(t, p, C.h);
+  if (!(AO_TS[t] || []).length) return `<div class="sub">${esc('Ten kafelek nie ma ustawień – możesz zmienić jego położenie i rozmiar.')}</div>`;
   return (W.length ? `<div class="aots-w">${W.map((x) => `<div>⚠ ${esc(x)}</div>`).join('')}</div>` : '') + (AO_TS[t] || []).map(one).join(''); }
