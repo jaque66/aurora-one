@@ -133,6 +133,54 @@ const YAML = {type: 'custom:aurora-one-card', cfg: M.CFG, studio_theme: 'dark', 
   check('YAML: zostaje type (i mode wygaszacza), inne karty bez zmian', c0 && JSON.stringify(c0) === '{"type":"custom:aurora-one-card","mode":"x"}' && c1.mode === 'saver' && !c1.cfg && c2.cfg === 'nie ruszac', JSON.stringify(saved && saved.views.map((v) => v.cards[0])).slice(0, 160));
   check('kopia konfiguracji przed czyszczeniem', bak && bak.config.views[0].cards[0].cfg && !q('[data-hs="yaml"]'));
 }
+/* ===== etap 3: pokoje z obszarow HA ===== */
+const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign({}, h.user, {is_admin: admin});
+  const S = h.states, add = (e, st, at) => { S[e] = {entity_id: e, state: st, attributes: Object.assign({friendly_name: e.split('.')[1]}, at || {}), last_changed: new Date().toISOString(), last_updated: new Date().toISOString(), context: {}}; };
+  add('sensor.kuchnia_t', '21.5', {device_class: 'temperature', unit_of_measurement: '°C', friendly_name: 'Kuchnia temperatura'}); add('light.kuchnia_sufit', 'on', {friendly_name: 'Kuchnia Sufit', supported_color_modes: ['brightness']}); add('binary_sensor.kuchnia_ruch', 'off', {device_class: 'motion'});
+  add('sensor.ogrod_t', '5', {device_class: 'temperature', unit_of_measurement: '°C'}); add('light.strych_lampa', 'off', {friendly_name: 'Strych Lampa'});
+  h.floors = {parter: {floor_id: 'parter', name: 'Parter', level: 0}, pietro: {floor_id: 'pietro', name: 'Piętro', level: 1}};
+  h.areas = {salon: {area_id: 'salon', name: 'Salon', floor_id: 'parter'}, kuchnia: {area_id: 'kuchnia', name: 'Kuchnia', floor_id: 'parter', icon: 'mdi:chef-hat'}, strych: {area_id: 'strych', name: 'Strych', floor_id: 'pietro'}, ogrod: {area_id: 'ogrod', name: 'Ogród'}, pusty: {area_id: 'pusty', name: 'Pusty'}};
+  h.devices = {d1: {id: 'd1', area_id: 'kuchnia'}};
+  h.entities = {'sensor.temp': {entity_id: 'sensor.temp', area_id: 'salon'}, 'light.salon': {entity_id: 'light.salon', area_id: 'salon'}, 'media_player.tv': {entity_id: 'media_player.tv', area_id: 'salon'}, 'binary_sensor.ruch': {entity_id: 'binary_sensor.ruch', area_id: 'salon'},
+    'sensor.kuchnia_t': {entity_id: 'sensor.kuchnia_t', device_id: 'd1'}, 'light.kuchnia_sufit': {entity_id: 'light.kuchnia_sufit', device_id: 'd1'}, 'binary_sensor.kuchnia_ruch': {entity_id: 'binary_sensor.kuchnia_ruch', device_id: 'd1'},
+    'sensor.ogrod_t': {entity_id: 'sensor.ogrod_t', area_id: 'ogrod'}, 'light.strych_lampa': {entity_id: 'light.strych_lampa', area_id: 'strych'}};
+  return h; };
+{ __E(); /* 12. pokoj z obszaru: puste pola z obszaru, reczne wygrywaja, nowe urzadzenie pojawia sie samo */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: {rooms: [{id: 'k', area: 'kuchnia'}, {id: 's', area: 'salon', name: 'Mój salon', t: 'sensor.wilg', dev: [['light.lampa', 'Lampa', 'mdi:lamp']]}]}, opts: {}, rev: 1}); const h = areaHass(true); h.connection = I.conn; h.callWS = I.callWS;
+  const card = win.document.createElement('aurora-one-card'); card.setConfig({type: 'custom:aurora-one-card'}); win.document.body.appendChild(card); card.hass = h; await wait(500);
+  let R = card._roomsL();
+  const k = R.find((r) => r.id === 'k') || {}, s2 = R.find((r) => r.id === 's') || {};
+  check('obszar: nazwa, ikona, czujniki i urządzenia z obszaru (także przez urządzenie)', k.name === 'Kuchnia' && k.icon === 'mdi:chef-hat' && k.t === 'sensor.kuchnia_t' && k.occ === 'binary_sensor.kuchnia_ruch' && (k.dev || []).length === 1 && k.dev[0][0] === 'light.kuchnia_sufit', JSON.stringify(k).slice(0, 200));
+  check('obszar: ręczne pola wygrywają, ręczna lista urządzeń zastępuje', s2.name === 'Mój salon' && s2.t === 'sensor.wilg' && s2.occ === 'binary_sensor.ruch' && s2.dev.length === 1 && s2.dev[0][0] === 'light.lampa' && (s2.mp || [])[0] === 'media_player.tv', JSON.stringify(s2).slice(0, 200));
+  check('obszar: piętro z HA', k.floor === 'parter');
+  const h2 = Object.assign({}, h, {entities: Object.assign({}, h.entities, {'light.lampa': {entity_id: 'light.lampa', area_id: 'kuchnia'}})}); card.hass = h2; await wait(400); R = card._roomsL();
+  check('nowe urządzenie w obszarze pojawia się samo', ((R.find((r) => r.id === 'k') || {}).dev || []).length === 2, JSON.stringify((R.find((r) => r.id === 'k') || {}).dev));
+  check('ustawienia w integracji bez zmian (tylko odwołanie do obszaru)', JSON.stringify(I.c.cfg.rooms[0]) === '{"id":"k","area":"kuchnia"}');
+  const E4 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('pokoje z obszarów bez błędów', !E4.length, E4.slice(0, 3).join(' || '));
+}
+{ __E(); /* 13. szybki start (administrator) */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt(null); const h = areaHass(true); h.connection = I.conn; const base = I.callWS; let dashSaved = null; h.callWS = async (m) => { if (m.type === 'lovelace/config/save') { dashSaved = m.config; return null; } if (m.type === 'lovelace/config') return {views: []}; return base(m); };
+  const card = win.document.createElement('aurora-one-card'); card.setConfig({type: 'custom:aurora-one-card'}); win.document.body.appendChild(card); card.hass = h; await wait(600);
+  const qb = card.shadowRoot.querySelector('#awst [data-aw="quick"]'); check('ekran startowy: przycisk Gotowe od razu', !!qb);
+  qb && qb.click(); await wait(600); const C = I.c && I.c.cfg;
+  check('szybki start: pokoje z obszarów, piętra po kolei, bez ogrodu i pustych', C && JSON.stringify(C.rooms.map((r) => r.area)) === '["kuchnia","salon","strych"]', C && JSON.stringify(C.rooms.map((r) => r.area)));
+  check('szybki start: pokoje tylko jako odwołania do obszarów', C && C.rooms.every((r) => !r.dev && !r.t && r.area && r.name), C && JSON.stringify(C.rooms[0]));
+  check('szybki start: temperatura na zewnątrz z ogrodu, pogoda', C && C.out && C.out.t === 'sensor.ogrod_t' && C.out.weather === 'weather.home', C && JSON.stringify(C.out));
+  check('szybki start: zapis w integracji, YAML bez zmian', I.c && I.c.src === 'wizard' && !dashSaved);
+  await wait(400); check('szybki start: dashboard zamiast ekranu startowego', !card.shadowRoot.querySelector('#awst') || card.shadowRoot.querySelector('#awst').style.display === 'none' || !card.shadowRoot.querySelector('#awst').innerHTML, card.shadowRoot.querySelector('#awst') ? 'ekran startowy nadal' : '');
+}
+{ __E(); /* 14. uzytkownik bez uprawnien, brak konfiguracji -> dashboard z obszarow bez zapisu */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt(null); const h = areaHass(false); h.connection = I.conn; h.callWS = I.callWS;
+  const card = win.document.createElement('aurora-one-card'); card.setConfig({type: 'custom:aurora-one-card'}); win.document.body.appendChild(card); card.hass = h; await wait(800);
+  check('bez uprawnień: pokoje z obszarów, bez zapisu', ((card._config.cfg || {}).rooms || []).length === 3 && !I.calls.includes('aurora_one/config/set') && !card.shadowRoot.querySelector('#awst'), ((card._config.cfg || {}).rooms || []).length + ' ' + I.calls.filter((x) => /aurora_one/.test(x)).join(','));
+}
+{ __E(); /* 15. Panel pokoju domyslnym widokiem pokoju (bez wlasnego szablonu) */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 1}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(500);
+  card._lyOv = {v: 2, studio: {tiles: {}, tablet: {cols: 48, rows: 32, pos: {}}}}; card._pg = {}; card._pRender(); await wait(200);
+  card._pOpen('pokoj', 'salon'); await wait(500); const v = card._vw || {};
+  check('pokój bez szablonu otwiera Panel pokoju', v.k === 'studiov' && v.a === 'rtpl:salon' && !!card.shadowRoot.querySelector('#vb .st'), JSON.stringify(v) + ' kafelki: ' + card.shadowRoot.querySelectorAll('#vb .st').length + ' | ' + (card.shadowRoot.querySelector('#vb') || {}).textContent.slice(0, 120) + ' | PXo=' + !!card._stoPXo);
+  const E5 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('Panel pokoju bez błędów', !E5.length, E5.slice(0, 3).join(' || '));
+}
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
 process.exit(fails ? 1 : 0);
