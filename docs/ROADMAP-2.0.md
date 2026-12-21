@@ -101,7 +101,7 @@ Warunek zakończenia: każdy kafelek da się w pełni ustawić bez YAML na telef
 - [x] Etap 0 – przygotowanie (2026-12-20: gałąź v2, `tools/codemap.py`, `tools/perf.py` + punkt wyjścia, test dymny z widokami i oknami, `tools/visdiff.py` + wzorzec galerii; opis w `docs/v2/README.md`)
 - [x] Etap 1 – fundament karty (2026-12-21: lekkie ikony, kafelki bez container queries, pomijanie zbędnych przerysowań, porządki w stylach; ekran główny −30…37%, widoki bez zmian, wygląd identyczny; podział na moduły odłożony – zysk ~20 ms; wyniki w `docs/v2/PERF-BASELINE.md`)
 - [x] Etap 2 – konfiguracja w integracji (2026-12-21: magazyn i API WebSocket, przeniesienie z YAML, Ustawienia domu w karcie, Wyczyść YAML, Konfiguruj w integracji, kopie i eksport/import całej konfiguracji w panelu; testy na żywo OK)
-- [ ] Etap 3 – start bez konfiguracji (w toku: pokoje z obszarów na bieżąco, piętra, „Gotowe od razu”, dashboard z obszarów dla użytkownika bez uprawnień, kreator zapisuje tylko zmiany, Panel pokoju domyślnie – gotowe; zostaje test na żywo na nowym dashboardzie)
+- [x] Etap 3 – start bez konfiguracji (2026-12-21: pokoje z obszarów na bieżąco, piętra, „Gotowe od razu”, dashboard z obszarów dla użytkownika bez uprawnień, kreator zapisuje tylko zmiany, Panel pokoju domyślnie; test na żywo na nowym dashboardzie – 9 pokoi z obszarów)
 - [ ] Etap 4 – silnik motywów
 - [ ] Etap 5 – zdrowie systemu
 - [ ] Etap 6 – jeden edytor
