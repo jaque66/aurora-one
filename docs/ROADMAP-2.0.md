@@ -57,6 +57,8 @@ Cel: koniec ręcznych poprawek trybu jasnego.
 
 Warunek zakończenia: audyt kontrastu przechodzi w każdym motywie i trybie.
 
+Stan: wykonany. Tokeny w `src/theme.js` (motywy, akcenty Studio, zestawy Pulse, Material You, własny motyw); audyt `tools/contrast.mjs` – 480 par, 0 poniżej progu; tryb jasny Studio i Material You sprawdzony na tablecie (`tools/light_audit.py`). Decyzja: Pulse, Zima i Święta zostają motywami ciemnymi (bez trybu jasnego); własny motyw w wersji prostej (baza + akcent, tło, kafelek).
+
 ## Etap 5 – zdrowie systemu (beta.11–12)
 
 Cel: jedno miejsce z informacją, co w domu wymaga uwagi.

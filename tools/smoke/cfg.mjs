@@ -195,6 +195,21 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
   check('kreator: listy temperatur liczone z pełnych pokoi', (I.c.cfg.temps || []).length === 2, JSON.stringify(I.c.cfg.temps));
   try { card._awClose(true); } catch (e) { /* ignore */ }
 }
+{ __E(); /* 17. wlasny motyw: zmienne na #root, edytor, eksport/import, kontrast dla losowych kolorow */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 1}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(400);
+  card._aMotif = () => 'own'; card._pStoDark = () => false; const O = {base: 'material', light: {acc: '#ffd400', bg: '#fff8e0', card: '#fffdf5'}, dark: {acc: '#ff8800', bg: '#101010', card: '#202020'}};
+  card._aOwn = () => win.aoOwnNorm ? win.aoOwnNorm(O) : O; card._pTb(); card._pRender(); await wait(300); const rt = card.shadowRoot.getElementById('root');
+  check('własny motyw: kafelek i baza Material na #root', rt && rt.style.getPropertyValue('--s-card') === '#fffdf5' && rt.classList.contains('mo-my') && rt.classList.contains('mo-own'), rt && rt.className);
+  card._pOpen('ustawienia'); await wait(300); const vb = card.shadowRoot.querySelector('#vb'), h = vb ? vb.innerHTML : '';
+  const sub = (vb && [...vb.querySelectorAll('[data-a]')].find((b) => /Wygl/.test(b.textContent))) || null; if (sub) { sub.click(); await wait(300); }
+  const H = card.shadowRoot.querySelector('#vb') ? card.shadowRoot.querySelector('#vb').innerHTML : '';
+  check('własny motyw: edytor w Ustawieniach (kolory, eksport, import)', /data-own="light.acc"/.test(H) && /aoownexp/.test(H) && /aoownimp/.test(H), sub ? 'podstrona: ' + sub.textContent.trim().slice(0, 30) : 'brak podstrony Wygląd; ' + h.slice(0, 120));
+  const T = new Function(readFileSync(path.join(HERE, '../../src/theme.js'), 'utf8') + ';return {aoOwnNorm, aoOwnCheck};')();
+  check('własny motyw: import odrzuca złe kolory', T.aoOwnNorm({base: 'x', light: {acc: 'red', bg: '#12345', card: '#ABCDEF'}}).light.card === '#abcdef' && T.aoOwnNorm({base: 'x', light: {acc: 'red'}}).light.acc === '#2f6fd6' && T.aoOwnNorm({base: 'x'}).base === 'studio');
+  let worst = 99, wc = ''; const rnd = () => '#' + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, '0');
+  for (let i = 0; i < 2000; i++) { const X = {base: i % 2 ? 'material' : 'studio', light: {acc: rnd(), bg: rnd(), card: rnd()}, dark: {acc: rnd(), bg: rnd(), card: rnd()}}; for (const dk of [false, true]) T.aoOwnCheck(X, dk).forEach((c) => { const r = c.cr / c.min; if (r < worst) { worst = r; wc = c.n + ' ' + c.cr.toFixed(2) + ' ' + JSON.stringify(X[dk ? 'dark' : 'light']); } }); }
+  check('własny motyw: kontrast zachowany dla 2000 losowych zestawów', worst >= 1, wc);
+}
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
 process.exit(fails ? 1 : 0);
