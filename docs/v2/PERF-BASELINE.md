@@ -31,3 +31,20 @@ Tablet testowy (słabszy), przeglądarka kiosku. Mediana z kilku przebiegów; `t
 | 2026-12-21 | 1.0.4 | phone | 1.0.4 (podmiana) | 701 ms / 1520 KB / 1520 KB | 560 ms | 701 ms | 2.3 ms | 439 ms / 473 ms / 278 ms / 335 ms / 234 ms / 640 ms | 242 MB | 507 |
 - **2026-12-21 – test na żywo (v2 wgrana do HA, potem przywrócona 1.0.4):** ekran główny tablet 869 → 728 ms, styl+układ 317 → 200 ms, ale JS rysowania 159 → 256 ms, Pogoda 454 → 739 ms, LCP 552 → 856 ms. Przyczyny i poprawki: (1) odczyt układu (`getBoundingClientRect`) w trakcie rysowania siatki – rozmiar kratki z pomiarów `ResizeObserver`; (2) `ResizeObserver` na sekcjach widoków (wysokość wg treści) wymuszał drugie układanie (~200 ms) – sekcje nieobserwowane (zawartość nie używa wymiarów kafelka, 0 różnic w 6 widokach); (3) `ao-i` odwzorowuje obecną `ha-icon` (host bez `display`, wewnątrz `inline` + `middle`) – wcześniej ikony w blokach były niższe (16 zamiast 22 px).
 - **2026-12-21 – tryb podmiany (`tools/devbuild.py` + `AO_DEV=1`):** karta testowa `aurora-one-card-dev` wczytywana tylko na stronie pomiaru. Uwaga: odłączona stara karta nadal działa w tle – wyniki porównywać tylko z 1.0.4 zmierzoną tym samym trybem. Mediana z 3: tablet ekran główny 1010 → 678 ms (−33%), telefon 701 → 712 ms; widoki bez wyraźnej zmiany (Pogoda: mediana 478 → 522 ms, rozrzut 403–764).
+| 2026-12-21 | 2.0.0-dev-a9a2ec17 | tablet | 2.0.0-dev – drugi test na żywo | 516 ms / 1506 KB / 1506 KB | 852 ms | 642 ms | 2.5 ms | 425 ms / 342 ms / 236 ms / 383 ms / 395 ms / 524 ms | 257 MB | 845 |
+| 2026-12-21 | 2.0.0-dev-a9a2ec17 | phone | 2.0.0-dev – drugi test na żywo | 466 ms / 1506 KB / 1506 KB | 696 ms | 467 ms | 2.4 ms | 438 ms / 283 ms / 206 ms / 297 ms / 227 ms / 540 ms | 257 MB | 654 |
+| 2026-12-21 | 2.0.0-dev-a9a2ec17 | tablet | 1.0.4 – ponownie, te same warunki co drugi test na żywo | 488 ms / 1520 KB / 1520 KB | 704 ms | 1014 ms | 3 ms | 532 ms / 357 ms / 311 ms / 351 ms / 365 ms / 484 ms | 257 MB | 661 |
+| 2026-12-21 | 2.0.0-dev-a9a2ec17 | phone | 1.0.4 – ponownie | 122 ms / 1520 KB / 1520 KB | 604 ms | 506 ms | 2.6 ms | 473 ms / 373 ms / 236 ms / 271 ms / 252 ms / 384 ms | 257 MB | 506 |
+| 2026-12-21 | 2.0.0-dev-7602a5af | tablet | 2.0.0-dev – style przekształcone w kodzie (bez regex przy starcie) | 308 ms / 1508 KB / 1508 KB | 684 ms | 711 ms | 2.3 ms | 513 ms / 371 ms / 243 ms / 338 ms / 310 ms / 443 ms | 257 MB | 845 |
+- **2026-12-21 – drugi test na żywo + 1.0.4 w tych samych warunkach (mediana z 3):** tablet ekran główny 1014 → 642 ms (−37%), telefon 506 → 467 ms (−8%); widoki ±10% (Pogoda 532 → 425, Klimat 311 → 236). Pamięć JS identyczna (257 MB, stała przez minutę – liczba obejmuje całą stronę, nie tylko kartę; 133 MB z punktu wyjścia to świeża karta przeglądarki). Pierwsze wyświetlenie było gorsze (704 → 852 ms) – przyczyna: przepisywanie 343 KB stylów wyrażeniem regularnym przy starcie; selektory przepisane w kodzie źródłowym → **684 ms** (na poziomie 1.0.4), ekran główny 711 ms.
+
+## Podsumowanie etapu 1
+
+| | 1.0.4 | 2.0 (etap 1) |
+|---|---|---|
+| Ekran główny – pełne narysowanie (tablet) | ≈ 1010 ms | ≈ 640–710 ms (−30…37%) |
+| Styl + układ (tablet) | ≈ 317 ms | ≈ 162 ms |
+| Przerysowania w spoczynku | co ~2,3 s | 7 z 8 pominiętych |
+| Widoki | – | bez zmian (±10%) |
+| Pierwsze wyświetlenie | ≈ 704 ms | ≈ 684 ms |
+| Wygląd | – | 0 zmienionych elementów (ekran główny, 7 widoków, galeria 40 kafelków) |
