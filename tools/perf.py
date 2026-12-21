@@ -19,7 +19,7 @@ const fd=(r,t)=>{const x=r.querySelector(t);if(x)return x;for(const e of r.query
 const h=W.top.document.querySelector('home-assistant').hass, LOG=(o)=>h.callService('system_log','write',{message:'%TAG% '+JSON.stringify(o),level:'warning'});
 const raf2=()=>new Promise((r)=>W.requestAnimationFrame(()=>W.requestAnimationFrame(r))), wait=(ms)=>new Promise((r)=>setTimeout(r,ms));
 let lcp=0; try{ new W.PerformanceObserver((l)=>{for(const e of l.getEntries()) lcp=Math.max(lcp,e.startTime);}).observe({type:'largest-contentful-paint',buffered:true}); }catch(e){}
-setTimeout(async()=>{ const c=fd(W.document,'aurora-one-card'); const P=W.performance, R={};
+setTimeout(async()=>{ const c=%DEVSWAP%; const P=W.performance, R={};
   if (W.__aoIcp && %SEED%) { try { const o=JSON.parse(W.top.localStorage.getItem('aone_icp')||'{}'); Object.keys(o).forEach((k)=>W.__aoIcp.set(k,o[k])); R.seeded=Object.keys(o).length; } catch(e){} }
   const res=P.getEntriesByType('resource').find((e)=>/aurora-one-card\.js/.test(e.name)); if(res) R.js={ms:Math.round(res.duration), kb:Math.round((res.transferSize||res.encodedBodySize||0)/1024), raw_kb:Math.round((res.decodedBodySize||0)/1024)};
   const nav=P.getEntriesByType('navigation')[0]; if(nav) R.load_ms=Math.round(nav.loadEventEnd||nav.domComplete||0); R.lcp_ms=Math.round(lcp);
@@ -37,7 +37,7 @@ def run(dash='aurora-one-dash', dev='tablet', n=3, label=''):
     res = []
     for i in range(n):
         tag = 'AOPERF%d' % int(time.time())
-        js = JS.replace('%TAG%', tag).replace('%VIEWS%', json.dumps(VIEWS)).replace('%SEED%', 'true' if os.environ.get('AO_SEED') else 'false')
+        js = JS.replace('%DEVSWAP%', ("await (%s)(W)" % open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'devswap.js'), encoding='utf-8').read().strip()) if os.environ.get('AO_DEV') else "fd(W.document,'aurora-one-card')").replace('%TAG%', tag).replace('%VIEWS%', json.dumps(VIEWS)).replace('%SEED%', 'true' if os.environ.get('AO_SEED') else 'false')
         url = dash if dash.startswith('/') else '/%s/home?device=%s' % (dash, dev)   # albo pelny adres (np. demo: /local/ao-demo/one.html)
         subprocess.run(['python3', 'emujs.py', str(w), str(hgt), url, js, '/tmp/claude-0/x.jpg', '34'], cwd=TAB10, capture_output=True)
         time.sleep(3)
