@@ -22,7 +22,7 @@ const lum = (c) => { const v = c.slice(0, 3).map((x) => { x /= 255; return x <= 
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 
 const PAIRS = [['ink', 'card', 4.5, 'tekst / kafelek'], ['mut', 'card', 4.5, 'tekst pomocniczy / kafelek'], ['ink', 'soft', 4.5, 'tekst / pole'], ['mut', 'soft', 4.5, 'tekst pomocniczy / pole'],
-  ['on', 'card', 3, 'włączone / kafelek'], ['grn2', 'card', 3, 'akcent / kafelek'], ['ok', 'card', 3, 'stan ok / kafelek'], ['warn', 'card', 3, 'uwaga / kafelek'], ['bad', 'card', 3, 'alarm / kafelek'], ['info', 'card', 3, 'info / kafelek']];
+  ['on', 'card', 3, 'włączone / kafelek'], ['ori', 'card', 3, 'ciepły akcent (ikona) / kafelek'], ['ori', 'soft', 3, 'ciepły akcent (ikona) / pole'], ['grn2', 'card', 3, 'akcent / kafelek'], ['ok', 'card', 3, 'stan ok / kafelek'], ['warn', 'card', 3, 'uwaga / kafelek'], ['bad', 'card', 3, 'alarm / kafelek'], ['info', 'card', 3, 'info / kafelek']];
 
 function check(name, V) {   /* V: {bg, card, soft, ink, ...} */
   const BG = stops(V.bg), res = [];
