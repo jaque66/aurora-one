@@ -105,6 +105,23 @@ const YAML = {type: 'custom:aurora-one-card', cfg: M.CFG, studio_theme: 'dark', 
   check('przywrócenie kopii', I.c.src === 'restore', I.c.src);
   const E2 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('edytor bez błędów w konsoli', !E2.length, E2.slice(0, 3).join(' || '));
 }
+{ __E(); /* 10. panel Aurora One: kopie ustawien, przywracanie, eksport/import z ustawieniami */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: {rooms: [{id: 'a', name: 'A'}]}, opts: {}, rev: 2, at: 50, src: 'editor'}); I.bak = [{cfg: {rooms: []}, opts: {}, rev: 1, at: 10, src: 'migration'}];
+  const h = M.fakeHass('ok'); h.connection = I.conn; const base = I.callWS; let layoutSet = null;
+  h.callWS = async (m) => { if (m.type === 'lovelace/dashboards/list') return [{id: 'd1', url_path: 'dom-test', title: 'Dom', mode: 'storage'}]; if (m.type === 'lovelace/config') return {views: [{path: 'home', cards: [{type: 'custom:aurora-one-card'}]}]}; if (m.type === 'frontend/get_system_data') return {value: m.key.indexOf('aurora_bak') === 0 ? [] : {v: 2, studio: {tiles: {}}}}; if (m.type === 'frontend/set_system_data') { if (m.key.indexOf('aurora_layout') === 0) layoutSet = m.value; return null; } return base(m); };
+  const P = win.document.createElement('aurora-one-panel'); P.hass = h; win.document.body.appendChild(P); await wait(300); const q = (x) => P.shadowRoot.querySelector(x);
+  const bb = q('[data-a="bak"]'); bb && bb.click(); await wait(300);
+  check('panel: kopie ustawień w oknie kopii', /Ustawienia domu \(integracja\)/.test(q('.bak').textContent) && P.shadowRoot.querySelectorAll('[data-a="baksrs"]').length === 1, q('.bak') ? q('.bak').textContent.slice(0, 120) : 'brak okna');
+  q('[data-a="baksrs"]').click(); await wait(30); q('[data-a="baksok"]').click(); await wait(300);
+  check('panel: przywrócenie kopii ustawień', I.c.src === 'restore' && I.c.cfg.rooms.length === 0, I.c.src);
+  let blobTxt = ''; win.URL.createObjectURL = (b) => { b.text().then((t) => { blobTxt = t; }); return 'blob:x'; }; win.URL.revokeObjectURL = () => {};
+  q('[data-a="bakexp"]').click(); await wait(300);
+  check('panel: eksport zawiera ustawienia', /"settings"/.test(blobTxt) && /"layout"/.test(blobTxt), blobTxt.slice(0, 60));
+  const f = q('#bakf'); const file = new win.File([JSON.stringify({aurora_one: 1, settings: {cfg: {rooms: [{id: 'imp', name: 'Imp'}]}, opts: {}}, layout: {v: 2, studio: {tiles: {x: 1}}}})], 'a.json', {type: 'application/json'});
+  q('[data-a="bakimp"]').click(); Object.defineProperty(f, 'files', {value: [file], configurable: true}); f.onchange(); await wait(400);
+  check('panel: import ustawień i układu', I.c.cfg.rooms[0].id === 'imp' && layoutSet && layoutSet.studio.tiles.x === 1, JSON.stringify(I.c.cfg.rooms));
+  const E3 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('panel bez błędów w konsoli', !E3.length, E3.slice(0, 3).join(' || '));
+}
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
 process.exit(fails ? 1 : 0);

@@ -9,5 +9,55 @@
     "abort": {
       "single_instance_allowed": "Aurora One jest już dodana."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Ustawienia dashboardów",
+        "description": "Wybierz dashboard Aurora One (ścieżka · liczba pokoi · wersja ustawień).",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "dash": {
+        "title": "/{dashboard}",
+        "description": "Pokoi: {rooms}, wersja ustawień: {rev}. Ustawienia możesz też zmieniać w samym dashboardzie: Ustawienia → Ustawienia domu.",
+        "menu_options": {
+          "edit": "Edytuj ustawienia (YAML)",
+          "restore": "Przywróć kopię",
+          "delete": "Usuń ustawienia z integracji"
+        }
+      },
+      "edit": {
+        "title": "Edycja – /{dashboard}",
+        "description": "Cała konfiguracja domu (pokoje, czujniki, pralka, alarm…) i opcje karty. Poprzednia wersja trafi do kopii.",
+        "data": {
+          "cfg": "Ustawienia domu",
+          "opts": "Opcje karty"
+        }
+      },
+      "restore": {
+        "title": "Przywróć kopię – /{dashboard}",
+        "description": "Obecne ustawienia też trafią do kopii, więc przywrócenie można cofnąć.",
+        "data": {
+          "backup": "Kopia"
+        }
+      },
+      "delete": {
+        "title": "Usuń ustawienia – /{dashboard}",
+        "description": "Ustawienia znikną z integracji (kopie zostaną). Przy następnym otwarciu dashboardu przez administratora zostaną ponownie przeniesione z YAML karty, jeśli tam są; w przeciwnym razie uruchomi się kreator.",
+        "data": {
+          "confirm": "Tak, usuń"
+        }
+      }
+    },
+    "abort": {
+      "no_dashboards": "Żaden dashboard nie ma jeszcze ustawień w integracji. Otwórz dashboard Aurora One jako administrator – ustawienia z YAML przeniosą się same.",
+      "no_backups": "Brak kopii dla tego dashboardu.",
+      "not_loaded": "Integracja nie jest załadowana – zrestartuj Home Assistanta."
+    },
+    "error": {
+      "invalid": "Nieprawidłowe ustawienia – oczekiwany obiekt (słownik) z listą „rooms”."
+    }
   }
 }
