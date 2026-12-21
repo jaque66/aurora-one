@@ -16,7 +16,7 @@ ed = split(E, r"else if \((?:T\.t === '[a-z0-9]+'(?: \|\| )?)+\)")
 GEN = {'n', 'nm', 'ord', 'es', 'ic', 'r'}   # wspolne: nazwa, nazwy / ikony encji (blok nazw, Styl -> Ikony), kolejnosc; r = pokoj z kontekstu widoku pokoju
 KEY = r"data-s[a-z]*=\"([a-zA-Z0-9_]+)\"|(?:cb|sel|txt|num|ent|ents|col)\('([a-zA-Z0-9_]+)'|p\.([a-zA-Z0-9_]+)\s*=|\[['\"]([a-zA-Z0-9_]+)['\"],\s*'"
 import json, subprocess
-TS = json.loads(subprocess.run(['node', '-e', "const fs=require('fs');const T=new Function(fs.readFileSync(process.argv[1],'utf8')+';return {AO_TS,aoTsFields};')();const o={};for(const t of Object.keys(T.AO_TS))o[t]=T.aoTsFields(t).filter(f=>f.k).map(f=>f.k);console.log(JSON.stringify(o))", os.path.join(R, 'tiles.js')], capture_output=True, text=True).stdout or '{}')   # kafelki opisane schematem
+TS = json.loads(subprocess.run(['node', '-e', "const fs=require('fs');const T=new Function(fs.readFileSync(process.argv[1],'utf8')+';return {AO_TS,aoTsFields};')();const o={};for(const t of Object.keys(T.AO_TS))o[t]=[].concat(...T.aoTsFields(t).map(f=>[].concat(f.k||[],f.ks||[])));console.log(JSON.stringify(o))", os.path.join(R, 'tiles.js')], capture_output=True, text=True).stdout or '{}')   # kafelki opisane schematem
 tot = 0
 for t in sorted(rd):
     used = set(re.findall(r"\bp\.([a-zA-Z_][a-zA-Z0-9_]*)", ''.join(rd[t]))) - GEN
