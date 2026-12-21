@@ -72,6 +72,7 @@ let fails = 0, win = null;
 for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
   for (const mode of ['ok', 'na', 'missing']) {
     win = makeWindow(w, h); errors.length = 0;
+    try { const IC = ['mdi:lightbulb', 'mdi:lightbulb-outline', 'mdi:lightbulb-on', 'mdi:sofa', 'mdi:thermometer', 'mdi:water-percent', 'mdi:power', 'mdi:play', 'mdi:pause', 'mdi:skip-next', 'mdi:skip-previous', 'mdi:chevron-down', 'mdi:chevron-up', 'mdi:bell-outline', 'mdi:cog-outline', 'mdi:arrow-left', 'mdi:home-outline', 'mdi:weather-partly-cloudy', 'mdi:motion-sensor', 'mdi:window-closed-variant', 'mdi:robot-vacuum', 'mdi:fan', 'mdi:television', 'mdi:speaker', 'mdi:blinds', 'mdi:magnify', 'mdi:close', 'mdi:check', 'mdi:leaf', 'mdi:shield-home-outline']; const o = {}; IC.forEach((k) => { o[k] = 'M2,2L22,22'; }); win.localStorage.setItem('aone_icp', JSON.stringify(o)); } catch (e) { /* ignore */ }   /* 2.0: lekkie ikony (ao-i) tez sprawdzane */
     const src = readFileSync(BUNDLE, 'utf8');
     try { new win.Function(src.replace(/import\.meta\.url/g, '"http://localhost/x.js"').replace(/^\s*export\s+/gm, ''))(); } catch (e) { console.log('BŁĄD wczytania karty:', e.message); process.exit(1); }
     const card = win.document.createElement('aurora-one-card');
@@ -99,6 +100,7 @@ for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
         ['okno powiadomień', () => { card._aNtOpen(); card._aNtClose(); }], ['harmonogram blokady', () => { card._aLs = {locks: {}}; card._aLsOpen('switch.gniazdko'); const o = card.shadowRoot.querySelector('.aolsw'); if (!o) throw new Error('nie otwiera się'); o.remove(); }],
         ['potwierdzenie', () => { card._aConfAsk('lock', 'unlock', {entity_id: 'lock.zamek'}); const o = card.shadowRoot.querySelector('.aoconf'); if (o) o.remove(); }], ['alarm (próbny)', () => { card._aAlmTest = 1; card._aAlmChk(); if (!card.shadowRoot.querySelector('.aoalm')) throw new Error('brak nakładki'); card._aAlmOff(); }]];
       for (const [nm, fn] of P) await step(nm, fn);
+      if (!card.shadowRoot.querySelector('ao-i')) vbad.push('brak lekkich ikon ao-i');
       if (vbad.length) fails++; console.log(`${vbad.length ? 'BŁĄD' : 'OK  '} ${dev} / ${mode}: ${VW.length} widoków, ${P.length} okien${vbad.length ? ' | ' + vbad.slice(0, 6).join(' || ') : ''}`); }
     try { await win.happyDOM.close(); } catch (e) { /* ignore */ }
   }

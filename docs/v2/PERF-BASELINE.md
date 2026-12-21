@@ -6,3 +6,15 @@ Tablet testowy (słabszy), przeglądarka kiosku. Mediana z kilku przebiegów; `t
 |---|---|---|---|---|---:|---:|---:|---|---:|---:|
 | 2026-12-20 | 1.0.4-18e0cdfc | tablet | 1.0.4 – punkt wyjścia | 122 ms / 1520 KB / 1520 KB | 552 ms | 869 ms | 2.1 ms | 454 ms / 310 ms / 226 ms / 261 ms / 292 ms / 688 ms | 133 MB | 726 |
 | 2026-12-20 | 1.0.4-18e0cdfc | phone | 1.0.4 – punkt wyjścia | 289 ms / 1520 KB / 1520 KB | 472 ms | 619 ms | 2 ms | 372 ms / 342 ms / 320 ms / 274 ms / 204 ms / 470 ms | 133 MB | 544 |
+| 2026-12-21 | 1.0.4 | tablet | demo – 1.0.4 | 462 ms / 1520 KB / 1520 KB | 3416 ms | 378 ms | 0.3 ms | 349 ms / 323 ms / 210 ms / 307 ms / 134 ms / 230 ms | 93 MB | 877 |
+| 2026-12-21 | 2.0.0-dev | tablet | demo – v2: bez dawnego ekranu w rysowaniu | 444 ms / 1505 KB / 1505 KB | 2572 ms | 400 ms | 0.3 ms | 293 ms / 353 ms / 250 ms / 301 ms / 212 ms / 298 ms | 93 MB | 877 |
+| 2026-12-21 | 2.0.0-dev | tablet | demo – v2: lekkie ikony | 371 ms / 1508 KB / 1508 KB | 2580 ms | 386 ms | 0.2 ms | 345 ms / 380 ms / 224 ms / 275 ms / 170 ms / 261 ms | 111 MB | 877 |
+| 2026-12-21 | 2.0.0-dev | tablet | demo – v2: lekkie ikony (pamięć kształtów) | 487 ms / 1508 KB / 1508 KB | 3088 ms | 427 ms | 0.3 ms | 378 ms / 291 ms / 240 ms / 506 ms / 201 ms / 262 ms | 111 MB | 877 |
+| 2026-12-21 | 2.0.0-dev | tablet | demo – v2: lekkie ikony (kształty z dashboardu) | 438 ms / 1508 KB / 1508 KB | 2956 ms | 379 ms | 0.2 ms | 321 ms / 379 ms / 391 ms / 313 ms / 223 ms / 278 ms | 111 MB | 1029 |
+
+## Notatki z pomiarów (etap 1)
+
+- **2026-12-21 – kompresja:** serwer wysyła kartę w gzip (426 KB z 1520 KB); „1520 KB” w wynikach to rozmiar z pamięci podręcznej przeglądarki. Kosztem jest parsowanie, nie przesyłanie.
+- **2026-12-21 – profil ekranu głównego (dashboard, tablet, 1.0.4):** JS 159 ms, styl + układ 317 ms, do klatki 868 ms; 3192 reguły CSS, z czego na ekranie głównym pasuje 452 (15%). Efekty graficzne niewielkie (tryb oszczędny): 0 rozmyć, 21 cieni.
+- **2026-12-21 – usunięcie rysowania dawnego ekranu Pulse:** bez mierzalnej zmiany (demo 378 → 400 ms, w granicach szumu) – nie był wąskim gardłem.
+- **2026-12-21 – ikony:** 100 × `ha-icon` = 351–424 ms do klatki, 100 × SVG ze ścieżką = 123–197 ms. Ten sam HTML ekranu głównego na prawdziwym dashboardzie: tablet 599–724 → 405–542 ms (≈ −28%), telefon 421–472 → 263–292 ms (≈ −40%). Demo (`/local/ao-demo`) nie pokazuje tej różnicy – ma zastępczą, tanią `ha-icon` i atrapę `localStorage`.

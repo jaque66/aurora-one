@@ -6,7 +6,7 @@ Wygenerowane przez `tools/codemap.py` – nie edytować ręcznie.
 
 | Plik | Rozmiar | Wierszy |
 |---|---:|---:|
-| `src/aurora-one.js` | 1268 KB | 6177 |
+| `src/aurora-one.js` | 1257 KB | 6162 |
 | `src/editor.js` | 117 KB | 376 |
 | `src/i18n-en-1.js` | 20 KB | 58 |
 | `src/i18n-en-2.js` | 56 KB | 100 |
@@ -20,32 +20,32 @@ Wygenerowane przez `tools/codemap.py` – nie edytować ręcznie.
 |---|---:|
 | `AuroraBase` | 560 |
 | `AuroraSaverBase` | 1442 |
-| `AuroraPulseCard` | 3246 |
-| `AuroraOneCard` | 5947 |
-| `AuroraPulseSaver` | 6041 |
-| `AuroraOneSaver` | 6172 |
+| `AuroraPulseCard` | 3267 |
+| `AuroraOneCard` | 5932 |
+| `AuroraPulseSaver` | 6026 |
+| `AuroraOneSaver` | 6157 |
 
 ## Największe stałe (style, słowniki)
 
 | Stała | Wiersz | Rozmiar |
 |---|---:|---:|
-| `PULSE_CSS` | 1522 | 350 KB |
+| `PULSE_CSS` | 1543 | 350 KB |
 | `CSS` | 70 | 87 KB |
-| `STO_ND` | 3203 | 16 KB |
-| `SAVER_CSS` | 5949 | 11 KB |
+| `STO_ND` | 3224 | 16 KB |
+| `SAVER_CSS` | 5934 | 11 KB |
 | `SV_CSS` | 1393 | 6 KB |
-| `SV_ED_CSS` | 6022 | 3 KB |
+| `SV_ED_CSS` | 6007 | 3 KB |
 | `hudSvCss` | 13 | 3 KB |
 | `MD_V` | 1488 | 2 KB |
 | `HUD_SCH` | 47 | 2 KB |
 | `AO_ALM_CSS` | 548 | 1 KB |
-| `ROOM_LINE` | 3213 | 1 KB |
-| `PULSE_VIEWS` | 3205 | 1 KB |
-| `AO_MIN` | 3242 | 1 KB |
-| `PTHEMES` | 3188 | 1 KB |
-| `AO_VKEY` | 3238 | 0 KB |
+| `ROOM_LINE` | 3234 | 1 KB |
+| `PULSE_VIEWS` | 3226 | 1 KB |
+| `AO_MIN` | 3263 | 1 KB |
+| `PTHEMES` | 3209 | 1 KB |
+| `AO_VKEY` | 3259 | 0 KB |
 | `hudPal` | 65 | 0 KB |
-| `roomKind` | 3224 | 0 KB |
+| `roomKind` | 3245 | 0 KB |
 | `HUD_SKY` | 67 | 0 KB |
 | `WX` | 28 | 0 KB |
 | `PC` | 4 | 0 KB |
@@ -54,8 +54,8 @@ Wygenerowane przez `tools/codemap.py` – nie edytować ręcznie.
 
 | Obszar | Metod | Rozmiar |
 |---|---:|---:|
-| rdzeń Pulse / wspólne | 178 | 283 KB |
-| Aurora One – dodatki | 115 | 107 KB |
+| rdzeń Pulse / wspólne | 178 | 269 KB |
+| Aurora One – dodatki | 116 | 108 KB |
 | Studio – ekran z kafelków | 37 | 96 KB |
 | widoki | 19 | 80 KB |
 | inne | 58 | 53 KB |
@@ -75,46 +75,46 @@ Wygenerowane przez `tools/codemap.py` – nie edytować ręcznie.
 
 | Metoda | Klasa | Wiersz | Rozmiar | Odwołań |
 |---|---|---:|---:|---:|
-| `_pclick` | AuroraPulseCard | 5743 | 42 KB | 1 |
-| `_pStoT` | AuroraPulseCard | 4061 | 39 KB | 3 |
-| `_pSheet` | AuroraPulseCard | 4674 | 32 KB | 21 |
-| `_pRender` | AuroraPulseCard | 3751 | 30 KB | 54 |
-| `_pStoHtml` | AuroraPulseCard | 4424 | 23 KB | 1 |
-| `_vw_szkola` | AuroraPulseCard | 5038 | 17 KB | 0 |
+| `_pclick` | AuroraPulseCard | 5728 | 42 KB | 1 |
+| `_pStoT` | AuroraPulseCard | 4045 | 39 KB | 3 |
+| `_pSheet` | AuroraPulseCard | 4658 | 32 KB | 21 |
+| `_pStoHtml` | AuroraPulseCard | 4408 | 23 KB | 1 |
+| `_vw_szkola` | AuroraPulseCard | 5023 | 17 KB | 0 |
 | `_aRp` | AuroraBase | 983 | 15 KB | 1 |
-| `_pGdTime` | AuroraPulseCard | 5201 | 11 KB | 1 |
-| `setConfig` | AuroraPulseCard | 3250 | 10 KB | 8 |
-| `_stEdDown` | AuroraPulseCard | 4308 | 8 KB | 2 |
-| `_pF1Live` | AuroraPulseCard | 5674 | 7 KB | 1 |
-| `_vw_odkurzacz` | AuroraPulseCard | 5579 | 7 KB | 0 |
-| `hass` | AuroraPulseSaver | 6119 | 7 KB | 39 |
-| `_vw_guard` | AuroraPulseCard | 5479 | 7 KB | 0 |
-| `_vw_ustawienia` | AuroraPulseCard | 5715 | 6 KB | 0 |
-| `_aRibLoop` | AuroraPulseCard | 5328 | 6 KB | 1 |
+| `_pRender` | AuroraPulseCard | 3774 | 15 KB | 54 |
+| `_pGdTime` | AuroraPulseCard | 5186 | 11 KB | 1 |
+| `setConfig` | AuroraPulseCard | 3271 | 10 KB | 8 |
+| `_stEdDown` | AuroraPulseCard | 4292 | 8 KB | 2 |
+| `_pF1Live` | AuroraPulseCard | 5659 | 7 KB | 1 |
+| `_vw_odkurzacz` | AuroraPulseCard | 5564 | 7 KB | 0 |
+| `hass` | AuroraPulseSaver | 6104 | 7 KB | 39 |
+| `_vw_guard` | AuroraPulseCard | 5464 | 7 KB | 0 |
+| `_vw_ustawienia` | AuroraPulseCard | 5700 | 6 KB | 0 |
+| `_aRibLoop` | AuroraPulseCard | 5313 | 6 KB | 1 |
 | `_aRsDraw` | AuroraBase | 1037 | 6 KB | 2 |
 | `_issues0` | AuroraBase | 736 | 6 KB | 1 |
-| `_aRoomW` | AuroraPulseCard | 5294 | 6 KB | 1 |
-| `_pVRender` | AuroraPulseCard | 4830 | 5 KB | 69 |
-| `_pStoSettings` | AuroraPulseCard | 4402 | 5 KB | 1 |
+| `_aRoomW` | AuroraPulseCard | 5279 | 6 KB | 1 |
+| `_pVRender` | AuroraPulseCard | 4814 | 5 KB | 69 |
+| `_pStoSettings` | AuroraPulseCard | 4386 | 5 KB | 1 |
 | `_aOpDraw` | AuroraBase | 1174 | 5 KB | 2 |
-| `_pSkFR` | AuroraPulseCard | 4991 | 5 KB | 14 |
-| `_pBento` | AuroraPulseCard | 4497 | 5 KB | 1 |
-| `_vw_pogoda` | AuroraPulseCard | 4896 | 5 KB | 0 |
-| `_pApplyLayout` | AuroraPulseCard | 3323 | 5 KB | 8 |
+| `_pSkFR` | AuroraPulseCard | 4976 | 5 KB | 14 |
+| `_pBento` | AuroraPulseCard | 4481 | 5 KB | 1 |
+| `_vw_pogoda` | AuroraPulseCard | 4881 | 5 KB | 0 |
+| `_pApplyLayout` | AuroraPulseCard | 3345 | 5 KB | 8 |
 | `_aClnDraw` | AuroraBase | 1138 | 5 KB | 12 |
 | `_aRwDrag` | AuroraBase | 842 | 4 KB | 1 |
-| `_vw_f1` | AuroraPulseCard | 5699 | 4 KB | 0 |
+| `_vw_f1` | AuroraPulseCard | 5684 | 4 KB | 0 |
 | `_aLpDraw` | AuroraBase | 818 | 4 KB | 2 |
-| `_vw_kalendarz` | AuroraPulseCard | 4972 | 4 KB | 0 |
-| `_pMenu` | AuroraPulseCard | 4638 | 4 KB | 1 |
-| `_vw_pokoj` | AuroraPulseCard | 5166 | 4 KB | 1 |
-| `_aViewSecs` | AuroraPulseCard | 5145 | 4 KB | 7 |
-| `_vw_zadania` | AuroraPulseCard | 4933 | 3 KB | 0 |
+| `_vw_kalendarz` | AuroraPulseCard | 4957 | 4 KB | 0 |
+| `_pMenu` | AuroraPulseCard | 4622 | 4 KB | 1 |
+| `_vw_pokoj` | AuroraPulseCard | 5151 | 4 KB | 1 |
+| `_aViewSecs` | AuroraPulseCard | 5130 | 4 KB | 7 |
+| `_vw_zadania` | AuroraPulseCard | 4918 | 3 KB | 0 |
 | `_aCpDraw` | AuroraBase | 1191 | 3 KB | 3 |
-| `_aSvFxHtml` | AuroraPulseCard | 4551 | 3 KB | 1 |
-| `_pEdDraw` | AuroraPulseCard | 3450 | 3 KB | 10 |
-| `_pEvRefresh` | AuroraPulseCard | 5515 | 3 KB | 2 |
-| `_vw_energia` | AuroraPulseCard | 5641 | 3 KB | 1 |
+| `_aSvFxHtml` | AuroraPulseCard | 4535 | 3 KB | 1 |
+| `_pEdDraw` | AuroraPulseCard | 3472 | 3 KB | 10 |
+| `_pEvRefresh` | AuroraPulseCard | 5500 | 3 KB | 2 |
+| `_vw_energia` | AuroraPulseCard | 5626 | 3 KB | 1 |
 
 ## Kandydaci do usunięcia (metody bez odwołań)
 
@@ -122,22 +122,23 @@ Nazwa występuje w kodzie tylko w definicji. Przed usunięciem sprawdzić wywoł
 
 | Metoda | Klasa | Wiersz | Rozmiar |
 |---|---|---:|---:|
-| `_svEdOpen` | AuroraPulseSaver | 6060 | 3.4 KB |
-| `_pVEdOpen` | AuroraPulseCard | 3586 | 2.6 KB |
-| `_pEdOpen` | AuroraPulseCard | 3393 | 2.6 KB |
-| `_pStoRoomView` | AuroraPulseCard | 4022 | 1.8 KB |
-| `_aRoomEx` | AuroraPulseCard | 5284 | 1.6 KB |
-| `_pMxRain` | AuroraPulseCard | 3733 | 1.5 KB |
-| `_pStoBday` | AuroraPulseCard | 4417 | 1.3 KB |
-| `_pRoomsAuto` | AuroraPulseCard | 3314 | 1.2 KB |
-| `_pCount` | AuroraPulseCard | 3712 | 0.7 KB |
-| `_pRibPal` | AuroraPulseCard | 3725 | 0.5 KB |
-| `_pEdAddLight` | AuroraPulseCard | 3437 | 0.4 KB |
-| `_pEdOptSet` | AuroraPulseCard | 3435 | 0.4 KB |
-| `_pEdLimSet` | AuroraPulseCard | 3436 | 0.3 KB |
+| `_svEdOpen` | AuroraPulseSaver | 6045 | 3.4 KB |
+| `_pVEdOpen` | AuroraPulseCard | 3608 | 2.6 KB |
+| `_pEdOpen` | AuroraPulseCard | 3415 | 2.6 KB |
+| `_pStoRoomView` | AuroraPulseCard | 4006 | 1.8 KB |
+| `_aRoomEx` | AuroraPulseCard | 5269 | 1.6 KB |
+| `_pMxRain` | AuroraPulseCard | 3756 | 1.5 KB |
+| `_pStoBday` | AuroraPulseCard | 4401 | 1.3 KB |
+| `_pRoomsAuto` | AuroraPulseCard | 3336 | 1.2 KB |
+| `_pLtTiles` | AuroraPulseCard | 3546 | 1.1 KB |
+| `_pCount` | AuroraPulseCard | 3735 | 0.7 KB |
+| `_pRibPal` | AuroraPulseCard | 3748 | 0.5 KB |
+| `_pEdAddLight` | AuroraPulseCard | 3459 | 0.4 KB |
+| `_pEdOptSet` | AuroraPulseCard | 3457 | 0.4 KB |
+| `_pEdLimSet` | AuroraPulseCard | 3458 | 0.3 KB |
 | `_aClnOpen` | AuroraBase | 1112 | 0.2 KB |
-| `_pEdShow` | AuroraPulseCard | 3439 | 0.1 KB |
-| `_pBnCp` | AuroraPulseCard | 5406 | 0.1 KB |
+| `_pEdShow` | AuroraPulseCard | 3461 | 0.1 KB |
+| `_pBnCp` | AuroraPulseCard | 5391 | 0.1 KB |
 
 ## Metody zdefiniowane wielokrotnie (nadpisywane w klasach pochodnych)
 
@@ -154,7 +155,7 @@ Nazwa występuje w kodzie tylko w definicji. Przed usunięciem sprawdzić wywoł
 | Wzorzec | Wystąpień |
 |---|---:|
 | `AO_LEG` | 2 |
-| `\bPulse\b` | 28 |
+| `\bPulse\b` | 29 |
 | `'kafelki'|Kafelki` | 18 |
 | `\bbento\b` | 87 |
 | `_pStyle\(\)` | 7 |
@@ -162,4 +163,4 @@ Nazwa występuje w kodzie tylko w definicji. Przed usunięciem sprawdzić wywoł
 | `hudOn|hudFix|HUD_` | 10 |
 | `jarvis` | 22 |
 
-Razem metod: 501, w tym bez odwołań: 16 (19 KB).
+Razem metod: 502, w tym bez odwołań: 17 (20 KB).

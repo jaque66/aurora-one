@@ -20,6 +20,7 @@ const h=W.top.document.querySelector('home-assistant').hass, LOG=(o)=>h.callServ
 const raf2=()=>new Promise((r)=>W.requestAnimationFrame(()=>W.requestAnimationFrame(r))), wait=(ms)=>new Promise((r)=>setTimeout(r,ms));
 let lcp=0; try{ new W.PerformanceObserver((l)=>{for(const e of l.getEntries()) lcp=Math.max(lcp,e.startTime);}).observe({type:'largest-contentful-paint',buffered:true}); }catch(e){}
 setTimeout(async()=>{ const c=fd(W.document,'aurora-one-card'); const P=W.performance, R={};
+  if (W.__aoIcp && %SEED%) { try { const o=JSON.parse(W.top.localStorage.getItem('aone_icp')||'{}'); Object.keys(o).forEach((k)=>W.__aoIcp.set(k,o[k])); R.seeded=Object.keys(o).length; } catch(e){} }
   const res=P.getEntriesByType('resource').find((e)=>/aurora-one-card\.js/.test(e.name)); if(res) R.js={ms:Math.round(res.duration), kb:Math.round((res.transferSize||res.encodedBodySize||0)/1024), raw_kb:Math.round((res.decodedBodySize||0)/1024)};
   const nav=P.getEntriesByType('navigation')[0]; if(nav) R.load_ms=Math.round(nav.loadEventEnd||nav.domComplete||0); R.lcp_ms=Math.round(lcp);
   const t=[]; for(let i=0;i<5;i++){ c._pg.bento=null; const t0=P.now(); c._pRender(); await raf2(); t.push(P.now()-t0); await wait(150);} R.home_render_ms=Math.round(t.reduce((a,b)=>a+b,0)/t.length);
@@ -36,8 +37,9 @@ def run(dash='aurora-one-dash', dev='tablet', n=3, label=''):
     res = []
     for i in range(n):
         tag = 'AOPERF%d' % int(time.time())
-        js = JS.replace('%TAG%', tag).replace('%VIEWS%', json.dumps(VIEWS))
-        subprocess.run(['python3', 'emujs.py', str(w), str(hgt), '/%s/home?device=%s' % (dash, dev), js, '/tmp/claude-0/x.jpg', '34'], cwd=TAB10, capture_output=True)
+        js = JS.replace('%TAG%', tag).replace('%VIEWS%', json.dumps(VIEWS)).replace('%SEED%', 'true' if os.environ.get('AO_SEED') else 'false')
+        url = dash if dash.startswith('/') else '/%s/home?device=%s' % (dash, dev)   # albo pelny adres (np. demo: /local/ao-demo/one.html)
+        subprocess.run(['python3', 'emujs.py', str(w), str(hgt), url, js, '/tmp/claude-0/x.jpg', '34'], cwd=TAB10, capture_output=True)
         time.sleep(3)
         out = subprocess.run('ha core logs 2>&1 | grep "%s"' % tag, shell=True, capture_output=True, text=True).stdout.strip().splitlines()
         if out:
@@ -50,7 +52,7 @@ def run(dash='aurora-one-dash', dev='tablet', n=3, label=''):
     g = lambda f: med([f(r) for r in res if f(r) is not None])
     row = {'js_ms': g(lambda r: (r.get('js') or {}).get('ms')), 'js_kb': g(lambda r: (r.get('js') or {}).get('kb')), 'raw_kb': g(lambda r: (r.get('js') or {}).get('raw_kb')), 'lcp': g(lambda r: r.get('lcp_ms')), 'home': g(lambda r: r.get('home_render_ms')), 'hass': g(lambda r: r.get('hass_set_ms')), 'heap': g(lambda r: r.get('heap_mb')), 'dom': g(lambda r: r.get('dom'))}
     vw = {k: g(lambda r, k=k: (r.get('views') or {}).get(k)) for k in VIEWS + ['pokoj']}
-    ver = json.load(open(os.path.join(ROOT, 'custom_components', 'aurora_one', 'www', 'version.json')))['v']
+    ver = os.environ.get('AO_VER') or json.load(open(os.path.join(ROOT, 'custom_components', 'aurora_one', 'www', 'version.json')))['v']
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     new = not os.path.exists(OUT)
     with open(OUT, 'a', encoding='utf-8') as f:

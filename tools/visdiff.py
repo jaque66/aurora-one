@@ -18,6 +18,9 @@ REF = os.path.join(ROOT, 'docs', 'v2', 'ref-tiles')
 # kafelki z animacja (pogoda, poswiata, zegar, okladka): miedzy dwoma przebiegami bez zmian w kodzie roznia sie o 2–8 %
 ANIM = {'banner', 'clockhouse', 'house', 'logo', 'media', 'ribbon', 'weather', 'clock', 'energy', 'pulse', 'graph', 'notes'}
 ANIM_THR = 12.0
+# kafelki z data i godzina: przy wzorcu z innego dnia roznia sie bardziej – sprawdzic wzrokowo
+DATE = {'banner', 'clock', 'clockhouse', 'cal'}
+DATE_THR = 35.0
 
 
 def png(path):
@@ -118,11 +121,11 @@ def main():
         if d is None:
             print('ROZMIAR %-21s inny rozmiar obrazu' % f)
             bad += 1
-        elif d > (ANIM_THR if f[:-4] in ANIM else thr):
+        elif d > (DATE_THR if f[:-4] in DATE else ANIM_THR if f[:-4] in ANIM else thr):
             print('ZMIANA %-22s %.1f%% pikseli' % (f, d))
             bad += 1
         else:
-            print('ok     %-22s %.2f%%%s' % (f, d, ' (animacja, próg %.0f%%)' % ANIM_THR if f[:-4] in ANIM else ''))
+            print('ok     %-22s %.2f%%%s' % (f, d, ' (data/godzina – sprawdź wzrokowo)' if f[:-4] in DATE and d > thr else ' (animacja, próg %.0f%%)' % ANIM_THR if f[:-4] in ANIM else ''))
     print('\nRóżnic ponad próg %.1f%%: %d' % (thr, bad))
     return 1 if bad else 0
 
