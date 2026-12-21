@@ -210,6 +210,30 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
   for (let i = 0; i < 2000; i++) { const X = {base: i % 2 ? 'material' : 'studio', light: {acc: rnd(), bg: rnd(), card: rnd()}, dark: {acc: rnd(), bg: rnd(), card: rnd()}}; for (const dk of [false, true]) T.aoOwnCheck(X, dk).forEach((c) => { const r = c.cr / c.min; if (r < worst) { worst = r; wc = c.n + ' ' + c.cr.toFixed(2) + ' ' + JSON.stringify(X[dk ? 'dark' : 'light']); } }); }
   check('własny motyw: kontrast zachowany dla 2000 losowych zestawów', worst >= 1, wc);
 }
+{ __E(); /* 18. zdrowie systemu: kopie, naprawy, integracje, dysk, aktualizacje, baterie, urzadzenia offline -> dzwonek i zakladka Przeglad */
+  const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 1}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(400);
+  const h = card._hass, old = new Date(Date.now() - 9 * 86400e3).toISOString(), mkS = (e, st, at, lc) => { h.states[e] = {entity_id: e, state: st, attributes: at || {}, last_changed: lc || new Date().toISOString(), last_updated: lc || new Date().toISOString(), context: {id: 'x'}}; };
+  mkS('update.router_fw', 'on', {title: 'Router', installed_version: '1.0', latest_version: '1.1'}); mkS('sensor.czujnik_bat', '7', {device_class: 'battery', friendly_name: 'Czujnik drzwi'});
+  mkS('sensor.stary_t', 'unavailable', {friendly_name: 'Stary termometr'}, new Date(Date.now() - 3 * 86400e3).toISOString()); mkS('sensor.nowy_t', 'unavailable', {friendly_name: 'Świeży'}, new Date().toISOString());
+  h.entities = Object.assign({}, h.entities, {'sensor.stary_t': {entity_id: 'sensor.stary_t', device_id: 'dv1'}, 'sensor.nowy_t': {entity_id: 'sensor.nowy_t', device_id: 'dv2'}}); h.devices = Object.assign({}, h.devices, {dv1: {id: 'dv1', name: 'Termometr strych'}, dv2: {id: 'dv2', name: 'Termometr nowy'}});
+  const base = h.callWS, calls = []; h.callWS = async (m) => { calls.push(m.type);
+    if (m.type === 'backup/info') return {backups: [{date: old}], last_completed_automatic_backup: old, last_attempted_automatic_backup: new Date().toISOString(), state: 'idle'};
+    if (m.type === 'repairs/list_issues') return {issues: [{domain: 'cloud', issue_id: 'a', translation_key: 'subscription_expired', severity: 'warning', ignored: false}, {domain: 'x', issue_id: 'b', translation_key: 'ign', severity: 'warning', ignored: true}]};
+    if (m.type === 'config_entries/get') return [{entry_id: '1', domain: 'zly', title: 'Zła integracja', state: 'setup_retry', disabled_by: null}, {entry_id: '2', domain: 'ok', title: 'OK', state: 'loaded'}];
+    if (m.type === 'supervisor/api') return {disk_free: 2.1, disk_total: 64};
+    if (m.type === 'backup/generate_with_automatic_settings') return {backup_job_id: 'j'};
+    return base(m); };
+  card._aHlA = null; card._aHlM = null; card._aMzM = null; card._issues(); await wait(300); const H = card._aHlItems(), K = (k) => H.find((x) => x.k === k) || {};
+  check('zdrowie: kopia nieaktualna i nieudana próba', K('bak').sev === 1 && /9 dni/.test(K('bak').sub) && /nieudana/.test(K('bak').sub), JSON.stringify(K('bak')));
+  check('zdrowie: naprawy bez zignorowanych, integracja z błędem, mały dysk', K('rep').L.length === 1 && K('int').L.length === 1 && K('int').L[0][0] === 'Zła integracja' && K('disk').sev === 1, JSON.stringify([K('rep').sub, K('int').sub, K('disk').sub]));
+  check('zdrowie: aktualizacja (informacja), słaba bateria, offline > 24 godz.', K('upd').n === 1 && K('upd').sev === 0 && K('bat').L.some((x) => x[0] === 'Czujnik drzwi') && K('off').L.length === 1 && K('off').L[0][0] === 'Termometr strych', JSON.stringify([K('upd').sub, K('bat').sub, K('off').L]));
+  const iss = card._issues().filter((x) => x.cat === 'SYSTEM'); check('zdrowie: sprawy w powiadomieniach (dzwonek), bez aktualizacji', iss.length === 6 && iss.every((x) => x.go === 'porzadki') && !iss.some((x) => /Aktualiz/.test(x.text)), iss.map((x) => x.text).join(' | '));
+  card._pOpen('porzadki'); await wait(600); const vb = card.shadowRoot.querySelector('#vb'), tx = vb ? vb.textContent : '';
+  check('zdrowie: widok z zakładką Przegląd', /Zdrowie systemu/.test(tx) && /Przegląd/.test(tx) && /6 spraw wymaga uwagi/.test(tx) && !!vb.querySelector('[data-cl="hlact"][data-v="bak"]'), tx.slice(0, 200));
+  vb.querySelector('[data-cl="hlact"][data-v="bak"]').click(); await wait(200); check('zdrowie: Kopia teraz', calls.includes('backup/generate_with_automatic_settings'), calls.join(','));
+  const nu = {is_admin: false}; card._hass = Object.assign({}, h, {user: Object.assign({}, h.user, nu)}); card._aMzM = null; check('zdrowie: bez uprawnień – brak spraw systemowych', !card._issues().some((x) => x.cat === 'SYSTEM'));
+  const E8 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('zdrowie: bez błędów', !E8.length, E8.slice(0, 3).join(' || '));
+}
 res.forEach((x) => console.log(x));
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK');
 process.exit(fails ? 1 : 0);

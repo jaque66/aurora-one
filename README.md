@@ -50,6 +50,7 @@
 | 🪄 **Kreator** | wybierasz motyw i obszary HA – kreator dobiera pokoje, czujniki, światła, urządzenia i moduły i układa gotowy dashboard z widokiem głównym i wygaszaczem. |
 | 🏠 **Pokoje i widoki** | widok pokoju ze wspólnym szablonem (albo własnym układem dla wybranego pokoju) i gotowe widoki: Pogoda, Szkoła, Kalendarz, Klimat, Powietrze, Multimedia, Energia, Ogrzewanie, Baterie, Serwer, Zasłony i bramy, Zadania, Historia dnia, Formuła 1, Odkurzacz, Aurora Guard – każdy da się przebudować z kafelków, a wybrane sekcje wstawić na ekran główny. |
 | 🌧️ **Wygaszacz** | osobny widok `/wygaszacz` z kafelków i pełnoekranową animacją pogody: deszcz i śnieg w warstwach głębi, chmury, słońce, gwiazdy i księżyc, mgła, wiatr, grad, burza. |
+| 🩺 **Zdrowie systemu** | dla administratora: kopie zapasowe (wiek, nieudane próby, „Kopia teraz”), naprawy HA, integracje z błędem, aktualizacje, miejsce na dysku, słabe baterie i urządzenia offline – w jednym widoku z przejściem do właściwej strony HA; sprawy wymagające uwagi trafiają do dzwonka i na ekran główny. |
 | 🌍 **Język** | polski i angielski – automatycznie wg profilu użytkownika w HA, z możliwością wyboru w Ustawieniach na danym urządzeniu. |
 | ⚡ **Lekkość** | odświeżane są tylko zmienione kafelki, animacje wyłącznie na karcie graficznej (CSS) i wyłączane przy ograniczonym ruchu w systemie, plik karty wysyłany skompresowany. |
 

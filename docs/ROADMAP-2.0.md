@@ -66,6 +66,8 @@ Cel: jedno miejsce z informacją, co w domu wymaga uwagi.
 - Porządki rozwinięte w „Zdrowie systemu”: niedziałające encje, baterie poniżej progu, urządzenia offline dłużej niż X godzin, integracje z błędem, aktualizacje, wiek ostatniej kopii zapasowej, miejsce na dysku, naprawy HA.
 - Liczba problemów w dzwonku nagłówka i na ekranie głównym; akcje (usuń / wyłącz, kopia teraz, przejście do aktualizacji i integracji).
 
+Stan: wykonany. `src/health.js` (zakładka Przegląd w widoku Zdrowie systemu, sprawy kategorii SYSTEM w powiadomieniach); test `cfg.mjs` nr 18; sprawdzone na danych z prawdziwej instalacji (zrzut WebSocket). Progi: `batLow` (domyślnie 20%), `offH` (domyślnie 24 godz.), kategoria wyłączana przez `checks.system`.
+
 ## Etap 6 – jeden edytor (beta.13–14)
 
 Cel: ta sama obsługa wszędzie.

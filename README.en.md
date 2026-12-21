@@ -50,6 +50,7 @@ The interface is available in **English and Polish** – it follows the language
 | 🪄 **Wizard** | pick a theme and HA areas – the wizard selects rooms, sensors, lights, devices and modules and builds a ready dashboard with a home screen and a screensaver. |
 | 🏠 **Rooms & views** | room view with a shared template (or an own layout for a chosen room) and ready views: Weather, School, Calendar, Climate, Air, Multimedia, Energy, Heating, Batteries, Server, Covers & gates, Tasks, Day history, Formula 1, Vacuum, Aurora Guard – each can be rebuilt from tiles, and chosen sections placed on the home screen. The Weather view can use its own weather entity and warnings sensor. |
 | 🌧️ **Screensaver** | a separate `/wygaszacz` view made of tiles with a full-screen weather animation: rain and snow in depth layers, clouds, sun, stars and moon, fog, wind, hail, storm – following the weather entity you choose. |
+| 🩺 **System health** | for admins: backups (age, failed attempts, “Back up now”), HA repairs, failing integrations, updates, disk space, low batteries and offline devices – in one view with links to the right HA page; issues that need attention show up in the bell and on the home screen. |
 | 🌍 **Language** | English and Polish – automatically from the HA user profile, switchable in Settings on each device. |
 | ⚡ **Lightweight** | only changed tiles are refreshed, animations run on the GPU (CSS) and are disabled with reduced motion or in lite mode, the card file is served compressed. |
 
