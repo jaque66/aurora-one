@@ -124,6 +124,8 @@ HACS shows the new version – download it and refresh the dashboard page (an HA
 
 **Test versions (beta)** – bigger changes first go to test releases (e.g. `1.0.4-beta.1`). To get them: HACS → **Aurora One** → **⋮ → Redownload** → enable **Show beta versions** and pick the version. To go back to the stable version, do the same and pick the newest version without “beta”.
 
+**From 1.x to 2.0** – settings move into the integration automatically (the YAML stays as a copy). What changes and how to go back: [docs/MIGRATION-2.0.md](docs/MIGRATION-2.0.md).
+
 ## 🛠️ Troubleshooting
 
 - **No changes after an update** – refresh the page (in the Companion app: pull down or *Refresh* in the menu). Check the version in the dashboard **Settings → About** or in the editor.
@@ -139,7 +141,7 @@ HACS shows the new version – download it and refresh the dashboard page (an HA
 
 The editor does not let you shrink a tile below this size, and its *Content* tab shows the minimum in grid cells of the current device. Cells for typical screens: phone 390 px (8 columns), tablet 1280×800, desktop with content at 1280 px (48×32 grid).
 
-Gallery of all tiles with pictures: [docs/kafelki.md](docs/kafelki.md).
+Gallery of all tiles with pictures: [docs/tiles.md](docs/tiles.md).
 
 | Tile | Description | Smallest (px) | Phone | Tablet | Desktop |
 |---|---|---|---|---|---|

@@ -108,7 +108,7 @@ Stan (w toku): jeden silnik edycji (`_stEd`) dla ekranu głównego, widoków, sz
 - [x] Etap 1 – fundament karty (2026-12-21: lekkie ikony, kafelki bez container queries, pomijanie zbędnych przerysowań, porządki w stylach; ekran główny −30…37%, widoki bez zmian, wygląd identyczny; podział na moduły odłożony – zysk ~20 ms; wyniki w `docs/v2/PERF-BASELINE.md`)
 - [x] Etap 2 – konfiguracja w integracji (2026-12-21: magazyn i API WebSocket, przeniesienie z YAML, Ustawienia domu w karcie, Wyczyść YAML, Konfiguruj w integracji, kopie i eksport/import całej konfiguracji w panelu; testy na żywo OK)
 - [x] Etap 3 – start bez konfiguracji (2026-12-21: pokoje z obszarów na bieżąco, piętra, „Gotowe od razu”, dashboard z obszarów dla użytkownika bez uprawnień, kreator zapisuje tylko zmiany, Panel pokoju domyślnie; test na żywo na nowym dashboardzie – 9 pokoi z obszarów)
-- [ ] Etap 4 – silnik motywów
-- [ ] Etap 5 – zdrowie systemu
-- [ ] Etap 6 – jeden edytor
-- [ ] Etap 7 – wydanie 2.0
+- [x] Etap 4 – silnik motywów (2026-12-21: tabela tokenów, tryb jasny bez przekolorowania w locie, akcenty Studio, motyw Własny z kontrolą kontrastu)
+- [x] Etap 5 – zdrowie systemu (2026-12-21: zakładka Przegląd – kopie, naprawy, integracje, aktualizacje, dysk, baterie, urządzenia offline; uwagi na ekranie głównym)
+- [x] Etap 6 – jeden edytor (2026-12-21: jeden silnik, edycja na miejscu na dotyku, schemat opcji wszystkich kafelków `src/tiles.js`, 0 opcji tylko w YAML)
+- [ ] Etap 7 – wydanie 2.0 (w toku: tłumaczenie – `tools/i18ncheck.py` i `AO_LANG=en node smoke.mjs`; migracja – docs/MIGRACJA-2.0.md; galeria angielska; dalej: test na żywo, rc.1, tydzień, 2.0.0)

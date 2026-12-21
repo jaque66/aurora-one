@@ -123,6 +123,8 @@ HACS pokaże nową wersję – pobierz ją i odśwież stronę dashboardu (resta
 
 **Wersje testowe (beta)** – większe zmiany najpierw trafiają do wydań testowych (np. `1.0.4-beta.1`). Żeby je dostawać: HACS → **Aurora One** → **⋮ → Pobierz ponownie** → włącz **Pokaż wersje beta** i wybierz wersję. Powrót do wersji stabilnej – tak samo, wybierając najnowszą wersję bez „beta”.
 
+**Z 1.x na 2.0** – ustawienia same przechodzą do integracji (YAML zostaje jako kopia). Co się zmienia i jak wrócić: [docs/MIGRACJA-2.0.md](docs/MIGRACJA-2.0.md).
+
 ## 🛠️ Rozwiązywanie problemów
 
 - **Nie widzę zmian po aktualizacji** – odśwież stronę (w aplikacji Companion: przeciągnij w dół albo *Odśwież* w menu). Wersję sprawdzisz w **Ustawienia → Informacje** na dashboardzie lub w edytorze.

@@ -69,10 +69,10 @@ const TILES = [
 const MISSING = (p) => JSON.parse(JSON.stringify(p).replace(/"(light|climate|media_player|cover|sensor|scene|script|camera|weather|binary_sensor)\.[a-z0-9_]+"/g, '"$1.nie_ma"'));   /* encje, ktorych nie ma */
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-let fails = 0, win = null;
+let fails = 0, win = null; const MISS = new Set();
 for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
   for (const mode of ['ok', 'na', 'missing']) {
-    win = makeWindow(w, h); errors.length = 0;
+    win = makeWindow(w, h); errors.length = 0; if (process.env.AO_LANG) win.localStorage.setItem('aone_lang', process.env.AO_LANG);   /* AO_LANG=en: test tlumaczenia */
     try { const IC = ['mdi:lightbulb', 'mdi:lightbulb-outline', 'mdi:lightbulb-on', 'mdi:sofa', 'mdi:thermometer', 'mdi:water-percent', 'mdi:power', 'mdi:play', 'mdi:pause', 'mdi:skip-next', 'mdi:skip-previous', 'mdi:chevron-down', 'mdi:chevron-up', 'mdi:bell-outline', 'mdi:cog-outline', 'mdi:arrow-left', 'mdi:home-outline', 'mdi:weather-partly-cloudy', 'mdi:motion-sensor', 'mdi:window-closed-variant', 'mdi:robot-vacuum', 'mdi:fan', 'mdi:television', 'mdi:speaker', 'mdi:blinds', 'mdi:magnify', 'mdi:close', 'mdi:check', 'mdi:leaf', 'mdi:shield-home-outline']; const o = {}; IC.forEach((k) => { o[k] = 'M2,2L22,22'; }); win.localStorage.setItem('aone_icp', JSON.stringify(o)); } catch (e) { /* ignore */ }   /* 2.0: lekkie ikony (ao-i) tez sprawdzane */
     const src = readFileSync(BUNDLE, 'utf8');
     try { new win.Function(src.replace(/import\.meta\.url/g, '"http://localhost/x.js"').replace(/^\s*export\s+/gm, ''))(); } catch (e) { console.log('BŁĄD wczytania karty:', e.message); process.exit(1); }
@@ -111,7 +111,12 @@ for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
       for (const [nm, fn] of P) await step(nm, fn);
       if (!card.shadowRoot.querySelector('ao-i')) vbad.push('brak lekkich ikon ao-i');
       if (vbad.length) fails++; console.log(`${vbad.length ? 'BŁĄD' : 'OK  '} ${dev} / ${mode}: ${VW.length} widoków, ${P.length} okien${vbad.length ? ' | ' + vbad.slice(0, 6).join(' || ') : ''}`); }
+    if (process.env.AO_LANG && mode === 'ok') {   /* tlumaczenie: edytor (kazdy kafelek, kazda zakladka), ustawienia, zdrowie */
+      try { card._aoeOpen(); await wait(1200); const A = card._aoe, E = card._stEd; if (A && E) { for (const tid of Object.keys(E.cfg.tiles)) { card._stEdSel(tid); for (const tb of ['c', 's', 'a', 'v']) { A.tab = tb; card._aoePanel(); await wait(15); } } card._stEdSel(null); card._aoePanel(); await wait(30); card._stEdAct && card._stEdAct('cancel'); card._aoeClose(); } } catch (e) { console.log('edytor (tłumaczenie): ' + e.message); }
+      try { card._pOpen('ustawienia'); await wait(100); card._pOpen('porzadki'); await wait(100); } catch (e) { /* ignore */ } }
+    (win.__aoMiss || new Set()).forEach((x) => MISS.add(x));
     try { await win.happyDOM.close(); } catch (e) { /* ignore */ }
   }
 }
+if (process.env.AO_LANG) { const L = [...MISS].sort(); console.log(`NIEPRZETŁUMACZONE: ${L.length}`); L.forEach((x) => console.log('  ' + JSON.stringify(x))); }
 process.exit(fails ? 1 : 0);
