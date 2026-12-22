@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 2.0.0-beta.1 – w przygotowaniu (gałąź 2.0)
 
+- Widok Pogoda: podpisy parametrów (Temperatura, Odczuwalna, Wilgotność, Zachmurzenie…) na telefonie i w wąskim oknie mieszczą się w swoich kafelkach – wcześniej wychodziły poza obrys.
 - **Widok Klimat:** przy każdym pokoju przełącznik wykresu z 24 h – temperatura albo wilgotność (jak w Panelu pokoju; wybór wspólny z Panelem pokoju).
 - **Silnik motywów (początek):** kolory wszystkich motywów (Studio jasny i ciemny, Pulse z akcentami, Zima, Święta, Material You) w jednej tabeli tokenów, z której powstają style; nowe tokeny kolorów stanu (ok, uwaga, alarm, info) osobno dla trybu jasnego i ciemnego; audyt kontrastu tokenów (`tools/contrast.mjs`) – wszystkie motywy i tryby przechodzą.
 - **Tryb jasny bez przekolorowania w locie:** kolory stanu w kafelkach, widokach i oknach (zielony, żółty, czerwony, błękitny…) są tokenami z osobną wartością dla trybu jasnego, zamiast przepisywania stylów po każdej zmianie na ekranie – wygląd bez zmian (sprawdzony automatycznie na 30 ekranach, tablet i telefon, Studio i Material You, jasny i ciemny), mniej pracy przeglądarki przy każdej aktualizacji. Pierścień jakości powietrza (widok Powietrze, kafelek Wskaźnik, Szkoła, Zadania) w trybie jasnym ma teraz także czytelny, ciemniejszy kolor.
