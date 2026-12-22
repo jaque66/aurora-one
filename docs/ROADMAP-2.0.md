@@ -111,4 +111,4 @@ Stan (w toku): jeden silnik edycji (`_stEd`) dla ekranu głównego, widoków, sz
 - [x] Etap 4 – silnik motywów (2026-12-21: tabela tokenów, tryb jasny bez przekolorowania w locie, akcenty Studio, motyw Własny z kontrolą kontrastu)
 - [x] Etap 5 – zdrowie systemu (2026-12-21: zakładka Przegląd – kopie, naprawy, integracje, aktualizacje, dysk, baterie, urządzenia offline; uwagi na ekranie głównym)
 - [x] Etap 6 – jeden edytor (2026-12-21: jeden silnik, edycja na miejscu na dotyku, schemat opcji wszystkich kafelków `src/tiles.js`, 0 opcji tylko w YAML)
-- [ ] Etap 7 – wydanie 2.0 (w toku: tłumaczenie – `tools/i18ncheck.py` i `AO_LANG=en node smoke.mjs`; migracja – docs/MIGRACJA-2.0.md; galeria angielska; dalej: test na żywo, rc.1, tydzień, 2.0.0)
+- [ ] Etap 7 – wydanie 2.0 (w toku: rc.1 wydane 2026-12-22; zrobione: tłumaczenie – `tools/i18ncheck.py` i `AO_LANG=en node smoke.mjs`, migracja – docs/MIGRACJA-2.0.md, galeria angielska, test na żywo; dalej: testy rc, 2.0.0)

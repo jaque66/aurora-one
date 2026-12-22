@@ -2,7 +2,9 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
-## 2.0.0-beta.1 – w przygotowaniu (gałąź 2.0)
+## 2.0.0-rc.1 (2026-12-22) – wydanie testowe
+
+Kandydat do wersji 2.0: ustawienia przeniesione do integracji, edycja bez YAML, start z obszarów Home Assistanta, motyw Własny i Zdrowie systemu. Przejście z 1.x odbywa się samo; szczegóły i powrót do 1.x: [docs/MIGRACJA-2.0.md](docs/MIGRACJA-2.0.md).
 
 - Menu w nagłówku widoku (nazwa widoku → Ekran główny, Pomieszczenia, Widoki) w motywach Pulse, Zima i Święta ma pełne, nieprzezroczyste tło – wcześniej prześwitywała przez nie treść widoku i menu było nieczytelne.
 - Widok Pogoda: podpisy parametrów (Temperatura, Odczuwalna, Wilgotność, Zachmurzenie…) na telefonie i w wąskim oknie mieszczą się w swoich kafelkach – wcześniej wychodziły poza obrys.
@@ -42,7 +44,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 - Szybszy start: ostatnia konfiguracja zapamiętana na urządzeniu – ekran rysuje się bez czekania na Home Assistanta.
 - Wydajność (etap 1): lekkie ikony, kafelki bez zapytań kontenerowych, pomijanie zbędnych przerysowań, porządki w stylach – ekran główny na tablecie rysuje się o 30–37% szybciej, wygląd bez zmian.
 
-## 1.0.5-beta.1 – w przygotowaniu
+## 1.0.5-beta.1 – niewydane, włączone do 2.0.0-rc.1
 
 - Panel pokoju (sekcja Oświetlenie) i kafelek Stan: do wyboru są wszystkie światła i przełączniki pokoju – wcześniej encje z „hdmi” w nazwie (np. listwa podświetlenia za telewizorem) były pomijane i nie dało się ich dodać.
 - **Nagłówek każdego widoku:** na tablecie godzina z datą i aktualna pogoda (dotknięcie – widok Pogoda); przełącznik automatyzacji widoku (np. automatyczne gaszenie świateł w pokoju), dzwonek z liczbą uwag otwierający okno powiadomień (zakładki i akcje jak na kafelku Powiadomienia) i skrót do Ustawień.
