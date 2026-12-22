@@ -49,6 +49,7 @@ function fakeHass(mode) {
   add('fan.oczyszczacz', 'on');
   add('lock.zamek', 'locked'); add('alarm_control_panel.alarm', 'disarmed');
   add('person.ja', 'home'); add('timer.kuchnia', 'idle'); add('calendar.dom', 'off'); add('todo.zakupy', '2');
+  add('sensor.niewidoczny_licznik', '7', {unit_of_measurement: 'x'});   /* encja, ktorej zaden kafelek nie pokazuje (test pomijania przerysowan) */
   add('camera.wejscie', 'idle', {entity_picture: '/api/camera_proxy/camera.wejscie'});
   return {states: S, entities: {}, devices: {}, areas: {}, floors: {}, user: {id: 'u', name: 'Test', is_admin: true}, language: 'pl', locale: {language: 'pl', number_format: 'language'}, themes: {darkMode: true}, config: {unit_system: {temperature: '°C'}, time_zone: 'Europe/Warsaw', version: '2026.12.0'},
     hassUrl: (p) => p, callService: async () => ({}), callWS: async (m) => (m && m.type === 'frontend/get_system_data' ? {value: null} : m && /history/.test(m.type) ? {} : []), callApi: async () => ([]),
@@ -68,10 +69,11 @@ const TILES = [
 const MISSING = (p) => JSON.parse(JSON.stringify(p).replace(/"(light|climate|media_player|cover|sensor|scene|script|camera|weather|binary_sensor)\.[a-z0-9_]+"/g, '"$1.nie_ma"'));   /* encje, ktorych nie ma */
 
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-let fails = 0, win = null;
+let fails = 0, win = null; const MISS = new Set();
 for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
   for (const mode of ['ok', 'na', 'missing']) {
-    win = makeWindow(w, h); errors.length = 0;
+    win = makeWindow(w, h); errors.length = 0; if (process.env.AO_LANG) win.localStorage.setItem('aone_lang', process.env.AO_LANG);   /* AO_LANG=en: test tlumaczenia */
+    try { const IC = ['mdi:lightbulb', 'mdi:lightbulb-outline', 'mdi:lightbulb-on', 'mdi:sofa', 'mdi:thermometer', 'mdi:water-percent', 'mdi:power', 'mdi:play', 'mdi:pause', 'mdi:skip-next', 'mdi:skip-previous', 'mdi:chevron-down', 'mdi:chevron-up', 'mdi:bell-outline', 'mdi:cog-outline', 'mdi:arrow-left', 'mdi:home-outline', 'mdi:weather-partly-cloudy', 'mdi:motion-sensor', 'mdi:window-closed-variant', 'mdi:robot-vacuum', 'mdi:fan', 'mdi:television', 'mdi:speaker', 'mdi:blinds', 'mdi:magnify', 'mdi:close', 'mdi:check', 'mdi:leaf', 'mdi:shield-home-outline']; const o = {}; IC.forEach((k) => { o[k] = 'M2,2L22,22'; }); win.localStorage.setItem('aone_icp', JSON.stringify(o)); } catch (e) { /* ignore */ }   /* 2.0: lekkie ikony (ao-i) tez sprawdzane */
     const src = readFileSync(BUNDLE, 'utf8');
     try { new win.Function(src.replace(/import\.meta\.url/g, '"http://localhost/x.js"').replace(/^\s*export\s+/gm, ''))(); } catch (e) { console.log('BŁĄD wczytania karty:', e.message); process.exit(1); }
     const card = win.document.createElement('aurora-one-card');
@@ -89,7 +91,32 @@ for (const [dev, w, h] of [['tablet', 1280, 800], ['phone', 390, 844]]) {
     const errs = [...new Set(errors)].filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x));
     const ok = !bad.length && !errs.length; if (!ok) fails++;
     console.log(`${ok ? 'OK  ' : 'BŁĄD'} ${dev} / ${mode}: ${TILES.length} kafelków${bad.length ? ' | ' + bad.join(', ') : ''}${errs.length ? ' | ' + errs.slice(0, 5).join(' || ') : ''}`);
+    /* 2.0: pomijanie zbednych przerysowan (encje przeczytane przez ostatnie rysowanie) */
+    if (mode === 'ok' && card._aDepSkip) { const dbad = []; card._pg.bento = null; card._pRender(); const h0 = card._hass, st0 = h0.states;
+      const withSt = (k, v) => Object.assign({}, h0, {states: Object.assign({}, st0, {[k]: Object.assign({}, st0[k], {state: v})})});
+      card._hass = Object.assign({}, h0, {states: Object.assign({}, st0)}); if (!card._aDepSkip()) dbad.push('ta sama aktualizacja nie pominieta');
+      card._hass = withSt('sensor.niewidoczny_licznik', '8'); if (!card._aDepSkip()) dbad.push('zmiana niewidocznej encji nie pominieta');
+      card._hass = withSt('sensor.temp', '25.1'); if (card._aDepSkip()) dbad.push('zmiana widocznej encji pominieta!');
+      card._hass = h0; if (!card._aDep || card._aDep.used.size < 3) dbad.push('brak zapisu encji');
+      if (dbad.length) { fails++; console.log(`BŁĄD ${dev} / pomijanie przerysowań: ${dbad.join(', ')}`); } else console.log(`OK   ${dev} / pomijanie przerysowań (${card._aDep.used.size} encji)`); }
+    /* widoki, okna i naglowek widoku (etap 0 planu 2.0) */
+    { const VW = ['pogoda', 'kalendarz', 'szkola', 'klimat', 'powietrze', 'baterie', 'multimedia', 'radio', 'tv', 'historia', 'serwer', 'automatyzacje', 'ogrzewanie', 'bramy', 'odkurzacz', 'energia', 'ustawienia', 'zadania', 'guard', 'asystent', 'porzadki', ['pokoj', 'salon']], vbad = [];
+      const step = async (nm, fn) => { const e0 = errors.length; try { await fn(); } catch (e) { vbad.push(nm + ': ' + e.message); return; } await wait(60); const ne = errors.slice(e0).filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); if (ne.length) vbad.push(nm + ': ' + ne[0].slice(0, 140)); };
+      for (const v of VW) { const [k, a] = Array.isArray(v) ? v : [v]; await step('widok ' + k, async () => { if (typeof card['_vw_' + k] === 'function') card['_vw_' + k](a || '');   /* blad w widoku (karta go lapie i pokazuje komunikat albo pusta sekcje) */
+        card._pOpen(k, a); await wait(80); const vb = card.shadowRoot.getElementById('vb'); if (card._vw && vb && !vb.innerHTML.trim()) throw new Error('pusty widok'); if (vb && /Nie udało się wczytać widoku/.test(vb.textContent)) throw new Error(vb.textContent.trim().slice(0, 100)); const mb = card.shadowRoot.querySelector('[data-a=rpmenu]'); if (mb) { mb.click(); await wait(20); if (!card.shadowRoot.querySelector('.vtmenu')) throw new Error('menu nagłówka się nie otwiera'); mb.click(); } card._pCloseV(); }); }
+      const P = [['okno światła', () => { card._aLpOpen('light.salon'); card._aLpClose(); }], ['okno klimatu', () => { card._aCpOpen('climate.klima'); card._aCpClose(); }], ['okno pokoju', () => { card._aRsOpen('salon'); card._aRsClose(); }],
+        ['opcje: oczyszczacz', () => { card._aOpOpen('fan.oczyszczacz'); card._aOpClose(); }], ['opcje: odtwarzacz', () => { card._aOpOpen('media_player.glosnik'); card._aOpClose(); }], ['opcje: roleta', () => { card._aOpOpen('cover.roleta'); card._aOpClose(); }], ['opcje: odkurzacz', () => { card._aOpOpen('vacuum.robot'); card._aOpClose(); }],
+        ['okno powiadomień', () => { card._aNtOpen(); card._aNtClose(); }], ['harmonogram blokady', () => { card._aLs = {locks: {}}; card._aLsOpen('switch.gniazdko'); const o = card.shadowRoot.querySelector('.aolsw'); if (!o) throw new Error('nie otwiera się'); o.remove(); }],
+        ['potwierdzenie', () => { card._aConfAsk('lock', 'unlock', {entity_id: 'lock.zamek'}); const o = card.shadowRoot.querySelector('.aoconf'); if (o) o.remove(); }], ['alarm (próbny)', () => { card._aAlmTest = 1; card._aAlmChk(); if (!card.shadowRoot.querySelector('.aoalm')) throw new Error('brak nakładki'); card._aAlmOff(); }]];
+      for (const [nm, fn] of P) await step(nm, fn);
+      if (!card.shadowRoot.querySelector('ao-i')) vbad.push('brak lekkich ikon ao-i');
+      if (vbad.length) fails++; console.log(`${vbad.length ? 'BŁĄD' : 'OK  '} ${dev} / ${mode}: ${VW.length} widoków, ${P.length} okien${vbad.length ? ' | ' + vbad.slice(0, 6).join(' || ') : ''}`); }
+    if (process.env.AO_LANG && mode === 'ok') {   /* tlumaczenie: edytor (kazdy kafelek, kazda zakladka), ustawienia, zdrowie */
+      try { card._aoeOpen(); await wait(1200); const A = card._aoe, E = card._stEd; if (A && E) { for (const tid of Object.keys(E.cfg.tiles)) { card._stEdSel(tid); for (const tb of ['c', 's', 'a', 'v']) { A.tab = tb; card._aoePanel(); await wait(15); } } card._stEdSel(null); card._aoePanel(); await wait(30); card._stEdAct && card._stEdAct('cancel'); card._aoeClose(); } } catch (e) { console.log('edytor (tłumaczenie): ' + e.message); }
+      try { card._pOpen('ustawienia'); await wait(100); card._pOpen('porzadki'); await wait(100); } catch (e) { /* ignore */ } }
+    (win.__aoMiss || new Set()).forEach((x) => MISS.add(x));
     try { await win.happyDOM.close(); } catch (e) { /* ignore */ }
   }
 }
+if (process.env.AO_LANG) { const L = [...MISS].sort(); console.log(`NIEPRZETŁUMACZONE: ${L.length}`); L.forEach((x) => console.log('  ' + JSON.stringify(x))); }
 process.exit(fails ? 1 : 0);

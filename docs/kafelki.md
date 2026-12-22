@@ -1,5 +1,7 @@
 # Kafelki Aurora One
 
+🇬🇧 [English version](tiles.md)
+
 Każdy kafelek w przykładowym rozmiarze na tablecie (motyw Studio, ciemny, zmyślone dane). Opisy i najmniejsze rozmiary: [README](../README.md#kafelki).
 
 ### Baner

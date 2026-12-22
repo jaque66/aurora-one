@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audyt czytelnosci kafelkow Aurora One na Tab10 (lokalne narzedzie, wymaga integracji Aurora Test i tools/tab10).
 
-Uzycie:  python3 tools/audit.py [tablet|phone|all]
+Uzycie:  python3 tools/audit.py [tablet|phone|all]     (AO_DEV=1: wersja z galezi przez tools/devbuild.py, bez wgrywania do HA)
 Rysuje kazdy typ kafelka w rozmiarze minimalnym i 1,5x wiekszym na /aurora-one-test (w pamieci przegladarki,
 nic nie zapisuje) i wypisuje problemy: elementy poza kafelkiem, uciety tekst bez wielokropka, nakladajace sie elementy.
 Po audycie Tab10 wraca na wygaszacz Aurora One Dash.
@@ -44,9 +44,10 @@ def run(dev):
     tag = 'AOAUD%d' % int(time.time())
     rep = ("(L)=>{const h=W.top.document.querySelector('home-assistant').hass;const C=[];let cur='';L.forEach((s)=>{if((cur+s).length>1500){C.push(cur);cur='';}cur+=s+' ## ';});C.push(cur);"
            "C.forEach((m,i)=>h.callService('system_log','write',{message:'%s '+i+'/'+C.length+' '+m,level:'warning'}));}" % tag)
-    js = "setTimeout(()=>{(%s)(W,%s,%s,%s);},5000)" % (src, json.dumps(dev), json.dumps(lst, ensure_ascii=False), rep)
+    sw = ("await (%s)(W);" % open(os.path.join(HERE, 'devswap.js'), encoding='utf-8').read().strip()) if os.environ.get('AO_DEV') else ''   # AO_DEV=1: karta z /local/ao-dev (tools/devbuild.py)
+    js = "setTimeout(async()=>{%s(%s)(W,%s,%s,%s);},5000)" % (sw, src, json.dumps(dev), json.dumps(lst, ensure_ascii=False), rep)
     w, h = (1280, 800) if dev == 'tablet' else (390, 844)
-    wait = 8 + int(len(lst) / (8 if dev == 'tablet' else 6) * 2.2) + 4
+    wait = 8 + int(len(lst) / (8 if dev == 'tablet' else 6) * 2.2) + 4 + (6 if os.environ.get('AO_DEV') else 0)
     subprocess.run(['python3', 'shot.py', '--reload', '--url', '/aurora-one-test/home', '--out', '/tmp/claude-0/x.jpg', '--wait', '3'], cwd=TAB10, capture_output=True)
     subprocess.run(['python3', 'emujs.py', str(w), str(h), '/aurora-one-test/home?device=' + dev, js, '/tmp/claude-0/x.jpg', str(wait)], cwd=TAB10, capture_output=True)
     time.sleep(3)

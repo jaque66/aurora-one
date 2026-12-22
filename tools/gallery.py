@@ -3,6 +3,7 @@
 (/local/ao-demo/one.html?lay=gal) na Tab10, wyciecie i zapis do docs/tiles/<klucz>.png, potem docs/kafelki.md.
 
 Uzycie: python3 tools/gallery.py            (wszystkie kafelki)
+        python3 tools/gallery.py --en       (wersja angielska: docs/tiles-en/*.png i docs/tiles.md)
         python3 tools/gallery.py room:s,media (tylko wybrane)
 Wymaga: demo w /homeassistant/www/ao-demo (aktualna karta skopiowana do ao-demo/aurora-one-card.js), Tab10 z browser_mod.
 """
@@ -46,6 +47,20 @@ TILES = [
 ]
 
 
+EN = '--en' in sys.argv
+if EN:
+    sys.argv.remove('--en')
+    OUT = os.path.join(ROOT, 'docs', 'tiles-en')
+EN_P = {'text': {'txt': 'Have a nice day! Living room [[sensor.bh_salon_t]]'}, 'lightctl': {'n': 'Living room ceiling'}, 'climatectl': {'n': 'Living room'}, 'climatectl-panel': {'n': 'Kuba’s room'},
+        'scenes': {'n': 'Home modes'}, 'slider': {'n': 'Terrace blind'}}   # wlasne nazwy w ustawieniach kafelkow po angielsku
+EN_N = {'Baner': 'Banner', 'Puls domu': 'Home pulse', 'Wstęga domu': 'Home ribbon', 'Zegar': 'Clock', 'Zegar i żywy domek': 'Clock and living house', 'Pogoda': 'Weather', 'Żywy domek': 'Living house',
+        'Alarmy': 'Alerts', 'Tekst': 'Text', 'Logo': 'Logo', 'Pokój – kafelkowy': 'Room – tile', 'Pokój – klasyczny': 'Room – classic', 'Pokój – nowoczesny': 'Room – modern', 'Pokój – stan': 'Room – status',
+        'Pokój – własny': 'Room – custom', 'Pokoje (wszystkie)': 'Rooms (all)', 'Pasek pokoi': 'Room bar', 'Światła': 'Lights', 'Sterowanie światłem': 'Light control', 'Światła – siatka': 'Lights – grid',
+        'Klimat i klimatyzacja': 'Climate and air conditioning', 'Klimat i klimatyzacja – panel': 'Climate and air conditioning – panel', 'Sceny i tryby': 'Scenes and modes', 'Zasłony i bramy': 'Covers and gates',
+        'Termostat': 'Thermostat', 'Odkurzacz': 'Vacuum', 'Powietrze': 'Air', 'Energia': 'Energy', 'Encja': 'Entity', 'Przycisk': 'Button', 'Suwak': 'Slider', 'Media': 'Media', 'Powiadomienia': 'Notifications',
+        'Kalendarz': 'Calendar', 'Lista zadań': 'To-do list', 'Wskaźnik': 'Gauge', 'Wykres': 'Graph', 'Szkoła': 'School', 'Paliwa': 'Fuel prices', 'Aurora Guard': 'Aurora Guard'}
+
+
 def shot(url, out, wait=11):
     ha.call('browser_mod', 'javascript', {'browser_id': BROWSER, 'code': "document.getElementById('aosoc')?.remove();const f=document.createElement('iframe');f.id='aosoc';f.src='" + url + "';f.style.cssText='position:fixed;left:0;top:0;width:100vw;height:100vh;border:0;z-index:2147483647;background:#0b1020';document.body.appendChild(f);"})
     time.sleep(wait)
@@ -73,10 +88,10 @@ def run(keys=None):
     if cur:
         batches.append(cur)
     for bi, B in enumerate(batches):
-        g = base64.b64encode(json.dumps([[t[0], t[1], t[2], t[3], t[4]] for t in B], ensure_ascii=False).encode('utf-8')).decode()
+        g = base64.b64encode(json.dumps([[t[0], t[1], dict(t[2], **(EN_P.get(t[0], {}) if EN else {})), t[3], t[4]] for t in B], ensure_ascii=False).encode('utf-8')).decode()
         tag = 'b%d_%d' % (bi, int(time.time()))
         raw = '/tmp/aogal_%d.jpg' % bi
-        shot('/local/ao-demo/one.html?motif=studio&dark=dark&lay=gal&id=' + tag + '&g=' + urllib.parse.quote(g), raw)
+        shot('/local/ao-demo/one.html?motif=studio&dark=dark&lay=gal&id=' + tag + '&g=' + urllib.parse.quote(g) + ('&lang=en' if EN else ''), raw)
         time.sleep(2)
         logs = subprocess.run('ha core logs 2>&1 | grep "AOGAL %s"' % tag, shell=True, capture_output=True, text=True).stdout.strip().splitlines()
         if not logs:
@@ -96,7 +111,14 @@ def run(keys=None):
 
 
 def doc():
-    rows = ['# Kafelki Aurora One', '', 'Każdy kafelek w przykładowym rozmiarze na tablecie (motyw Studio, ciemny, zmyślone dane). Opisy i najmniejsze rozmiary: [README](../README.md#kafelki).', '']
+    if EN:
+        rows = ['# Aurora One tiles', '', '🇵🇱 [Wersja polska](kafelki.md)', '', 'Every tile in a sample size on a tablet (Studio theme, dark, made-up data). Descriptions and smallest sizes: [README](../README.en.md#-tiles--description-and-smallest-readable-size).', '']
+        for t in TILES:
+            if os.path.exists(os.path.join(OUT, t[0] + '.png')):
+                rows += ['### ' + EN_N.get(t[5], t[5]), '', '<img src="tiles-en/%s.png" alt="%s" width="%d">' % (t[0], EN_N.get(t[5], t[5]), min(640, t[3] * 26)), '']
+        open(os.path.join(ROOT, 'docs', 'tiles.md'), 'w', encoding='utf-8').write('\n'.join(rows) + '\n')
+        return
+    rows = ['# Kafelki Aurora One', '', '🇬🇧 [English version](tiles.md)', '', 'Każdy kafelek w przykładowym rozmiarze na tablecie (motyw Studio, ciemny, zmyślone dane). Opisy i najmniejsze rozmiary: [README](../README.md#kafelki).', '']
     for t in TILES:
         if os.path.exists(os.path.join(OUT, t[0] + '.png')):
             rows += ['### ' + t[5], '', '<img src="tiles/%s.png" alt="%s" width="%d">' % (t[0], t[5], min(640, t[3] * 26)), '']

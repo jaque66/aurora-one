@@ -4,7 +4,7 @@
    i zapisuje konfiguracje w tym samym dashboardzie: widok glowny z karta Aurora One + widok /wygaszacz (tryb wygaszacza).
    Dalsza edycja – tryb swobodny (edytor). */
 const AW_OUT = /zewn|outdoor|outside|ogr[oó]d|garden|taras|balkon|patio|gara[zż]|garage/i;
-const AW_JUNK = /permit|screen|saver|tablet|tab10|bridge|alarm|muffl|doorbell|hdmi|sync|satellite|voice|update|restart|identify|reboot|power$|usb|browser_mod|panel/i;
+const AW_JUNK = /permit|screen|saver|tablet|tab10|bridge|alarm|muffl|doorbell|satellite|voice|update|restart|identify|reboot|power$|usb|browser_mod|kiosk/i;   /* bez 'panel' / 'hdmi' / 'sync' - odcinaly zwykle lampy (Panel LED, listwy za telewizorem) */
 const AW_PAL = ['lav', 'peach', 'butter', 'rose', 'sky', 'aqua', 'mint', 'sand'];
 const AW_ICONS = [[/salon|dzienny|living/i, 'mdi:sofa'], [/kuchn/i, 'mdi:chef-hat'], [/sypial|bed/i, 'mdi:bed'], [/łazien|lazien|toalet|wc|bath/i, 'mdi:shower-head'], [/przedpok|korytarz|hol|wiatrołap|wejści|wejsci/i, 'mdi:door-open'], [/biur|gabinet|praco|office/i, 'mdi:desk'], [/gara/i, 'mdi:garage'], [/dziec|pokój|pokoj/i, 'mdi:teddy-bear']];
 const AW_DEVIC = {light: 'mdi:lightbulb-outline', switch: 'mdi:power-socket-eu', fan: 'mdi:fan', cover: 'mdi:blinds'};
@@ -12,7 +12,10 @@ const awSlug = (s) => String(s || '').toLowerCase().replace(/ł/g, 'l').normaliz
 const awShort = (name, area) => { let n = String(name || '').replace(new RegExp('^\\s*' + String(area || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s:\\-_]*', 'i'), '').trim() || name; n = n.replace(/\s+(light|lampa|światło|swiatlo)$/i, '').trim() || n; return (n.slice(0, 1).toUpperCase() + n.slice(1)).slice(0, 16); };
 
 Object.assign(AuroraOneCard.prototype, {
-  _awNeeded() { const c = this._config || {}; return !this._aoeInFrame() && !c.setup && !(c.cfg && Array.isArray(c.cfg.rooms) && c.cfg.rooms.length) && !(this._lyOv && this._lyOv.studio && this._lyOv.studio.tiles && Object.keys(this._lyOv.studio.tiles).length); },
+  _awNeeded() { const c = this._config || {}; if (!AO_CF.got && !AO_CF.off && this._hass && this._hass.connection && typeof this._hass.connection.subscribeMessage === 'function') return false;   /* 2.0: czekaj na konfiguracje z integracji */
+    const need0 = !this._aoeInFrame() && !c.setup && !(c.cfg && Array.isArray(c.cfg.rooms) && c.cfg.rooms.length) && !(this._lyOv && this._lyOv.studio && this._lyOv.studio.tiles && Object.keys(this._lyOv.studio.tiles).length);
+    if (need0 && !this._aoeAdmin() && this._hass && this._hass.areas) { if (!this._aQk) { this._aQk = 1; setTimeout(() => { let q = null; try { q = aoQuickCfg(this); } catch (e) { q = null; } if (q && q.rooms.length) { this._aYaml = Object.assign({}, this._aYaml || {}, {cfg: q}); this._aCfgUpd(); } }, 0); } return false; }   /* 2.0: uzytkownik bez uprawnien - dashboard z obszarow (bez zapisu) */
+    return !this._aoeInFrame() && !c.setup && !(c.cfg && Array.isArray(c.cfg.rooms) && c.cfg.rooms.length) && !(this._lyOv && this._lyOv.studio && this._lyOv.studio.tiles && Object.keys(this._lyOv.studio.tiles).length); },
   _aoPreview() {   /* karta w podgladzie edytora karty HA (dodawanie / edycja karty) */
     if (this.preview === true || this.hasAttribute('preview')) return true; let n = this; for (let i = 0; i < 40 && n; i++) { n = n.parentNode || (n.host || null); if (n && n.nodeType === 11) n = n.host; if (n && n.tagName && /^(HUI-CARD-PREVIEW|HUI-DIALOG-EDIT-CARD|HUI-CARD-PICKER|HUI-DIALOG-CREATE-CARD|HUI-CARD-ELEMENT-EDITOR)$/.test(n.tagName)) return true; } return false; },
   _aoPrevScreen() {   /* zamiast dashboardu w malym okienku podgladu: krotka instrukcja */
@@ -22,14 +25,22 @@ Object.assign(AuroraOneCard.prototype, {
   _awStartScreen() {   /* ekran startowy (karta bez konfiguracji) */
     const rt = this.shadowRoot && this.shadowRoot.getElementById('root'); if (!rt) return; let el = this.shadowRoot.getElementById('awst'); if (!el) { el = document.createElement('div'); el.id = 'awst'; rt.appendChild(el); }
     const adm = this._aoeAdmin(), h = adm ? `<div class="awc"><div class="awl">${aoeIc('view-dashboard-variant-outline')}</div><h1>Aurora One</h1><p>Ten dashboard nie jest jeszcze skonfigurowany. Wybierz, jak zacząć:</p>
-      <button class="awb p" data-aw="wiz">${aoeIc('auto-fix')}<span><b>Kreator</b><small>Wybierasz obszary Home Assistanta, a kreator dobierze pokoje, czujniki i urządzenia i ułoży gotowy dashboard dla telefonu, tabletu i komputera.</small></span></button>
+      <button class="awb p" data-aw="quick">${aoeIc('lightning-bolt-outline')}<span><b>Gotowe od razu</b><small>Pokoje ze wszystkich obszarów Home Assistanta (z piętrami), czujniki i urządzenia dobierane na bieżąco – nowe urządzenie w obszarze pojawi się samo. Później wszystko zmienisz w Ustawieniach domu.</small></span></button>
+      <button class="awb" data-aw="wiz">${aoeIc('auto-fix')}<span><b>Kreator</b><small>Wybierasz obszary Home Assistanta, a kreator dobierze pokoje, czujniki i urządzenia i ułoży gotowy dashboard dla telefonu, tabletu i komputera.</small></span></button>
       <button class="awb" data-aw="free">${aoeIc('gesture-tap-hold')}<span><b>Tryb swobodny</b><small>Pusta siatka – sam układasz kafelki z katalogu.</small></span></button><p class="aws">Później dashboard edytujesz w trybie swobodnym (przycisk „Edytuj”).</p></div>`
       : `<div class="awc"><div class="awl">${aoeIc('view-dashboard-variant-outline')}</div><h1>Aurora One</h1><p>Dashboard nie jest jeszcze skonfigurowany. Poproś administratora Home Assistanta, aby go utworzył.</p></div>`;
     if (el._h !== h) { el._h = h; el.innerHTML = `<style>#awst{position:absolute;inset:0;z-index:50;display:grid;place-items:center;background:linear-gradient(160deg,#0a1020,#101a33 55%,#1a0f2e);color:#e6edf5;font:14px/1.45 Inter,Roboto,system-ui,sans-serif;padding:20px;box-sizing:border-box;overflow:auto}#awst .awc{max-width:520px;width:100%;text-align:center}#awst .awl ha-icon{--mdc-icon-size:54px;color:#7aa8ff}#awst h1{margin:8px 0 4px;font-size:28px;font-weight:600}#awst p{color:#a9b6c8;margin:6px 0 18px}#awst .awb{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;margin:10px 0;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:inherit;font:inherit;cursor:pointer}#awst .awb:hover{background:rgba(255,255,255,.09)}#awst .awb.p{border-color:#6ea8ff;background:rgba(110,168,255,.14)}#awst .awb ha-icon{--mdc-icon-size:30px;color:#7aa8ff;flex:none}#awst .awb b{display:block;font-size:16px}#awst .awb small{display:block;color:#a9b6c8;margin-top:3px}#awst .aws{font-size:12px;margin-top:14px}</style>` + h;
-      el.querySelectorAll('[data-aw]').forEach((b) => b.onclick = () => b.dataset.aw === 'wiz' ? this._awOpen() : this._awFree()); }
+      el.querySelectorAll('[data-aw]').forEach((b) => b.onclick = () => b.dataset.aw === 'wiz' ? this._awOpen() : b.dataset.aw === 'quick' ? this._awQuick(b) : this._awFree()); }
   },
+  async _awQuick(b) {   /* 2.0: szybki start - ustawienia z obszarow HA, zapis w integracji (starsza integracja: w YAML) */
+    if (this._awQb) return; let cfg = null; try { cfg = aoQuickCfg(this); } catch (e) { console.error('aurora-one quick', e); } if (!cfg || !cfg.rooms.length) { this._pToast('Nie znaleziono obszarów z urządzeniami – użyj kreatora'); return; }
+    this._awQb = 1; if (b) b.style.opacity = '.6';
+    try { const card = await this._awCfgPut({type: 'custom:aurora-one-card', cfg}); if (card.cfg) await this._awSaveDash(card); this._pToast('Gotowe – ' + cfg.rooms.length + ' ' + aoT('pokoi') + ' z obszarów Home Assistanta'); }
+    catch (e) { this._pToast('Nie udało się zapisać: ' + ((e && e.message) || e)); } finally { this._awQb = 0; if (b) b.style.opacity = ''; } },
   _awUrl() { if (this._awTgt) return this._awTgt; const p = location.pathname.split('/')[1] || 'lovelace'; return p === 'lovelace' ? null : p; },   /* _awTgt: nowy dashboard z panelu Aurora One */
   _awDash() { return this._awTgt || location.pathname.split('/')[1] || 'lovelace'; },
+  async _awCfgPut(card) {   /* 2.0: ustawienia do integracji Aurora One, w YAML dashboardu zostaje samo `type` (starsza integracja bez API - jak dotad, w YAML) */
+    if (!card || !card.cfg) return card; try { await this._hass.callWS({type: 'aurora_one/config/set', dashboard: this._awDash().toLowerCase(), cfg: card.cfg, opts: aoCfgOpts(card), src: 'wizard'}); return {type: card.type}; } catch (e) { console.warn('aurora-one: zapis ustawien w integracji nie powiodl sie - zostaja w YAML', e); return card; } },
   async _awSaveDash(card) {   /* zapis karty w dashboardzie: widok glowny + /wygaszacz (pozostale widoki bez zmian) */
     const url = this._awUrl(); let conf = {}; try { conf = await this._hass.callWS({type: 'lovelace/config', url_path: url}); } catch (e) { conf = {}; }
     conf = JSON.parse(JSON.stringify(conf || {})); const V = Array.isArray(conf.views) ? conf.views : [], hasOne = (v) => JSON.stringify(v).indexOf('custom:aurora-one-card') >= 0;
@@ -41,7 +52,7 @@ Object.assign(AuroraOneCard.prototype, {
     try { const card = Object.assign({type: 'custom:aurora-one-card'}, this._config || {}, {setup: 'free', empty: true, cfg: Object.assign({}, (this._config || {}).cfg || {}, {rooms: []})}); delete card.mode;
       { const H = this._hass.states, c0 = card.cfg, o0 = Object.assign({}, c0.out || {}); if (!o0.weather || !H[o0.weather]) { const fw = Object.keys(H).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(H[e].state)); if (fw) { o0.weather = fw; c0.out = o0; } } if (!c0.warn) { const wr = Object.keys(H).find((e) => Array.isArray((H[e].attributes || {}).warnings)); if (wr) c0.warn = wr; } }   /* tryb swobodny: pierwsza dzialajaca encja pogody i czujnik ostrzezen */
       const v = Object.assign({}, this._lyOv || {}, {v: 2, studio: {tiles: {}, tablet: {cols: 48, rows: 32, pos: {}}, desktop: {cols: 48, rows: 32, pos: {}}, phone: {cols: 8, rh: 16, pos: {}}}});
-      await this._hass.callWS({type: 'frontend/set_system_data', key: 'aurora_layout:' + (this._awTgt || (location.pathname.split('/')[1]) || 'default'), value: v}); this._lyOv = v; const pth = await this._awSaveDash(card); this._pToast('Pusta siatka gotowa – otwieram edytor'); setTimeout(() => { location.replace('/' + this._awDash() + '/' + pth + '?aoedit=1'); }, 600);
+      await this._hass.callWS({type: 'frontend/set_system_data', key: 'aurora_layout:' + (this._awTgt || (location.pathname.split('/')[1]) || 'default'), value: v}); this._lyOv = v; const pth = await this._awSaveDash(await this._awCfgPut(card)); this._pToast('Pusta siatka gotowa – otwieram edytor'); setTimeout(() => { location.replace('/' + this._awDash() + '/' + pth + '?aoedit=1'); }, 600);
     } catch (e) { this._pToast('Nie udało się zapisać: ' + ((e && e.message) || e)); } },
   _awInv() {   /* obszary z encjami (rejestry HA w przegladarce) */
     const H = this._hass, st = H.states, A = H.areas || {}, D = H.devices || {}, ER = H.entities || {}, areas = {}; const free = [];
@@ -59,7 +70,7 @@ Object.assign(AuroraOneCard.prototype, {
   _awPropose(ids) {   /* pokoje z wybranych obszarow + wspolne encje */
     const inv = this._awInv(), G = this._awCat(inv), used = new Set(), sel = inv.areas.filter((a) => ids.indexOf(a.id) >= 0 && !a.out);
     const rooms = sel.map((a, i) => { const E = a.entities, pick = (f) => (E.find(f) || {}).id || ''; let rid = awSlug(a.name).slice(0, 20), k = 2; while (used.has(rid)) rid = awSlug(a.name).slice(0, 18) + '_' + (k++); used.add(rid);
-      const devs = E.filter((e) => /^(light|switch|fan|cover)$/.test(e.domain) && !AW_JUNK.test(e.id + ' ' + e.name)).sort((x, y) => ['light', 'switch', 'fan', 'cover'].indexOf(x.domain) - ['light', 'switch', 'fan', 'cover'].indexOf(y.domain)), seen = new Set();
+      const devs = E.filter((e) => /^(light|switch|fan|cover)$/.test(e.domain) && !aoSetSw(this._hass, e.id) && !AW_JUNK.test(e.id + ' ' + e.name)).sort((x, y) => ['light', 'switch', 'fan', 'cover'].indexOf(x.domain) - ['light', 'switch', 'fan', 'cover'].indexOf(y.domain)), seen = new Set();
       return {id: rid, area: a.id, name: a.name.slice(0, 24), icon: a.icon || (AW_ICONS.find((x) => x[0].test(a.name)) || [0, 'mdi:home-outline'])[1], c: AW_PAL[i % AW_PAL.length],
         t: pick((e) => e.domain === 'sensor' && e.dc === 'temperature'), h: pick((e) => e.domain === 'sensor' && e.dc === 'humidity'), lux: pick((e) => e.domain === 'sensor' && e.dc === 'illuminance'), occ: pick((e) => e.domain === 'binary_sensor' && /motion|occupancy|presence/.test(e.dc)), climate: pick((e) => e.domain === 'climate'),
         dev: devs.map((e) => [e.id, awShort(e.name, a.name), AW_DEVIC[e.domain] || 'mdi:power']).filter((d) => { const kk = d[1].toLowerCase().replace(/\W+/g, ''); if (seen.has(kk)) return false; seen.add(kk); return true; }).slice(0, 24),
@@ -91,7 +102,7 @@ Object.assign(AuroraOneCard.prototype, {
   _awAct(x) { const W = this._aw; if (!W) return;
     if (x === 'close') { this._awClose(); return; }
     if (x === 'prev') { if (W.step > 0) { W.step--; this._awDraw(); } return; }
-    if (x === 'next') { if (W.step === 0) { if (!W.areas.length) { W.R.getElementById('wst').textContent = 'Wybierz co najmniej jeden obszar'; return; } const keep = W.P && JSON.stringify(W.P.ids) === JSON.stringify(W.areas); if (!keep) { const pr = this._awPropose(W.areas); W.P = {ids: W.areas.slice(), cfg: pr.cfg, G: pr.G}; W.room = 0; } }
+    if (x === 'next') { if (W.step === 0) { if (!W.areas.length) { W.R.getElementById('wst').textContent = 'Wybierz co najmniej jeden obszar'; return; } const keep = W.P && JSON.stringify(W.P.ids) === JSON.stringify(W.areas); if (!keep) { const pr = this._awPropose(W.areas); W.P = {ids: W.areas.slice(), cfg: pr.cfg, G: pr.G, orig: JSON.parse(JSON.stringify(pr.cfg.rooms))}; W.room = 0; } }
       if (W.step === 4) { this._awCreate(); return; } W.step++; this._awDraw(); } },
   _awDraw() {   /* krok kreatora */
     const W = this._aw, R = W.R, box = R.getElementById('wz'), STEPS = ['1 · Start', '2 · Pokoje', '3 · Dom', '4 · Moduły', '5 · Podsumowanie'], fn = (e) => String(((this._hass.states[e] || {}).attributes || {}).friendly_name || e);
@@ -140,8 +151,10 @@ Object.assign(AuroraOneCard.prototype, {
     } },
   async _awCreate() {   /* zapis konfiguracji i przejscie do dashboardu */
     const W = this._aw; if (!W || W.busy) return; W.busy = 1; const st = W.R.getElementById('wst'); st.textContent = 'Zapisuję…';
-    try { const C = JSON.parse(JSON.stringify(W.P.cfg)); if (!W.mods.vac) C.vacuums = []; if (!W.mods.cov) C.covers = []; if (!W.mods.cli) C.rooms.forEach((r) => { r.climate = ''; });
-      const card = {type: 'custom:aurora-one-card', empty: true, motif: W.motif, cfg: this._awDerive(C)}, pth = await this._awSaveDash(card);
+    try { const C = JSON.parse(JSON.stringify(W.P.cfg)); if (!W.mods.vac) C.vacuums = []; if (!W.mods.cov) C.covers = []; if (!W.mods.cli) C.rooms.forEach((r) => { r.climate = '-'; });   /* '-' = celowo brak (bez uzupelniania z obszaru) */
+      const D = this._awDerive(C), O = {}; (W.P.orig || []).forEach((r) => { O[r.id] = r; });
+      D.rooms.forEach((r) => { const o = O[r.id]; if (!r.area || !o) return; ['t', 'h', 'lux', 'occ', 'climate', 'door', 'leak'].forEach((k) => { if ((r[k] || '') === (o[k] || '')) delete r[k]; }); ['dev', 'mp'].forEach((k) => { if (JSON.stringify(r[k] || []) === JSON.stringify(o[k] || [])) delete r[k]; }); });   /* 2.0: niezmienione w kreatorze = na biezaco z obszaru */
+      const card = {type: 'custom:aurora-one-card', empty: true, motif: W.motif, cfg: D}, pth = await this._awSaveDash(await this._awCfgPut(card));
       try { localStorage.setItem('aone_motif', W.motif); } catch (e) { /* ignore */ } st.textContent = 'Gotowe'; setTimeout(() => { this._awClose(true); location.replace('/' + this._awDash() + '/' + pth); }, 500);
     } catch (e) { W.busy = 0; st.textContent = 'Błąd zapisu: ' + ((e && e.message) || e); } },
 });

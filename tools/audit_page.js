@@ -3,7 +3,7 @@
    i sprawdza: elementy wychodzace poza kafelek, twardo uciety tekst (bez wielokropka) oraz nakladajace sie elementy. */
 (function (W, DEV, LIST, REPORT) {
   const fd = (r, t) => { const x = r.querySelector(t); if (x) return x; for (const e of r.querySelectorAll('*')) { if (e.shadowRoot) { const y = fd(e.shadowRoot, t); if (y) return y; } } return null; };
-  const c = fd(W.document, 'aurora-one-card'); if (!c) { REPORT(['BRAK KARTY']); return; }
+  const c = fd(W.document, 'aurora-one-card-dev') || fd(W.document, 'aurora-one-card');   /* -dev: wersja testowa (AO_DEV=1) */ if (!c) { REPORT(['BRAK KARTY']); return; }
   const ph = DEV === 'phone', cols = ph ? 8 : 48, out = [];
   const vis = (el) => { const cs = getComputedStyle(el); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .05) return false; const b = el.getBoundingClientRect(); return b.width > 1 && b.height > 1; };
   const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 0);

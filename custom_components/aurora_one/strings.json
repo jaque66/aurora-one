@@ -9,5 +9,55 @@
     "abort": {
       "single_instance_allowed": "Aurora One is already set up."
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Dashboard settings",
+        "description": "Choose an Aurora One dashboard (path · rooms · settings version).",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "dash": {
+        "title": "/{dashboard}",
+        "description": "Rooms: {rooms}, settings version: {rev}. You can also change settings in the dashboard itself: Settings → Home settings.",
+        "menu_options": {
+          "edit": "Edit settings (YAML)",
+          "restore": "Restore a backup",
+          "delete": "Remove settings from the integration"
+        }
+      },
+      "edit": {
+        "title": "Edit – /{dashboard}",
+        "description": "The whole home configuration (rooms, sensors, washer, alarm…) and card options. The previous version is kept as a backup.",
+        "data": {
+          "cfg": "Home settings",
+          "opts": "Card options"
+        }
+      },
+      "restore": {
+        "title": "Restore a backup – /{dashboard}",
+        "description": "Current settings are backed up too, so a restore can be undone.",
+        "data": {
+          "backup": "Backup"
+        }
+      },
+      "delete": {
+        "title": "Remove settings – /{dashboard}",
+        "description": "Settings are removed from the integration (backups stay). The next time an administrator opens the dashboard they are moved again from the card YAML if present; otherwise the wizard starts.",
+        "data": {
+          "confirm": "Yes, remove"
+        }
+      }
+    },
+    "abort": {
+      "no_dashboards": "No dashboard has settings in the integration yet. Open an Aurora One dashboard as an administrator – YAML settings are moved automatically.",
+      "no_backups": "No backups for this dashboard.",
+      "not_loaded": "The integration is not loaded – restart Home Assistant."
+    },
+    "error": {
+      "invalid": "Invalid settings – expected an object (dictionary) with a “rooms” list."
+    }
   }
 }

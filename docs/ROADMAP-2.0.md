@@ -57,12 +57,16 @@ Cel: koniec ręcznych poprawek trybu jasnego.
 
 Warunek zakończenia: audyt kontrastu przechodzi w każdym motywie i trybie.
 
+Stan: wykonany. Tokeny w `src/theme.js` (motywy, akcenty Studio, zestawy Pulse, Material You, własny motyw); audyt `tools/contrast.mjs` – 480 par, 0 poniżej progu; tryb jasny Studio i Material You sprawdzony na tablecie (`tools/light_audit.py`). Decyzja: Pulse, Zima i Święta zostają motywami ciemnymi (bez trybu jasnego); własny motyw w wersji prostej (baza + akcent, tło, kafelek).
+
 ## Etap 5 – zdrowie systemu (beta.11–12)
 
 Cel: jedno miejsce z informacją, co w domu wymaga uwagi.
 
 - Porządki rozwinięte w „Zdrowie systemu”: niedziałające encje, baterie poniżej progu, urządzenia offline dłużej niż X godzin, integracje z błędem, aktualizacje, wiek ostatniej kopii zapasowej, miejsce na dysku, naprawy HA.
 - Liczba problemów w dzwonku nagłówka i na ekranie głównym; akcje (usuń / wyłącz, kopia teraz, przejście do aktualizacji i integracji).
+
+Stan: wykonany. `src/health.js` (zakładka Przegląd w widoku Zdrowie systemu, sprawy kategorii SYSTEM w powiadomieniach); test `cfg.mjs` nr 18; sprawdzone na danych z prawdziwej instalacji (zrzut WebSocket). Progi: `batLow` (domyślnie 20%), `offH` (domyślnie 24 godz.), kategoria wyłączana przez `checks.system`.
 
 ## Etap 6 – jeden edytor (beta.13–14)
 
@@ -73,6 +77,8 @@ Cel: ta sama obsługa wszędzie.
 - Opcje kafelków opisane schematem (panel, wartości domyślne, tłumaczenia, walidacja z jednej definicji).
 
 Warunek zakończenia: każdy kafelek da się w pełni ustawić bez YAML na telefonie, tablecie i komputerze.
+
+Stan (w toku): jeden silnik edycji (`_stEd`) dla ekranu głównego, widoków, szablonu pokoju, pokoi i wygaszacza – dawne edytory usunięte; na miejscu domyślnie na ekranach dotykowych (tablet: panel z prawej), ramka na komputerze, przełącznik w nagłówku; schemat opcji `src/tiles.js` (wszystkie kafelki: pola, listy, bloki edytora; w `_aoePanel` nie ma już gałęzi na typ kafelka), audyt `tools/optaudit.py` (opcje czytane przez kafelek, a nieustawiane w panelu).
 
 ## Etap 7 – jakość i wydanie (rc.1 → 2.0.0)
 
@@ -98,11 +104,11 @@ Warunek zakończenia: każdy kafelek da się w pełni ustawić bez YAML na telef
 
 ## Postęp
 
-- [ ] Etap 0 – przygotowanie
-- [ ] Etap 1 – fundament karty
-- [ ] Etap 2 – konfiguracja w integracji
-- [ ] Etap 3 – start bez konfiguracji
-- [ ] Etap 4 – silnik motywów
-- [ ] Etap 5 – zdrowie systemu
-- [ ] Etap 6 – jeden edytor
-- [ ] Etap 7 – wydanie 2.0
+- [x] Etap 0 – przygotowanie (2026-12-20: gałąź v2, `tools/codemap.py`, `tools/perf.py` + punkt wyjścia, test dymny z widokami i oknami, `tools/visdiff.py` + wzorzec galerii; opis w `docs/v2/README.md`)
+- [x] Etap 1 – fundament karty (2026-12-21: lekkie ikony, kafelki bez container queries, pomijanie zbędnych przerysowań, porządki w stylach; ekran główny −30…37%, widoki bez zmian, wygląd identyczny; podział na moduły odłożony – zysk ~20 ms; wyniki w `docs/v2/PERF-BASELINE.md`)
+- [x] Etap 2 – konfiguracja w integracji (2026-12-21: magazyn i API WebSocket, przeniesienie z YAML, Ustawienia domu w karcie, Wyczyść YAML, Konfiguruj w integracji, kopie i eksport/import całej konfiguracji w panelu; testy na żywo OK)
+- [x] Etap 3 – start bez konfiguracji (2026-12-21: pokoje z obszarów na bieżąco, piętra, „Gotowe od razu”, dashboard z obszarów dla użytkownika bez uprawnień, kreator zapisuje tylko zmiany, Panel pokoju domyślnie; test na żywo na nowym dashboardzie – 9 pokoi z obszarów)
+- [x] Etap 4 – silnik motywów (2026-12-21: tabela tokenów, tryb jasny bez przekolorowania w locie, akcenty Studio, motyw Własny z kontrolą kontrastu)
+- [x] Etap 5 – zdrowie systemu (2026-12-21: zakładka Przegląd – kopie, naprawy, integracje, aktualizacje, dysk, baterie, urządzenia offline; uwagi na ekranie głównym)
+- [x] Etap 6 – jeden edytor (2026-12-21: jeden silnik, edycja na miejscu na dotyku, schemat opcji wszystkich kafelków `src/tiles.js`, 0 opcji tylko w YAML)
+- [ ] Etap 7 – wydanie 2.0 (w toku: rc.1 wydane 2026-12-22; zrobione: tłumaczenie – `tools/i18ncheck.py` i `AO_LANG=en node smoke.mjs`, migracja – docs/MIGRACJA-2.0.md, galeria angielska, test na żywo; dalej: testy rc, 2.0.0)

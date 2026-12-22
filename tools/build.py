@@ -28,7 +28,7 @@ FORBIDDEN = [x.strip() for x in open(_FL, encoding='utf-8').read().splitlines() 
 
 
 def build(ver):
-    s = ''.join(open(os.path.join(ROOT, 'src', f), encoding='utf-8').read() + '\n' for f in ('i18n.js', 'i18n-en-1.js', 'i18n-en-2.js', 'aurora-one.js', 'editor.js', 'wizard.js', 'panel.js'))   # jezyk (slownik EN) + karta + edytor + kreator + panel integracji
+    s = ''.join(open(os.path.join(ROOT, 'src', f), encoding='utf-8').read() + '\n' for f in ('i18n.js', 'i18n-en-1.js', 'i18n-en-2.js', 'theme.js', 'aurora-one.js', 'tiles.js', 'editor.js', 'wizard.js', 'rooms.js', 'home.js', 'health.js', 'panel.js'))   # jezyk (slownik EN) + karta + edytor + kreator + panel integracji
     bad = [p for p in FORBIDDEN if re.search(p, s)]
     if bad:
         raise SystemExit('dane prywatne w zrodle: ' + ', '.join(bad))
@@ -88,6 +88,13 @@ if __name__ == '__main__':
         raise SystemExit(__doc__)
     ver = sys.argv[1]
     build(ver)
+    try:
+        br = subprocess.run(['git', 'rev-parse', '--abbrev-ref', 'HEAD'], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except Exception:
+        br = ''
+    if br == 'v2' and '--install' not in sys.argv and '--no-ha' not in sys.argv:   # galaz 2.0: bez instalacji w HA (chyba ze --install)
+        print('gałąź v2: zbudowano bez instalacji w Home Assistancie (wgranie: --install)')
+        sys.argv.append('--no-ha')
     if '--no-ha' not in sys.argv:
         os.makedirs(os.path.dirname(WWW), exist_ok=True)
         shutil.copyfile(DIST, WWW)

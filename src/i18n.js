@@ -36,8 +36,8 @@ function aoTr(t) {   /* tlumaczenie jednego napisu (z zachowaniem odstepow na br
       if (!AO_RX) AO_RX = Object.keys(AO_EN).filter((k) => k.indexOf('#') >= 0 && k.replace(/[#\s]/g, '').length > 1).map((k) => [new RegExp('^' + k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/#/g, '(.+?)') + '$'), AO_EN[k]]).sort((a, b) => b[0].source.length - a[0].source.length);
       let hit = false;
       for (const [rx, en] of AO_RX) { const m = core.match(rx); if (!m) continue; if (m.slice(1).some((g) => g && AO_EN[g.trim()] === undefined && g.trim().split(/\s+/).length >= 3 && /\b(i|w|z|na|do|nie|się|oraz|lub|dla|przez|jest|encje|wykryto|pokoi|z)\b|[ąćęńóśźż][a-z]/.test(g))) continue;   /* wstawka nie moze byc polskim zdaniem */ let i = 1; r = en.replace(/#/g, () => { const g = m[i++]; if (g === undefined) return ''; const gt = g.trim(); return AO_EN[gt] !== undefined ? AO_EN[gt] : aoWords(g); }); hit = true; break; }
-      if (!hit && /\s[·•|–]\s|\s•$/.test(core)) { const parts = core.split(/(\s[·•|–]\s|\s•$)/), tr = parts.map((x, i) => (i % 2 ? x : (AO_EN[x.trim()] !== undefined ? AO_EN[x.trim()] : (AO_PLRX.test(x) ? aoTr(x) : aoWords(x))))), j = tr.join(''); if (j !== core && !/[ąćęłńóśźż]/.test(j)) { r = j; hit = true; } }   /* napisy skladane z czesci 'a · b' */
-      if (!hit) { const w = aoWords(core); if (w !== core && !AO_PLRX.test(w) && !/[ąćęłńóśźż]/.test(w)) r = w; else if (AO_PLRX.test(core)) AO_MISS.add(core); }   /* slowa (daty) tylko gdy caly napis da sie przetlumaczyc */
+      if (!hit && /\s[·•|–]\s|\s•$/.test(core)) { const parts = core.split(/(\s[·•|–]\s|\s•$)/), tr = parts.map((x, i) => (i % 2 ? x : (AO_EN[x.trim()] !== undefined ? AO_EN[x.trim()] : aoTr(x)))), j = tr.join(''); if (j !== core && !/[ąćęłńóśźż]/.test(j)) { r = j; hit = true; } }   /* napisy skladane z czesci 'a · b' */
+      if (!hit) { const w = aoWords(core); if (w !== core && !AO_PLRX.test(w) && !/[ąćęłńóśźż]/.test(w)) r = w; else if (AO_PLRX.test(core) && !AO_ENV().has(core)) AO_MISS.add(core); }   /* slowa (daty) tylko gdy caly napis da sie przetlumaczyc */
     }
   }
   const out = r === core ? t : t.slice(0, t.length - t.trimStart().length) + r + t.slice(t.trimEnd().length);
@@ -56,4 +56,5 @@ function aoObs(sr) {   /* obserwator: wszystko, co trafia do tego drzewa, jest t
   const mo = new MutationObserver((ms) => { if (AO_LNG !== 'en') return; for (const m of ms) { if (m.type === 'childList') m.addedNodes.forEach((n) => { if (n.nodeType === 3 || n.nodeType === 1) aoTrDom(n); }); else if (m.type === 'characterData') { const v = m.target.nodeValue, t = aoTr(v); if (t !== v) m.target.nodeValue = t; } else if (m.type === 'attributes') { const el = m.target, v = el.getAttribute(m.attributeName); if (v) { const t = aoTr(v); if (t !== v) el.setAttribute(m.attributeName, t); } } } });
   mo.observe(sr, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: AO_ATTR}); aoTrDom(sr);
 }
+let AO_ENV0 = null; const AO_ENV = () => AO_ENV0 || (AO_ENV0 = new Set(Object.values(AO_EN)));
 window.__aoMiss = AO_MISS;
