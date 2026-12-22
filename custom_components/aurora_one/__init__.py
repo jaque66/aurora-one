@@ -16,6 +16,7 @@ from homeassistant.loader import async_get_integration
 from .const import DOMAIN, LOADER, PANEL_ELEMENT, PANEL_URL, URL_BASE
 from .config import async_setup_config
 from .schedule import async_setup_schedules
+from .bg import async_setup_bg
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -42,6 +43,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     )
     await async_setup_config(hass)   # konfiguracja dashboardow (2.0) + API WebSocket
     await async_setup_schedules(hass)   # harmonogram blokad urzadzen (np. TV)
+    await async_setup_bg(hass)   # obrazy tla (2.1)
     return True
 
 

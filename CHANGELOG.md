@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 2.1.0 – w przygotowaniu
+
+- **Tło z grafiką** (Ustawienia → Wygląd → Tło, we wszystkich motywach): pięć gotowych grafik (Zorza, Góry nocą, Zimowy las, Świt, Ocean) albo własny obraz – wgrany z telefonu lub komputera albo wybrany z Multimediów Home Assistanta. Obraz jest zmniejszany w przeglądarce (najdłuższy bok 1920 px, WebP) i zapisywany w integracji Aurora One. Suwaki: przyciemnienie (w trybie jasnym rozjaśnienie), rozmycie i krycie kafelków; kadrowanie: wypełnij ekran lub cały obraz, góra / środek / dół. Ustawienia są wspólne dla wszystkich urządzeń z danym dashboardem (zapis – administrator); na każdym urządzeniu tło można wyłączyć. Kafelki nad obrazem są półprzezroczyste (baner i kafelki z własnym kolorem bez zmian); w trybie oszczędnym prawie pełne i bez efektu szkła. Obraz jest statyczną warstwą – nie obciąża przewijania. Wgrywanie obrazów wymaga ponownego uruchomienia Home Assistanta po aktualizacji (gotowe grafiki działają od razu).
+
 ## 2.0.0-rc.1 (2026-12-22) – wydanie testowe
 
 Kandydat do wersji 2.0: ustawienia przeniesione do integracji, edycja bez YAML, start z obszarów Home Assistanta, motyw Własny i Zdrowie systemu. Przejście z 1.x odbywa się samo; szczegóły i powrót do 1.x: [docs/MIGRACJA-2.0.md](docs/MIGRACJA-2.0.md).
