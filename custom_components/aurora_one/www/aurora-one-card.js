@@ -1,4 +1,4 @@
-/* Aurora One 2.1.0-dev.1 */
+/* Aurora One 2.1.0-dev.2 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -7166,6 +7166,7 @@ const AO_BG_CSS = `#root.aobg { isolation: isolate; }
 #root.sto.aobg.aobg.aobg.aobg.aobg #bento, #root.sto.aobg.aobg.aobg.aobg.aobg #vw { background: transparent !important; }
 #root.aobg { --aobg-c: var(--s-card); }
 #root.sto.aobg #bento, #root.sto.aobg #vw { --s-card: color-mix(in srgb, var(--aobg-c) var(--aobg-op, 86%), transparent); }
+#root.sto.aobg .vtmenu, #root.sto.aobg .so-pop { --s-card: var(--aobg-c); }   /* menu naglowka i okienka: pelny kolor (krycie dotyczy tylko kafelkow) */
 #root.sto.aobg:not(.lite) .so-k, #root.sto.aobg:not(.lite) #vw .vc { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
 .aobg-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .aobg-g > div { position: relative; }
