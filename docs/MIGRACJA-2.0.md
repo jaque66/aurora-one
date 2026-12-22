@@ -11,7 +11,7 @@ Aktualizacja z 1.x nie wymaga żadnych ręcznych kroków. Ta strona opisuje, co 
 
 ## Aktualizacja
 
-1. HACS → **Aurora One** → pobierz wersję 2.0.
+1. Marketplace (Katalog społeczności; na starszych HA – HACS) → **Aurora One** → zainstaluj wersję 2.0.
 2. **Uruchom ponownie Home Assistanta** – 2.0 zmienia integrację (nowe przechowywanie ustawień).
 3. Otwórz dashboard Aurora One na koncie **administratora**.
 
@@ -42,7 +42,7 @@ Nie czyść YAML, jeśli chcesz zachować możliwość łatwego powrotu do 1.x (
 ## Powrót do 1.x
 
 1. Jeśli używasz motywu **Własny**, przełącz motyw na Studio, Pulse lub Material You (1.x go nie zna).
-2. HACS → **Aurora One** → **⋮ → Pobierz ponownie** → wybierz najnowszą wersję 1.x.
+2. Marketplace → **Aurora One** → **⋮ → Zainstaluj inną wersję** → wybierz najnowszą wersję 1.x (w HACS: **⋮ → Pobierz ponownie**).
 3. Uruchom ponownie Home Assistanta.
 
 Wersja 1.x czyta ustawienia domu z YAML karty, czyli w stanie z chwili przeniesienia do 2.0. Zmiany ustawień domu zrobione w 2.0 nie trafią do 1.x – w razie potrzeby skopiuj je z **Konfiguruj** w integracji do YAML karty.

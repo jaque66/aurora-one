@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hacs.xyz/docs/faq/custom_repositories"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/badge/Marketplace-niestandardowe_repozytorium-41BDF5.svg?style=for-the-badge" alt="Marketplace – niestandardowe repozytorium">
   <a href="https://github.com/jaque66/aurora-one/releases"><img src="https://img.shields.io/github/v/release/jaque66/aurora-one?style=for-the-badge&color=7aa8ff" alt="Wydanie"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2024.7%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.7+">
   <a href="https://github.com/jaque66/aurora-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/jaque66/aurora-one/validate.yml?style=for-the-badge&label=walidacja" alt="Walidacja"></a>
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=jaque66&repository=aurora-one&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Otwórz w HACS"></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=jaque66&repository=aurora-one&category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Otwórz w Marketplace"></a>
   <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=aurora_one"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Dodaj integrację"></a>
 </p>
 
@@ -59,10 +59,12 @@
 
 ## 📦 Instalacja
 
-### HACS (zalecane)
+### Marketplace (zalecane)
 
-1. Kliknij przycisk **Otwórz w HACS** powyżej – albo w HACS: **⋮ → Niestandardowe repozytoria**, wpisz `https://github.com/jaque66/aurora-one`, typ **Integracja**, **Dodaj**.
-2. Wyszukaj **Aurora One** i kliknij **Pobierz**.
+Marketplace (w polskim interfejsie **Katalog społeczności**) jest wbudowany w Home Assistanta i zastąpił HACS.
+
+1. Kliknij przycisk **Otwórz w Marketplace** powyżej – albo w Marketplace: zakładka **Dodaj z linku**, wpisz `https://github.com/jaque66/aurora-one`, typ **Integracja**, **Dodaj** (dodanie repozytorium wymaga połączenia z GitHubem – Marketplace o nie poprosi).
+2. Otwórz **Aurora One** i kliknij **Zainstaluj**.
 3. **Zrestartuj Home Assistanta.**
 4. **Ustawienia → Urządzenia i usługi → Dodaj integrację → Aurora One** (albo przycisk **Dodaj integrację** powyżej).
 
@@ -70,6 +72,8 @@
 
 1. Pobierz najnowsze [wydanie](https://github.com/jaque66/aurora-one/releases) i skopiuj katalog `custom_components/aurora_one` do katalogu konfiguracji HA (`config/custom_components/aurora_one`).
 2. Zrestartuj Home Assistanta i dodaj integrację **Aurora One** jak wyżej.
+
+Starsze wersje Home Assistanta bez Marketplace: przez HACS (**⋮ → Niestandardowe repozytoria**, te same dane, potem **Pobierz**).
 
 > Karta ładuje się przez integrację – **nie dodawaj** zasobu Lovelace ręcznie.
 
@@ -120,9 +124,9 @@ Kreator tworzy widok `/wygaszacz` (adres: `/<dashboard>/wygaszacz`). Ustaw go ja
 
 ## 🔄 Aktualizacja
 
-HACS pokaże nową wersję – pobierz ją i odśwież stronę dashboardu (restart HA jest potrzebny tylko wtedy, gdy zmienia się sama integracja; HACS o tym poinformuje). Wersja jest widoczna w edytorze i w panelu Aurora One.
+Marketplace pokaże nową wersję (także w **Ustawienia → Aktualizacje**) – zainstaluj ją i odśwież stronę dashboardu (restart HA jest potrzebny tylko wtedy, gdy zmienia się sama integracja; Home Assistant o tym poinformuje). Wersja jest widoczna w edytorze i w panelu Aurora One.
 
-**Wersje testowe (beta)** – większe zmiany najpierw trafiają do wydań testowych (np. `1.0.4-beta.1`). Żeby je dostawać: HACS → **Aurora One** → **⋮ → Pobierz ponownie** → włącz **Pokaż wersje beta** i wybierz wersję. Powrót do wersji stabilnej – tak samo, wybierając najnowszą wersję bez „beta”.
+**Wersje testowe (beta)** – większe zmiany najpierw trafiają do wydań testowych (np. `1.0.4-beta.1`). Żeby je dostawać: Marketplace → **Aurora One** → **⋮ → Uwzględnij wersje testowe**. Powrót do wersji stabilnej: **⋮ → Pomiń wersje testowe**, a potem **⋮ → Zainstaluj inną wersję** i najnowsza wersja bez „beta” / „rc”.
 
 **Z 1.x na 2.0** – ustawienia same przechodzą do integracji (YAML zostaje jako kopia). Co się zmienia i jak wrócić: [docs/MIGRACJA-2.0.md](docs/MIGRACJA-2.0.md).
 

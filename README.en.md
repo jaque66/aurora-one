@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://hacs.xyz/docs/faq/custom_repositories"><img src="https://img.shields.io/badge/HACS-Custom-41BDF5.svg?style=for-the-badge" alt="HACS Custom"></a>
+  <img src="https://img.shields.io/badge/Marketplace-custom_repository-41BDF5.svg?style=for-the-badge" alt="Marketplace – custom repository">
   <a href="https://github.com/jaque66/aurora-one/releases"><img src="https://img.shields.io/github/v/release/jaque66/aurora-one?style=for-the-badge&color=7aa8ff" alt="Release"></a>
   <img src="https://img.shields.io/badge/Home%20Assistant-2024.7%2B-18BCF2?style=for-the-badge&logo=homeassistant&logoColor=white" alt="Home Assistant 2024.7+">
   <a href="https://github.com/jaque66/aurora-one/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/jaque66/aurora-one/validate.yml?style=for-the-badge&label=validation" alt="Validation"></a>
@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=jaque66&repository=aurora-one&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Open in HACS"></a>
+  <a href="https://my.home-assistant.io/redirect/marketplace_repository/?owner=jaque66&repository=aurora-one&category=integration"><img src="https://my.home-assistant.io/badges/marketplace_repository.svg" alt="Open in Marketplace"></a>
   <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=aurora_one"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Add integration"></a>
 </p>
 
@@ -59,10 +59,12 @@ The interface is available in **English and Polish** – it follows the language
 
 ## 📦 Installation
 
-### HACS (recommended)
+### Marketplace (recommended)
 
-1. Click **Open in HACS** above – or in HACS: **⋮ → Custom repositories**, enter `https://github.com/jaque66/aurora-one`, type **Integration**, **Add**.
-2. Search for **Aurora One** and click **Download**.
+The Marketplace is built into Home Assistant and replaced HACS.
+
+1. Click **Open in Marketplace** above – or in the Marketplace: **Add from link** tab, enter `https://github.com/jaque66/aurora-one`, type **Integration**, **Add** (adding a repository needs a GitHub connection – the Marketplace asks for it).
+2. Open **Aurora One** and click **Install**.
 3. **Restart Home Assistant.**
 4. **Settings → Devices & services → Add integration → Aurora One** (or the **Add integration** button above).
 
@@ -70,6 +72,8 @@ The interface is available in **English and Polish** – it follows the language
 
 1. Download the latest [release](https://github.com/jaque66/aurora-one/releases) and copy `custom_components/aurora_one` into your HA config folder (`config/custom_components/aurora_one`).
 2. Restart Home Assistant and add the **Aurora One** integration as above.
+
+Older Home Assistant versions without the Marketplace: use HACS (**⋮ → Custom repositories**, same details, then **Download**).
 
 > The card is loaded by the integration – **do not** add a Lovelace resource manually.
 
@@ -121,9 +125,9 @@ The wizard creates a `/wygaszacz` view (URL: `/<dashboard>/wygaszacz`). Set it a
 
 ## 🔄 Updating
 
-HACS shows the new version – download it and refresh the dashboard page (an HA restart is only needed when the integration itself changes; HACS tells you). The version is shown in the editor and in the Aurora One panel.
+The Marketplace shows the new version (also in **Settings → Updates**) – install it and refresh the dashboard page (an HA restart is only needed when the integration itself changes; Home Assistant tells you). The version is shown in the editor and in the Aurora One panel.
 
-**Test versions (beta)** – bigger changes first go to test releases (e.g. `1.0.4-beta.1`). To get them: HACS → **Aurora One** → **⋮ → Redownload** → enable **Show beta versions** and pick the version. To go back to the stable version, do the same and pick the newest version without “beta”.
+**Test versions (beta)** – bigger changes first go to test releases (e.g. `1.0.4-beta.1`). To get them: Marketplace → **Aurora One** → **⋮ → Include pre-releases**. To go back to the stable version: **⋮ → Exclude pre-releases**, then **⋮ → Install another version** and pick the newest version without “beta” / “rc”.
 
 **From 1.x to 2.0** – settings move into the integration automatically (the YAML stays as a copy). What changes and how to go back: [docs/MIGRATION-2.0.md](docs/MIGRATION-2.0.md).
 

@@ -11,7 +11,7 @@ Updating from 1.x needs no manual steps. This page describes what changes in 2.0
 
 ## Updating
 
-1. HACS → **Aurora One** → download version 2.0.
+1. Marketplace (on older HA – HACS) → **Aurora One** → install version 2.0.
 2. **Restart Home Assistant** – 2.0 changes the integration (new settings storage).
 3. Open the Aurora One dashboard with an **administrator** account.
 
@@ -42,7 +42,7 @@ Do not clear the YAML if you want to keep an easy way back to 1.x (see below).
 ## Going back to 1.x
 
 1. If you use the **Custom** theme, switch to Studio, Pulse or Material You (1.x does not know it).
-2. HACS → **Aurora One** → **⋮ → Redownload** → choose the latest 1.x version.
+2. Marketplace → **Aurora One** → **⋮ → Install another version** → choose the latest 1.x version (in HACS: **⋮ → Redownload**).
 3. Restart Home Assistant.
 
 Version 1.x reads the home settings from the card YAML, i.e. as they were when they were moved to 2.0. Home settings changed in 2.0 do not reach 1.x – if needed, copy them from **Configure** in the integration into the card YAML.
