@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 2.0.0-beta.1 – w przygotowaniu (gałąź 2.0)
 
+- Menu w nagłówku widoku (nazwa widoku → Ekran główny, Pomieszczenia, Widoki) w motywach Pulse, Zima i Święta ma pełne, nieprzezroczyste tło – wcześniej prześwitywała przez nie treść widoku i menu było nieczytelne.
 - Widok Pogoda: podpisy parametrów (Temperatura, Odczuwalna, Wilgotność, Zachmurzenie…) na telefonie i w wąskim oknie mieszczą się w swoich kafelkach – wcześniej wychodziły poza obrys.
 - **Widok Klimat:** przy każdym pokoju przełącznik wykresu z 24 h – temperatura albo wilgotność (jak w Panelu pokoju; wybór wspólny z Panelem pokoju).
 - **Silnik motywów (początek):** kolory wszystkich motywów (Studio jasny i ciemny, Pulse z akcentami, Zima, Święta, Material You) w jednej tabeli tokenów, z której powstają style; nowe tokeny kolorów stanu (ok, uwaga, alarm, info) osobno dla trybu jasnego i ciemnego; audyt kontrastu tokenów (`tools/contrast.mjs`) – wszystkie motywy i tryby przechodzą.
