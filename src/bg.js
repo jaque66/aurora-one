@@ -1,9 +1,9 @@
 /* ===== Aurora One 2.1: tlo z grafika =====
    Obraz pod kafelkami: gotowe grafiki (SVG rysowane w kodzie - bez plikow), obraz wgrany z urzadzenia albo z Multimediow HA.
    Wgrywany obraz jest zmniejszany w przegladarce (najdluzszy bok 1920 px, WebP) i zapisywany w integracji (aurora_one/bg/*).
-   Ustawienia (opts.bg w integracji, wspolne dla wszystkich urzadzen; zapis - administrator):
+   Ustawienia na urzadzeniu (localStorage aone_bg, jak motyw; z "Moj wyglad na wszystkich urzadzeniach" - na koncie):
      {src: 'builtin:<id>' | '/aurora_one_bg/<plik>', dim: 0-80 (%), blur: 0-24 (px), op: 60-100 (% krycia kafelkow), fit: 'cover' | 'contain', pos: 'center' | 'top' | 'bottom'}
-   Na urzadzeniu mozna tlo wylaczyc (localStorage aone_bg_off). Wydajnosc: obraz i jego rozmycie sa statyczna warstwa (rysowana raz);
+   Wgrywanie i usuwanie obrazow (galeria wspolna) - administrator. Wydajnosc: obraz i jego rozmycie sa statyczna warstwa (rysowana raz);
    w trybie oszczednym kafelki bez efektu szkla (bez backdrop-filter). */
 const AO_BG_DEF = {src: '', dim: 35, blur: 0, op: 86, fit: 'cover', pos: 'center'};
 function aoBgStars(n, w, h, seed) { let s = seed, o = ''; const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; for (let i = 0; i < n; i++) o += `<circle cx="${Math.round(r() * w)}" cy="${Math.round(r() * h)}" r="${(r() * 1.6 + .4).toFixed(1)}" fill="#fff" opacity="${(r() * .6 + .25).toFixed(2)}"/>`; return o; }
@@ -34,9 +34,10 @@ const AO_BG_CSS = `#root.aobg { isolation: isolate; }
 #root.sto.aobg:not(.lite) .so-k, #root.sto.aobg:not(.lite) #vw .vc { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
 .aobg-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .aobg-g > div { position: relative; }
-.aobg-g button.aobg-t { width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; border: 2px solid transparent; background: center / cover no-repeat, var(--s-soft, rgba(127,127,127,.15)); color: inherit; font: inherit; font-size: 11px; display: flex; align-items: flex-end; justify-content: flex-start; padding: 0; overflow: hidden; cursor: pointer; }
+.aobg-g button.aobg-t { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; border: 2px solid transparent; background: center / cover no-repeat, var(--s-soft, rgba(127,127,127,.15)); color: inherit; font: inherit; font-size: 11px; display: flex; align-items: flex-end; justify-content: flex-start; padding: 0; overflow: hidden; cursor: pointer; }
 .aobg-g button.aobg-t span { width: 100%; padding: 3px 6px; background: linear-gradient(transparent, rgba(0,0,0,.55)); color: #fff; text-align: left; }
-.aobg-g button.aobg-t.on { border-color: var(--s-grn, var(--a, #6aa7ff)); }
+.aobg-g button.aobg-t.on { border-color: var(--s-grn2, var(--a, #6aa7ff)); box-shadow: 0 0 0 2px var(--s-grn2, var(--a, #6aa7ff)); }
+.aobg-g button.aobg-t.on::after { content: '✓'; position: absolute; top: 5px; left: 7px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--s-grn2, var(--a, #6aa7ff)); color: #fff; }
 .aobg-g button.aobg-t.none { align-items: center; justify-content: center; }
 .aobg-g button.aobg-t.none span { background: none; color: inherit; text-align: center; }
 .aobg-g .aobg-x { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 50%; border: 0; display: grid; place-items: center; background: rgba(0,0,0,.55); color: #fff; cursor: pointer; padding: 0; }
@@ -58,33 +59,29 @@ const AO_BG_CSS = `#root.aobg { isolation: isolate; }
 @media (max-width: 600px) { .aobg-s label { grid-template-columns: 1fr 48px; } .aobg-s label span { grid-column: 1 / -1; } }`;
 
 Object.assign(AuroraOneCard.prototype, {
-  _aBg() { const c = aoCfgCur(), B = (c && c.opts && c.opts.bg) || (this._config && this._config.bg); return aoBgNorm(B); },
-  _aBgOff() { try { return localStorage.getItem('aone_bg_off') === '1'; } catch (e) { return false; } },
+  _aBg() { let B = null; try { B = JSON.parse(localStorage.getItem('aone_bg') || 'null'); } catch (e) { B = null; } return aoBgNorm(B); },   /* tlo tego urzadzenia */
   _aBgApply(rt) {   /* warstwa tla na #root (wywolywane z _aApplyMotif) */
     if (!rt || this._aSaverC) return; const R = this.shadowRoot; if (!R.getElementById('aobgcss')) { const st = document.createElement('style'); st.id = 'aobgcss'; st.textContent = AO_BG_CSS; R.appendChild(st); }
-    const B = this._aBg(), url = this._aBgOff() ? '' : aoBgUrl(B.src); rt.classList.toggle('aobg', !!url); rt.classList.toggle('aobg-ct', !!url && B.fit === 'contain');
-    if (!url) { if (rt.querySelector('#aobg')) rt.style.removeProperty('--aobg-img'); return; }
+    const B = this._aBg(), url = aoBgUrl(B.src); rt.classList.toggle('aobg', !!url); rt.classList.toggle('aobg-ct', !!url && B.fit === 'contain');
+    if (!url) { rt.style.removeProperty('--aobg-img'); this._aBgCss = ''; return; }
     let L = rt.querySelector(':scope > #aobg'); if (!L) { L = document.createElement('div'); L.id = 'aobg'; L.innerHTML = '<i></i>'; rt.insertBefore(L, rt.firstChild); }
     const dk = this._aMotif() === 'pulse' || this._aMotif() === 'winter' || this._aMotif() === 'xmas' || this._pStoDark(), css = 'url("' + url.replace(/"/g, '%22') + '")';
     if (this._aBgCss !== css) { this._aBgCss = css; rt.style.setProperty('--aobg-img', css); }
     rt.style.setProperty('--aobg-b', B.blur + 'px'); rt.style.setProperty('--aobg-fit', B.fit); rt.style.setProperty('--aobg-pos', B.pos === 'top' ? 'center top' : B.pos === 'bottom' ? 'center bottom' : 'center');
     rt.style.setProperty('--aobg-dim', dk ? `rgba(0, 0, 0, ${B.dim / 100})` : `rgba(255, 255, 255, ${B.dim / 100})`); rt.style.setProperty('--aobg-op', (this._liteU && this._liteU() ? Math.max(B.op, 92) : B.op) + '%'); rt.style.setProperty('--aobg-pad', dk ? '#05080f' : '#e9eef5'); },
-  _aBgAdm() { return !!(this._hass && (this._hass.user || {}).is_admin) && !AO_CF.off && !!aoCfgCur(); },
+  _aBgAdm() { return !!(this._hass && (this._hass.user || {}).is_admin); },   /* wgrywanie / usuwanie obrazow w galerii */
   _aBgList(force) {   /* obrazy wgrane do integracji */
     if (!this._hass || (this._aBgLp && !force)) return; this._aBgLp = 1;
     this._hass.callWS({type: 'aurora_one/bg/list'}).then((r) => { this._aBgL = Array.isArray(r) ? r : []; this._aBgNo = false; if (this._vw && this._vw.k === 'ustawienia') this._pVRender(true); }).catch(() => { this._aBgL = []; this._aBgNo = true; if (this._vw && this._vw.k === 'ustawienia') this._pVRender(true); }); },
-  _aBgSave(B, msg) {   /* zapis opts.bg w integracji (wszystkie urzadzenia) */
-    const c = aoCfgCur(); if (!this._aBgAdm() || !c) { this._pToast(aoT('Tło ustawia administrator')); return Promise.resolve(false); }
-    const opts = Object.assign({}, c.opts || {}, {bg: aoBgNorm(B)});
-    AO_CF.c = Object.assign({}, c, {opts}); this._aApplyMotif(this.shadowRoot.getElementById('root'));
-    return this._hass.callWS({type: 'aurora_one/config/set', dashboard: AO_CF.dash, opts, rev: c.rev, src: 'editor'}).then((r) => { if (r) { AO_CF.c = r; aoCfgCache(AO_CF.dash, r); } if (msg) this._pToast(aoT(msg)); if (this._vw && this._vw.k === 'ustawienia') this._pVRender(true); return true; })
-      .catch((e) => { AO_CF.c = c; this._aApplyMotif(this.shadowRoot.getElementById('root')); this._pToast(e && e.code === 'conflict' ? aoT('Ustawienia zmieniły się na innym urządzeniu – spróbuj ponownie') : aoT('Nie udało się zapisać tła') + ': ' + ((e && e.message) || e)); if (this._vw && this._vw.k === 'ustawienia') this._pVRender(true); return false; }); },
+  _aBgSave(B, msg) {   /* zapis na tym urzadzeniu (+ konto, gdy wlaczony "Moj wyglad na wszystkich urzadzeniach") */
+    const N = aoBgNorm(B); try { if (N.src) localStorage.setItem('aone_bg', JSON.stringify(N)); else localStorage.removeItem('aone_bg'); } catch (e) { this._pToast(aoT('Nie udało się zapisać tła')); return Promise.resolve(false); }
+    this._aApplyMotif(this.shadowRoot.getElementById('root')); if (msg) this._pToast(aoT(msg)); if (this._vw && this._vw.k === 'ustawienia') this._pVRender(true); setTimeout(() => this._aLookPush(), 0); return Promise.resolve(true); },
   _aBgPrep(blob) {   /* zmniejszenie obrazu w przegladarce: najdluzszy bok 1920 px, WebP (albo JPEG) -> base64 */
     return createImageBitmap(blob).then((bm) => { const k = Math.min(1, 1920 / Math.max(bm.width, bm.height)), w = Math.max(1, Math.round(bm.width * k)), h = Math.max(1, Math.round(bm.height * k)), cv = document.createElement('canvas'); cv.width = w; cv.height = h; cv.getContext('2d').drawImage(bm, 0, 0, w, h); if (bm.close) bm.close();
       const tb = (t, q) => new Promise((res) => cv.toBlob(res, t, q)); return tb('image/webp', .82).then((o) => o && o.type === 'image/webp' ? [o, 'webp'] : tb('image/jpeg', .85).then((j) => [j, 'jpeg'])); })
       .then((x) => new Promise((res, rej) => { if (!x[0]) { rej(new Error('canvas')); return; } const fr = new FileReader(); fr.onload = () => res({data: String(fr.result).split(',')[1], ext: x[1], size: x[0].size}); fr.onerror = () => rej(fr.error); fr.readAsDataURL(x[0]); })); },
   _aBgUpload(blob) {   /* obraz -> integracja -> ustaw jako tlo */
-    if (!this._aBgAdm()) { this._pToast(aoT('Tło ustawia administrator')); return; } this._aBgBusy = aoT('Przygotowuję obraz…'); this._pVRender(true);
+    if (!this._aBgAdm()) { this._pToast(aoT('Obrazy wgrywa administrator')); return; } this._aBgBusy = aoT('Przygotowuję obraz…'); this._pVRender(true);
     this._aBgPrep(blob).then((p) => { this._aBgBusy = aoT('Wysyłam obraz…'); this._pVRender(true); return this._hass.callWS({type: 'aurora_one/bg/upload', data: p.data, ext: p.ext}); })
       .then((r) => { this._aBgBusy = ''; this._aBgM = null; this._aBgList(true); return this._aBgSave(Object.assign(this._aBg(), {src: r.url}), 'Ustawiono tło'); })
       .catch((e) => { this._aBgBusy = ''; this._pToast(aoT('Nie udało się wgrać obrazu') + ': ' + ((e && e.message) || e)); this._pVRender(true); }); },
@@ -97,7 +94,6 @@ Object.assign(AuroraOneCard.prototype, {
       .then((b) => this._aBgUpload(b)).catch((e) => { this._aBgBusy = ''; this._pToast(aoT('Nie udało się pobrać obrazu') + ': ' + ((e && e.message) || e)); this._pVRender(true); }); },
   _aBgAct(a, b) {
     const B = this._aBg();
-    if (a === 'aobgoff') { try { if (this._aBgOff()) localStorage.removeItem('aone_bg_off'); else localStorage.setItem('aone_bg_off', '1'); } catch (e) { /* ignore */ } this._aApplyMotif(this.shadowRoot.getElementById('root')); this._pVRender(true); return; }
     if (a === 'aobgsel') { this._aBgSave(Object.assign(B, {src: b.dataset.v || ''}), b.dataset.v ? 'Ustawiono tło' : 'Wyłączono tło'); return; }
     if (a === 'aobgfit' || a === 'aobgpos') { B[a === 'aobgfit' ? 'fit' : 'pos'] = b.dataset.v; this._aBgSave(B); return; }
     if (a === 'aobgup') { const inp = this.shadowRoot.getElementById('aobgf'); if (inp) inp.click(); return; }
@@ -106,7 +102,7 @@ Object.assign(AuroraOneCard.prototype, {
     if (a === 'aobgmup') { const M = this._aBgM; if (M && M.up && M.up.length) { const p = M.up.pop(); this._aBgMedia(p); } return; }
     if (a === 'aobgmpk') { this._aBgMediaPick(b.dataset.v); return; }
     if (a === 'aobgdel') { const n = b.dataset.v, url = '/aurora_one_bg/' + n; if (this._aBgDel !== n) { this._aBgDel = n; this._pToast(aoT('Dotknij jeszcze raz, aby usunąć obraz')); setTimeout(() => { if (this._aBgDel === n) this._aBgDel = null; }, 4000); return; }
-      this._aBgDel = null; this._hass.callWS({type: 'aurora_one/bg/delete', name: n}).then(() => { this._aBgList(true); if (B.src === url) this._aBgSave(Object.assign(B, {src: ''}), 'Wyłączono tło'); }).catch((e) => this._pToast(aoT('Nie udało się usunąć obrazu') + ': ' + ((e && e.message) || e))); return; } },
+      this._aBgDel = null; this._hass.callWS({type: 'aurora_one/bg/delete', name: n}).then(() => { this._aBgList(true); if (B.src === url) this._aBgSave(Object.assign(B, {src: ''}), 'Wyłączono tło'); else this._pToast(aoT('Usunięto obraz')); }).catch((e) => this._pToast(aoT('Nie udało się usunąć obrazu') + ': ' + ((e && e.message) || e))); return; } },
   _aBgIn(x, fin) {   /* suwaki: podglad na zywo (input), zapis po puszczeniu (change) */
     const k = x.dataset.aobg, v = +x.value, lb = x.parentElement && x.parentElement.querySelector('b'); if (lb) lb.textContent = k === 'blur' ? v + ' px' : v + '%';
     const rt = this.shadowRoot.getElementById('root'), dk = this._aMotif() !== 'studio' && this._aMotif() !== 'material' && this._aMotif() !== 'own' ? true : this._pStoDark();
@@ -114,16 +110,15 @@ Object.assign(AuroraOneCard.prototype, {
     if (fin) { const B = this._aBg(); B[k] = v; this._aBgSave(B); } },
   _aBgFile(inp) { const f = inp.files && inp.files[0]; inp.value = ''; if (f) this._aBgUpload(f); },
   _aBgH() {   /* Ustawienia -> Wyglad: sekcja Tlo */
-    const B = this._aBg(), adm = this._aBgAdm(), off = this._aBgOff(); if (adm && this._aBgL === undefined) this._aBgList();
-    const th = (src, name, on, del) => `<div><button class="aobg-t${on ? ' on' : ''}${src ? '' : ' none'}" data-a="aobgsel" data-v="${esc(src)}" ${src ? `style="background-image:url('${esc(aoBgUrl(src)).replace(/'/g, '%27')}')"` : ''} ${adm ? '' : 'disabled'}><span>${esc(name)}</span></button>${del ? `<button class="aobg-x" data-a="aobgdel" data-v="${esc(del)}" title="${esc(aoT('Usuń obraz'))}"><ha-icon icon="mdi:close"></ha-icon></button>` : ''}</div>`;
+    const B = this._aBg(), adm = this._aBgAdm(); if (this._aBgL === undefined) this._aBgList();
+    const th = (src, name, on, del) => `<div><button class="aobg-t${on ? ' on' : ''}${src ? '' : ' none'}" data-a="aobgsel" data-v="${esc(src)}" ${src ? `style="background-image:url('${esc(aoBgUrl(src)).replace(/'/g, '%27')}')"` : ''}><span>${esc(name)}</span></button>${del ? `<button class="aobg-x" data-a="aobgdel" data-v="${esc(del)}" title="${esc(aoT('Usuń obraz'))}"><ha-icon icon="mdi:close"></ha-icon></button>` : ''}</div>`;
     const U = (this._aBgL || []).map((x) => th(x.url, aoT('Własny'), B.src === x.url, adm ? x.name : ''));
     const gal = `<div class="aobg-g">${th('', aoT('Bez obrazu'), !B.src, '')}${AO_BG_BUILTIN.map((x) => th('builtin:' + x[0], aoT(x[1]), B.src === 'builtin:' + x[0], '')).join('')}${U.join('')}</div>`;
     const M = this._aBgM, med = M ? `<div class="aobg-m"><div class="aobg-mh">${M.up && M.up.length ? `<button data-a="aobgmup" title="${esc(aoT('Wstecz'))}"><ha-icon icon="mdi:arrow-left"></ha-icon></button>` : ''}<b>${esc(M.title || aoT('Multimedia'))}</b><button data-a="aobgmed" title="${esc(aoT('Zamknij'))}"><ha-icon icon="mdi:close"></ha-icon></button></div>${M.busy ? `<div class="empty">${aoT('Wczytuję…')}</div>` : M.err ? `<div class="empty">${esc(M.err)}</div>` : M.items.length ? `<div class="aobg-ml">${M.items.map((x) => x.can_expand ? `<button data-a="aobgmgo" data-v="${esc(x.media_content_id)}"><ha-icon icon="mdi:folder-outline"></ha-icon><span>${esc(x.title)}</span></button>` : `<button class="img" data-a="aobgmpk" data-v="${esc(x.media_content_id)}"${x.thumbnail ? ` style="background-image:url('${esc(x.thumbnail).replace(/'/g, '%27')}')"` : ''}><span>${esc(x.title)}</span></button>`).join('')}</div>` : `<div class="empty">${aoT('Brak obrazów w tym folderze')}</div>`}</div>` : '';
-    const sl = (k, l, mn, mx, u) => `<label><span>${aoT(l)}</span><input type="range" min="${mn}" max="${mx}" step="1" value="${B[k]}" data-aobg="${k}" ${adm ? '' : 'disabled'}><b>${B[k]}${u}</b></label>`;
-    const seg = (a, cur, L) => `<div class="thm" style="margin:2px 0 6px">${L.map((x) => `<button class="${cur === x[0] ? 'on' : ''}" data-a="${a}" data-v="${x[0]}" ${adm ? '' : 'disabled'}>${aoT(x[1])}</button>`).join('')}</div>`;
+    const sl = (k, l, mn, mx, u) => `<label><span>${aoT(l)}</span><input type="range" min="${mn}" max="${mx}" step="1" value="${B[k]}" data-aobg="${k}"><b>${B[k]}${u}</b></label>`;
+    const seg = (a, cur, L) => `<div class="thm" style="margin:2px 0 6px">${L.map((x) => `<button class="${cur === x[0] ? 'on' : ''}" data-a="${a}" data-v="${x[0]}">${aoT(x[1])}</button>`).join('')}</div>`;
     const ctl = B.src ? `<div class="aobg-s">${sl('dim', 'Przyciemnienie', 0, 80, '%')}${sl('blur', 'Rozmycie', 0, 24, ' px')}${sl('op', 'Krycie kafelków', 60, 100, '%')}</div><div class="note" style="font-size:12px;opacity:.65;margin:8px 0 2px">${aoT('Kadrowanie')}</div>${seg('aobgfit', B.fit, [['cover', 'Wypełnij ekran'], ['contain', 'Cały obraz']])}${B.fit === 'cover' ? seg('aobgpos', B.pos, [['top', 'Góra'], ['center', 'Środek'], ['bottom', 'Dół']]) : ''}` : '';
     const btn = adm ? `<div class="aobg-b"><button class="row" data-a="aobgup"${this._aBgNo ? ' disabled' : ''}><ha-icon icon="mdi:image-plus-outline"></ha-icon><span>${aoT('Wgraj z urządzenia')}</span></button><button class="row${M ? ' on' : ''}" data-a="aobgmed"${this._aBgNo ? ' disabled' : ''}><ha-icon icon="mdi:folder-multiple-image"></ha-icon><span>${aoT('Z Multimediów Home Assistanta')}</span></button></div><input type="file" id="aobgf" accept="image/*" hidden>` : '';
     const st = this._aBgBusy ? `<div class="note" style="font-size:13px;margin:4px 0 8px"><ha-icon icon="mdi:progress-upload" style="--mdc-icon-size:16px"></ha-icon> ${esc(this._aBgBusy)}</div>` : this._aBgNo && adm ? `<div class="note" style="font-size:12px;color:var(--tc-ffb4a0, #ffb4a0);margin:4px 0 8px">${aoT('Wgrywanie obrazów wymaga ponownego uruchomienia Home Assistanta po aktualizacji Aurora One. Gotowe grafiki działają od razu.')}</div>` : '';
-    const dev = `<button class="row${off ? '' : ' on'}" data-a="aobgoff" style="margin-top:8px"><ha-icon icon="mdi:tablet"></ha-icon><div><b>${aoT('Pokazuj tło na tym urządzeniu')}</b><small>${aoT('wyłącz np. na słabszym tablecie – zostanie zwykłe tło motywu')}</small></div><span class="sw"></span></button>`;
-    return `<div class="vc gl aobgv"><h4>${aoT('Tło')}</h4>${gal}${st}${btn}${med}${ctl}<div class="note" style="font-size:12px;opacity:.65;margin-top:8px">${adm ? aoT('Obraz i jego ustawienia są wspólne dla wszystkich urządzeń z tym dashboardem. Wgrany obraz jest zmniejszany do 1920 px. W trybie oszczędnym kafelki są prawie pełne, bez efektu szkła.') : aoT('Tło ustawia administrator – tu możesz je wyłączyć na tym urządzeniu.')}</div>${dev}</div>`; },
+    return `<div class="vc gl aobgv"><h4>${aoT('Tło')}</h4>${gal}${st}${btn}${med}${ctl}<div class="note" style="font-size:12px;opacity:.65;margin-top:8px">${aoT('Tło i jego ustawienia dotyczą tego urządzenia (jak motyw). Wgrane obrazy są w galerii na wszystkich urządzeniach; wgrany obraz jest zmniejszany do 1920 px. W trybie oszczędnym kafelki są prawie pełne, bez efektu szkła.')}${adm ? '' : ' ' + aoT('Obrazy wgrywa administrator.')}</div></div>`; },
 });
