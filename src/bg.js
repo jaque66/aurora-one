@@ -31,6 +31,10 @@ const AO_BG_CSS = `#root.aobg { isolation: isolate; }
 #root.aobg { --aobg-c: var(--s-card); }
 #root.sto.aobg #bento, #root.sto.aobg #vw { --s-card: color-mix(in srgb, var(--aobg-c) var(--aobg-op, 86%), transparent); }
 #root.sto.aobg .vtmenu, #root.sto.aobg .so-pop { --s-card: var(--aobg-c); }   /* menu naglowka i okienka: pelny kolor (krycie dotyczy tylko kafelkow) */
+#root.sto.aobg #vw #tvhost { margin: 0 !important; border-radius: 24px; overflow: hidden; background: var(--s-card); border: 1px solid var(--s-bd); box-shadow: var(--s-sh); }   /* Program TV z tlem: lista na kafelku (czytelnosc) */
+#root.sto.aobg #vw #tvhost tv-guide { --card-background-color: transparent; --tvg-sec-bg: var(--aobg-c); }
+#root.sto.sto-m.aobg #vw #tvhost { border-bottom: 0; border-radius: 24px 24px 0 0; }
+#root.sto.aobg:not(.lite) #vw #tvhost,
 #root.sto.aobg:not(.lite) .so-k, #root.sto.aobg:not(.lite) #vw .vc { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
 .aobg-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .aobg-g > div { position: relative; }
