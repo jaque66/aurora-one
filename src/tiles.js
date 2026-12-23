@@ -38,7 +38,7 @@ const AO_TS = {
     {t: 'blk', b: 'ord', of: (C, p) => aoTsOn(p.e) || C.ents(/^timer\./)}, {t: 'blk', b: 'nm', of: (C, p) => aoTsOn(p.e) || C.ents(/^timer\./)}],
   guard: [{k: 'kids', t: 'list', l: 'Telefony (bez zaznaczenia = wszystkie)', o: (C) => (C.c._pStoGuards ? C.c._pStoGuards() : []).map((g) => [g.id, g.name]), none: 'Brak telefonów Aurora Guard w konfiguracji.'}],
   cal: [{k: 'nd', t: 'bool', l: 'Imieniny', d: true}, {k: 'plain', t: 'bool', l: 'Bez tła'}, {k: 'cals', t: 'list', l: 'Kalendarze (bez zaznaczenia = z konfiguracji)', re: /^calendar\./}],
-  notes: [{k: 'ev', t: 'bool', l: 'Na telefonie przełącznik Powiadomienia / Wydarzenia', d: true}, {k: 'tabs', t: 'list', l: 'Zakładki (bez zaznaczenia = wszystkie)', o: [['all', 'Wszystkie'], ['al', 'Alarmy'], ['in', 'Informacje'], ['sk', 'Szkoła'], ['fu', 'Paliwa']]},
+  notes: [{k: 'ev', t: 'bool', l: 'Na telefonie przełącznik Powiadomienia / Wydarzenia', d: true}, {k: 'tabs', t: 'list', l: 'Zakładki (bez zaznaczenia = wszystkie)', o: [['all', 'Wszystkie'], ['al', 'Alarmy'], ['in', 'Informacje'], ['sk', 'Szkoła'], ['fu', 'Paliwa'], ['pn', 'Piłka nożna'], ['nb', 'NBA']]},
     {k: 'n', t: 'sel', l: 'Liczba pozycji', o: [3, 4, 5, 6, 8, 10, 12].map((x) => [String(x), String(x)]), num: true, e: 'domyślnie', show: (p) => !p.mq}, {k: 'mq', t: 'bool', l: 'Przewijaj automatycznie, gdy się nie mieszczą (tablet i komputer)'}],
   media: [{k: 'auto', t: 'bool', l: 'Pokazuj aktualnie grający odtwarzacz (kilka – przełączanie przeciągnięciem w lewo / prawo)'},
     {k: 'idle', t: 'bool', val: 'pick', l: 'Gdy nic nie gra: „Nic nie gra”, a po dotknięciu wybór urządzenia', show: (p) => !!p.auto},
@@ -81,6 +81,7 @@ const AO_TS = {
   rpanel: [{t: 'blk', b: 'rpanel', ks: ['alt', 'e1', 'nm', 'r', 's', 'es']}],
   lightgrid: [{t: 'blk', b: 'lightgrid', ks: ['e', 'exi', 'exn', 'n', 'lay']}],
   scenes: [{t: 'blk', b: 'scenes', ks: ['cf', 'e', 'exi', 'exn', 'n']}],
+  sport: [{k: 'cnt', t: 'sel', l: 'Liczba meczów', o: [3, 4, 5, 6, 8, 10].map((x) => [String(x), String(x)]), num: true, e: 'domyślnie (5)'}], nba: [{k: 'cnt', t: 'sel', l: 'Liczba meczów', o: [3, 4, 5, 6, 8, 10].map((x) => [String(x), String(x)]), num: true, e: 'domyślnie (5)'}],
   clockhouse: [], energy: [], fuel: [], house: [], school: [],   /* bez opcji tresci: polozenie, rozmiar, styl, akcje, widocznosc */
 };
 const AO_TS_CHK = {   /* reguly miedzy polami */

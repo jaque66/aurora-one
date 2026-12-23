@@ -53,6 +53,10 @@ const AO_SP_CSS = `.aosp .xsch { display: flex; gap: 8px; overflow-x: auto; scro
 .aosp .note { font-size: 12.5px; color: var(--s-mut, rgba(255,255,255,.6)); line-height: 1.45; }
 .aosp .note a { color: var(--s-grn2, var(--a, #6aa7ff)); }
 .aosp .xserr { font-size: 12.5px; color: var(--tc-ffb4a0, #e8805f); margin: 0 0 10px; }
+.aosp.xsmini .xsm { grid-template-columns: 50px minmax(0, 1fr) 52px minmax(0, 1fr); gap: 6px; padding: 6px 0; }
+.aosp.xsmini .xsn { font-size: 13px; gap: 6px; } .aosp.xsmini .xsn img { width: 20px; height: 20px; } .aosp.xsmini .xss { font-size: 15px; } .aosp.xsmini .xss.pre { font-size: 12px; } .aosp.xsmini .xst { font-size: 12px; } .aosp.xsmini .xsl { font-size: 11px; margin-top: -2px; }
+.aosp.xsmini .xsd { margin: 8px 0 2px; font-size: 11px; } .aosp.xsmini .xsd:first-child { margin-top: 0; } .aosp.xsmini .so-em { padding: 6px 0; }
+.st-sp { display: flex; flex-direction: column; min-height: 0; } .st-sp .st-hd a { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--s-grn2, var(--a, #6aa7ff)); cursor: pointer; text-decoration: none; } .st-sp .aosp { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 @media (max-width: 520px) { .aosp .xsm { grid-template-columns: 50px minmax(0, 1fr) 58px minmax(0, 1fr); gap: 6px; } .aosp .xsn { font-size: 13.5px; gap: 6px; } .aosp .xsn img { width: 22px; height: 22px; } .aosp .xss { font-size: 16px; } }`;
 
 Object.assign(AuroraOneCard.prototype, {
@@ -60,17 +64,17 @@ Object.assign(AuroraOneCard.prototype, {
   _spSet(k, o) { try { localStorage.setItem(k === 'nba' ? 'aone_nba' : 'aone_fb', JSON.stringify(o)); } catch (e) { /* ignore */ } this._spH = ''; this._pVRender(true); },
   _spLgN(id) { const x = AO_SP_LG.find((y) => y[0] === id); return x ? aoT(x[1]) : id; },
   _spLoad(k, force) {   /* pobranie z integracji (bufor w integracji; tu: co 5 min, co 1 min gdy trwa mecz) */
-    if (!this._hass) return; const S = this._sp = this._sp || {}, s = S[k] = S[k] || {}, P = this._spP(k), sig = k === 'nba' ? 'nba' : P.lg.join(','), live = s.d && s.d.matches.some((m) => m.st === 'in');
+    if (!this._hass) return; const S = this._sp = this._sp || {}, s = S[k] = S[k] || {}, P = this._spP(k), sig = k === 'nba' ? 'nba' : P.lg.join(','), live = !!(s.d && Array.isArray(s.d.matches) && s.d.matches.some((m) => m.st === 'in'));
     if (!this._spInfo && !this._spInfoP) { this._spInfoP = 1; this._hass.callWS({type: 'aurora_one/sport/info'}).then((r) => { this._spInfo = r; this._spH = ''; if (this._vw && (this._vw.k === 'pilka' || this._vw.k === 'nba')) this._pVRender(true); }).catch(() => { this._spInfo = {key: false, quota: null, off: true}; }).then(() => { this._spInfoP = 0; }); }
     if (s.busy || (!force && s.sig === sig && s.at && Date.now() - s.at < (live ? 60000 : 300000))) return; s.busy = 1;
-    this._hass.callWS({type: 'aurora_one/sport/get', sport: k === 'nba' ? 'nba' : 'soccer', leagues: k === 'nba' ? [] : P.lg}).then((r) => { s.d = r; s.err = ''; if (r && r.quota !== undefined && this._spInfo) this._spInfo.quota = r.quota; })
-      .catch((e) => { s.err = (e && (e.code === 'unknown_command' ? 'old' : e.message)) || String(e); }).then(() => { s.busy = 0; s.at = Date.now(); s.sig = sig; this._spH = ''; if (this._vw && this._vw.k === k) this._pVRender(true); }); },
+    this._hass.callWS({type: 'aurora_one/sport/get', sport: k === 'nba' ? 'nba' : 'soccer', leagues: k === 'nba' ? [] : P.lg}).then((r) => { if (!r || !Array.isArray(r.matches)) throw new Error('bad'); s.d = r; s.err = ''; if (r && r.quota !== undefined && this._spInfo) this._spInfo.quota = r.quota; })
+      .catch((e) => { s.err = (e && (e.code === 'unknown_command' ? 'old' : e.message)) || String(e); }).then(() => { s.busy = 0; s.at = Date.now(); s.sig = sig; this._spH = ''; if (this._vw && this._vw.k === k) this._pVRender(true); else if (this._pg && !this._vw) { this._pg.bento = null; this._pRender(); } }); },
   _spTime(t) { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleTimeString(AO_LNG === 'en' ? 'en-GB' : 'pl-PL', {hour: '2-digit', minute: '2-digit'}); },
   _spDay(t) { const d = new Date(t); if (isNaN(d)) return ''; const a = new Date(); a.setHours(0, 0, 0, 0); const b = new Date(d); b.setHours(0, 0, 0, 0); const n = Math.round((b - a) / 86400000);
     return n === 0 ? aoT('Dzisiaj') : n === 1 ? aoT('Jutro') : n === -1 ? aoT('Wczoraj') : d.toLocaleDateString(AO_LNG === 'en' ? 'en-GB' : 'pl-PL', {weekday: 'long', day: 'numeric', month: 'long'}); },
   _spSt(m, nba) {   /* status meczu: godzina / minuta / koniec */
     if (m.st === 'pre') return /postpon|cancel|PST|CANC/i.test(m.name + m.det) ? aoT('Przełożony') : this._spTime(m.t);
-    if (m.st === 'in') { if (/HT|half ?time/i.test(m.clock) || /HALFTIME/i.test(m.name)) return AO_LNG === 'en' ? 'HT' : 'Przerwa'; if (!nba) return m.clock; const c = m.clock || ''; let x = /^(\d+:\d+(?:\.\d)?) - (\d)(?:st|nd|rd|th)/i.exec(c); if (x) return 'Q' + x[2] + ' ' + x[1]; x = /^(\d+:\d+(?:\.\d)?) - (\d*OT)/i.exec(c); if (x) return x[2] + ' ' + x[1]; x = /^End of (\d)(?:st|nd|rd|th)/i.exec(c); if (x) return (AO_LNG === 'en' ? 'End Q' : 'Po Q') + x[1]; return c; }
+    if (m.st === 'in') { if (/HT|half ?time/i.test(m.clock) || /HALFTIME/i.test(m.name)) return AO_LNG === 'en' ? 'HT' : 'Przerwa'; if (!nba) return m.clock; const c = m.clock || ''; let x = /^([\d:.]+) - (\d)(?:st|nd|rd|th)/i.exec(c); if (x) return 'Q' + x[2] + ' ' + x[1]; x = /^([\d:.]+) - (\d*OT)/i.exec(c); if (x) return x[2] + ' ' + x[1]; x = /^End of (\d)(?:st|nd|rd|th)/i.exec(c); if (x) return (AO_LNG === 'en' ? 'End Q' : 'Po Q') + x[1]; return c; }
     if (/postpon|PST/i.test(m.name + m.det)) return aoT('Przełożony'); if (/AET|ET\b|extra/i.test(m.clock + m.det)) return aoT('Po dogr.'); if (/PEN|penal/i.test(m.clock + m.det)) return aoT('Karne'); return /OT/.test(m.clock) ? aoT('Koniec') + ' (OT)' : aoT('Koniec'); },
   _spRow(m, nba, lgTag) {
     const sc = m.st === 'pre' ? `<b class="xss pre">–</b>` : `<b class="xss">${esc(m.h.s == null ? '' : m.h.s)} : ${esc(m.a.s == null ? '' : m.a.s)}</b>`, img = (t) => t.logo ? `<img src="${esc(t.logo)}" alt="" referrerpolicy="no-referrer">` : '';
@@ -92,8 +96,19 @@ Object.assign(AuroraOneCard.prototype, {
     const q = I.quota != null ? ' · ' + aoT('pozostało dziś') + ': ' + I.quota : '';
     if (I.key) return `<div class="note">${aoT('Klucz API-Football zapisany')}${esc(q)}.</div>${adm ? `<div class="xsk"><button class="sec" data-a="aospkeydel">${aoT('Usuń klucz')}</button></div>` : ''}`;
     return `<div class="note">${aoT('Polskie ligi wymagają darmowego klucza API-Football (100 zapytań dziennie): załóż konto na dashboard.api-football.com i skopiuj klucz z zakładki Account.')}${adm ? '' : ' ' + aoT('Klucz wpisuje administrator.')}</div>${adm ? `<div class="xsk"><input id="aospkey" type="password" autocomplete="off" placeholder="${esc(aoT('Klucz API-Football'))}"><button data-a="aospkey">${aoT('Zapisz klucz')}</button></div>` : ''}`; },
+  _spCss() { const R = this.shadowRoot; if (R && !R.getElementById('aospcss')) { const st = document.createElement('style'); st.id = 'aospcss'; st.textContent = AO_SP_CSS; R.appendChild(st); } },
+  _spLive(k) { const s = (this._sp || {})[k]; return !!(s && s.d && Array.isArray(s.d.matches) && s.d.matches.some((m) => m.st === 'in')); },
+  _spMini(k, n) {   /* skrot: na zywo + najblizsze (albo ostatnie wyniki) - kafelek i zakladka Powiadomien */
+    this._spCss(); this._spLoad(k); const nba = k === 'nba', s = (this._sp || {})[k] || {}, D = s.d, P = this._spP(k);
+    if (!nba && !P.lg.length) return `<div class="aosp xsmini"><div class="so-em">${aoT('Wybierz ligi do śledzenia (przycisk Ligi).')}</div></div>`;
+    if (!D) return `<div class="aosp xsmini"><div class="so-em">${s.err ? aoT('Nie udało się pobrać meczów') : aoT('Wczytuję…')}</div></div>`;
+    const M = D.matches, tag = !nba && P.lg.length > 1, live = M.filter((m) => m.st === 'in'), up = M.filter((m) => m.st === 'pre'), done = M.filter((m) => m.st === 'post');
+    const L = live.concat(up).slice(0, Math.max(n, live.length)), body = L.length ? this._spList(L, nba, tag) : done.length ? this._spList(done.slice(-n), nba, tag, true) : `<div class="so-em">${aoT('Brak meczów w najbliższych dniach')}</div>`;
+    return `<div class="aosp xsmini">${body}</div>`; },
+  _spTile(t, p, nm) { const k = t === 'nba' ? 'nba' : 'pilka', n = +p.cnt || 5;
+    return `<div class="so-k st-sp">${nm(k === 'nba' ? 'Koszykówka NBA' : 'Piłka nożna', `<a data-a="go" data-go="${k}">${aoT('Więcej')} ›</a>`)}${this._spMini(k, n)}</div>`; },
   _spRender(vb, k) {
-    if (!vb.parentNode) return; const R = this.shadowRoot; if (!R.getElementById('aospcss')) { const st = document.createElement('style'); st.id = 'aospcss'; st.textContent = AO_SP_CSS; R.appendChild(st); }
+    if (!vb.parentNode) return; this._spCss();
     const nba = k === 'nba', P = this._spP(k); this._spLoad(k); const s = (this._sp || {})[k] || {}, D = s.d, I = this._spInfo || {};
     const tabs = [['mecze', 'Mecze'], ['wyniki', 'Wyniki'], ['tabela', 'Tabela']];
     let chips = tabs.map((t) => `<button class="${P.tab === t[0] ? 'on' : ''}" data-a="aosptab" data-k="${k}" data-v="${t[0]}">${aoT(t[1])}</button>`).join('');

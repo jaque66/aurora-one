@@ -194,6 +194,8 @@ Gallery of all tiles with pictures: [docs/tiles.md](docs/tiles.md).
 | Graph | History graph of an entity. | 180×100 px | 5×4 | 8×5 | 8×4 |
 | School | Timetable, grades and tests (eduVULCAN, Poland). | 240×150 px | 6×6 | 11×7 | 11×5 |
 | Fuel prices | Fuel prices from sensors (today and change since yesterday). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Football *(from 2.1)* | Live and upcoming matches from the leagues chosen in the Football view (score, minute, crests); “More” opens the view. Option: number of matches. | 240×150 px | 6×7 | 12×8 | 12×6 |
+| NBA basketball *(from 2.1)* | Live NBA games (quarter and clock) and upcoming ones, with team records; “More” opens the view. Option: number of matches. | 240×150 px | 6×7 | 12×8 | 12×6 |
 | Aurora Guard | Children's phones: presence, battery and app blocking. | 220×120 px | 5×5 | 10×6 | 10×5 |
 
 </details>

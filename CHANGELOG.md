@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 2.1.0 – w przygotowaniu
 
+- **Kafelki Piłka nożna i Koszykówka NBA** (katalog kafelków → Informacje): mecze na żywo i najbliższe, z wynikiem, minutą lub kwartą; „Więcej” otwiera widok. **Zakładki Piłka i NBA w Powiadomieniach** – do włączenia w ustawieniach kafelka Powiadomienia (Zakładki); zakładka podświetla się, gdy trwa mecz.
 - **Piłka nożna i Koszykówka NBA** – nowe widoki (włączane w Ustawieniach domu → Inne): mecze na żywo z minutą, terminarz na najbliższe dni, wyniki z ostatnich dni i tabele (NBA: konferencje Wschodnia i Zachodnia). W piłce wybierasz ligi do śledzenia (na urządzeniu): Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Eredivisie, Liga Portugal, Liga Mistrzów, Liga Europy, Liga Konferencji oraz mecze reprezentacji – bez żadnej konfiguracji (dane ESPN). Ekstraklasa, I liga i Puchar Polski są dostępne po wpisaniu przez administratora darmowego klucza API-Football (100 zapytań dziennie; integracja oszczędza limit). Wymaga ponownego uruchomienia Home Assistanta po aktualizacji.
 - Zestawy teł dla motywów: Studio, Pulse, Zima, Święta i Material You mają własne gotowe grafiki (Material You w odcieniach wybranego akcentu, Studio i Material You w wersji jasnej i ciemnej); motyw Własny pokazuje wszystkie. Wgrane obrazy są dostępne w każdym motywie, a tło zapamiętuje się osobno dla każdego motywu.
 - Widoki na telefonie i tablecie z dockiem na dole przewijają się aż do dołu ekranu (pod dockiem), tak jak ekran główny – wcześniej kończyły się nad dockiem.
