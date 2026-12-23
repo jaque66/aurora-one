@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 2.0.0 (2026-12-23)
+
+Stabilne wydanie 2.0 – to samo co 2.0.0-rc.1 (bez zmian w kodzie): ustawienia w integracji, edycja bez YAML, start z obszarów Home Assistanta, motyw Własny, Zdrowie systemu i wygaszacz z animowaną pogodą. Przejście z 1.x odbywa się samo – szczegóły w docs/MIGRACJA.md.
+
 ## 2.0.0-rc.1 (2026-12-22) – wydanie testowe
 
 Kandydat do wersji 2.0: ustawienia przeniesione do integracji, edycja bez YAML, start z obszarów Home Assistanta, motyw Własny i Zdrowie systemu. Przejście z 1.x odbywa się samo; szczegóły i powrót do 1.x: [docs/MIGRACJA-2.0.md](docs/MIGRACJA-2.0.md).
