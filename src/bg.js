@@ -75,11 +75,14 @@ const AO_BG_CSS = `#root.aobg { isolation: isolate; }
 #root.aobg { --aobg-c: var(--s-card); }
 #root.sto.aobg #bento, #root.sto.aobg #vw { --s-card: color-mix(in srgb, var(--aobg-c) var(--aobg-op, 86%), transparent); }
 #root.sto.aobg .vtmenu, #root.sto.aobg .so-pop { --s-card: var(--aobg-c); }   /* menu naglowka i okienka: pelny kolor (krycie dotyczy tylko kafelkow) */
+#root.sto.aobg #vw .aohs .aohsc, #root.sto.aobg #vw .aohs .aohsw { background: var(--s-card); border: 1px solid var(--s-bd); box-shadow: var(--s-sh); border-radius: 24px; }   /* Ustawienia domu z tlem: sekcje na kafelku */
+#root.sto.aobg #vw .aohs .aohst button:not(.on) { background: var(--s-card); border-color: var(--s-bd); }
 #root.sto.aobg #vw #radiohost { border-radius: 24px; overflow: hidden; background: var(--s-card); border: 1px solid var(--s-bd); box-shadow: var(--s-sh); }   /* Radio z tlem: na kafelku */
 #root.sto.aobg #vw #radiohost radio-pl-card { --card-background-color: transparent; --ha-card-background: transparent; }
 #root.sto.aobg #vw #tvhost { margin: 0 !important; border-radius: 24px; overflow: hidden; background: var(--s-card); border: 1px solid var(--s-bd); box-shadow: var(--s-sh); }   /* Program TV z tlem: lista na kafelku (czytelnosc) */
 #root.sto.aobg #vw #tvhost tv-guide { --card-background-color: transparent; --tvg-sec-bg: var(--aobg-c); }
 #root.sto.sto-m.aobg #vw #tvhost { border-bottom: 0; border-radius: 24px 24px 0 0; }
+#root.sto.aobg:not(.lite) #vw .aohs .aohsc, #root.sto.aobg:not(.lite) #vw .aohs .aohsw,
 #root.sto.aobg:not(.lite) #vw #radiohost,
 #root.sto.aobg:not(.lite) #vw #tvhost,
 #root.sto.aobg:not(.lite) .so-k, #root.sto.aobg:not(.lite) #vw .vc { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
