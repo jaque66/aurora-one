@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
 
+## 2.0.0.2 (2026-12-23)
+
+- Ustawienia domu → Klimat i powietrze: czujniki temperatury i wilgotności pokazują się poprawnie – edytor czytał pary w odwrotnej kolejności (nazwa pokoju brana za encję → komunikat „nie ma takiej encji”), a zapis tej zakładki mógł je odwrócić i wyłączyć alarmy klimatu.
+
 ## 2.0.0.1 (2026-12-23)
 
 - Przycisk **Ustawienia domu** (dla administratora) znów jest na górze Ustawień – w 2.0.0 nie pojawiał się w żadnym motywie, przez co z karty nie dało się wejść do ustawień domu (np. włączyć Formuły 1).
