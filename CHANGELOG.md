@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 2.1.0 – w przygotowaniu
 
+- Ustawienia domu → Klimat i powietrze: czujniki temperatury i wilgotności pokazują się poprawnie – edytor czytał pary w odwrotnej kolejności (nazwa pokoju brana za encję → komunikat „nie ma takiej encji”), a zapis mógł je odwrócić i wyłączyć alarmy klimatu.
 - Przycisk **Ustawienia domu** (dla administratora) znów jest na górze Ustawień – w 2.0 nie pojawiał się w żadnym motywie.
 - **Kafelki Piłka nożna i Koszykówka NBA** (katalog kafelków → Informacje): mecze na żywo i najbliższe, z wynikiem, minutą lub kwartą; „Więcej” otwiera widok. **Zakładki Piłka i NBA w Powiadomieniach** – do włączenia w ustawieniach kafelka Powiadomienia (Zakładki); zakładka podświetla się, gdy trwa mecz.
 - **Piłka nożna i Koszykówka NBA** – nowe widoki (włączane w Ustawieniach domu → Inne): mecze na żywo z minutą, terminarz na najbliższe dni, wyniki z ostatnich dni i tabele (NBA: konferencje Wschodnia i Zachodnia). W piłce wybierasz ligi do śledzenia (na urządzeniu): Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Eredivisie, Liga Portugal, Liga Mistrzów, Liga Europy, Liga Konferencji oraz mecze reprezentacji – bez żadnej konfiguracji (dane ESPN). Ekstraklasa, I liga i Puchar Polski są dostępne po wpisaniu przez administratora darmowego klucza API-Football (100 zapytań dziennie; integracja oszczędza limit). Wymaga ponownego uruchomienia Home Assistanta po aktualizacji.
