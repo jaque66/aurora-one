@@ -5541,10 +5541,10 @@ class AuroraPulseCard extends AuroraBase {
     if (m === 'status') { this._pSheet('status'); return; }
     if (m === 'hamenu') { this._pOv(null); this.dispatchEvent(new CustomEvent('hass-toggle-menu', {bubbles: true, composed: true})); return; }
     const r = /^pokoj-(.+)$/.exec(m); if (r) { this._pOpen('pokoj', r[1]); return; }
-    const map = {porzadki: 'porzadki', odkurzacz: 'odkurzacz', vacuum: 'odkurzacz', bramy: 'bramy', zaslony: 'bramy', ogrzewanie: 'ogrzewanie', termostaty: 'ogrzewanie', energia: 'energia', energy: 'energia', szkola: 'szkola', 'szkola-wiadomosci': 'szkola', pogoda: 'pogoda', kalendarz: 'kalendarz', klimat: 'klimat', 'stan-domu': 'klimat', powietrze: 'powietrze', baterie: 'baterie', multimedia: 'multimedia', radio: 'radio', tv: 'tv', tv: 'tv', zadania: 'zadania', guard: 'guard', dziennik: 'historia', historia: 'historia', serwer: 'serwer', f1: 'f1', f1live: 'f1', asystent: 'asystent', ustawienia: 'ustawienia', zdrowie: 'baterie', automatyzacje: 'automatyzacje', automations: 'automatyzacje'};
+    const map = {porzadki: 'porzadki', odkurzacz: 'odkurzacz', vacuum: 'odkurzacz', bramy: 'bramy', zaslony: 'bramy', ogrzewanie: 'ogrzewanie', termostaty: 'ogrzewanie', energia: 'energia', energy: 'energia', szkola: 'szkola', 'szkola-wiadomosci': 'szkola', pogoda: 'pogoda', kalendarz: 'kalendarz', klimat: 'klimat', 'stan-domu': 'klimat', powietrze: 'powietrze', baterie: 'baterie', multimedia: 'multimedia', radio: 'radio', tv: 'tv', tv: 'tv', zadania: 'zadania', guard: 'guard', dziennik: 'historia', historia: 'historia', serwer: 'serwer', f1: 'f1', f1live: 'f1', pilka: 'pilka', nba: 'nba', asystent: 'asystent', ustawienia: 'ustawienia', zdrowie: 'baterie', automatyzacje: 'automatyzacje', automations: 'automatyzacje'};
     if (map[m]) { this._pOpen(map[m]); return; }
     if (/^sv:/.test(m)) { this._pOpen('studiov', m.slice(3)); return; }
-    this._pToast('Ten widok nie jest dostępny w Aurora Pulse');
+    this._pToast(aoT('Ten widok nie jest dostępny'));
   }
   _pclick(e) {
     if (this._lpFired) { this._lpFired = false; return; }
