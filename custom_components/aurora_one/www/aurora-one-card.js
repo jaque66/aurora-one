@@ -1,4 +1,4 @@
-/* Aurora One 2.1.0-dev.17 */
+/* Aurora One 2.1.0-dev.18 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -7231,7 +7231,7 @@ const AO_BG_CSS = `#root.aobg { isolation: isolate; }
 #root.sto.aobg:not(.lite) #vw .aohs .aohsc, #root.sto.aobg:not(.lite) #vw .aohs .aohsw,
 #root.sto.aobg:not(.lite) #vw #radiohost,
 #root.sto.aobg:not(.lite) #vw #tvhost,
-#root.sto.aobg:not(.lite) .so-k, #root.sto.aobg:not(.lite) #vw .vc { -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); }
+#root.sto.aobg:not(.lite) .so-k, #root.sto.aobg:not(.lite) #vw .vc { -webkit-backdrop-filter: blur(var(--aobg-bb, 14px)) saturate(1.2); backdrop-filter: blur(var(--aobg-bb, 14px)) saturate(1.2); }   /* --aobg-bb: chwilowa zmiana wymusza przeliczenie szkla (_aBgNudge) */
 .aobg-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 4px 0 10px; }
 .aobg-g > div { position: relative; }
 .aobg-g button.aobg-t { position: relative; width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; border: 2px solid transparent; background: center / cover no-repeat, var(--s-soft, rgba(127,127,127,.15)); color: inherit; font: inherit; font-size: 11px; display: flex; align-items: flex-end; justify-content: flex-start; padding: 0; overflow: hidden; cursor: pointer; }
@@ -7268,9 +7268,11 @@ Object.assign(AuroraOneCard.prototype, {
     if (!url) { rt.style.removeProperty('--aobg-img'); this._aBgCss = ''; return; }
     let L = rt.querySelector(':scope > #aobg'); if (!L) { L = document.createElement('div'); L.id = 'aobg'; L.innerHTML = '<i></i>'; rt.insertBefore(L, rt.firstChild); }
     const dk = this._aMotif() === 'pulse' || this._aMotif() === 'winter' || this._aMotif() === 'xmas' || this._pStoDark(), css = 'url("' + url.replace(/"/g, '%22') + '")';
-    if (this._aBgCss !== css) { this._aBgCss = css; rt.style.setProperty('--aobg-img', css); }
+    if (this._aBgCss !== css) { this._aBgCss = css; rt.style.setProperty('--aobg-img', css); const im = new Image(); im.onload = () => this._aBgNudge(rt); im.src = url; }   /* obraz gotowy -> przeliczenie rozmycia pod kafelkami */
     rt.style.setProperty('--aobg-b', B.blur + 'px'); rt.style.setProperty('--aobg-fit', B.fit); rt.style.setProperty('--aobg-pos', B.pos === 'top' ? 'center top' : B.pos === 'bottom' ? 'center bottom' : 'center');
     rt.style.setProperty('--aobg-dim', dk ? `rgba(0, 0, 0, ${B.dim / 100})` : `rgba(255, 255, 255, ${B.dim / 100})`); rt.style.setProperty('--aobg-op', (this._liteU && this._liteU() ? Math.max(B.op, 92) : B.op) + '%'); rt.style.setProperty('--aobg-pad', dk ? '#05080f' : '#e9eef5'); },
+  _aBgNudge(rt) {   /* WebView liczy szklo (backdrop-filter) przed narysowaniem obrazu tla i nie odswieza go az do przewiniecia -> chwilowa zmiana promienia rozmycia wymusza przeliczenie */
+    [60, 400, 1500].forEach((t) => setTimeout(() => { if (!rt.isConnected || !rt.classList.contains('aobg')) return; rt.style.setProperty('--aobg-bb', '14.2px'); requestAnimationFrame(() => requestAnimationFrame(() => rt.style.removeProperty('--aobg-bb'))); }, t)); },
   _aBgAdm() { return !!(this._hass && (this._hass.user || {}).is_admin); },   /* wgrywanie / usuwanie obrazow w galerii */
   _aBgList(force) {   /* obrazy wgrane do integracji */
     if (!this._hass || (this._aBgLp && !force)) return; this._aBgLp = 1;

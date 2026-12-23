@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 
 ## 2.1.0 – w przygotowaniu
 
+- Tło z grafiką: półprzezroczyste kafelki mają efekt rozmycia od razu po otwarciu dashboardu – wcześniej na części tabletów pojawiał się dopiero po pierwszym przewinięciu ekranu.
 - Ustawienia domu → Klimat i powietrze: czujniki temperatury i wilgotności pokazują się poprawnie – edytor czytał pary w odwrotnej kolejności (nazwa pokoju brana za encję → komunikat „nie ma takiej encji”), a zapis mógł je odwrócić i wyłączyć alarmy klimatu.
 - Przycisk **Ustawienia domu** (dla administratora) znów jest na górze Ustawień – w 2.0 nie pojawiał się w żadnym motywie.
 - **Kafelki Piłka nożna i Koszykówka NBA** (katalog kafelków → Informacje): mecze na żywo i najbliższe, z wynikiem, minutą lub kwartą; „Więcej” otwiera widok. **Zakładki Piłka i NBA w Powiadomieniach** – do włączenia w ustawieniach kafelka Powiadomienia (Zakładki); zakładka podświetla się, gdy trwa mecz.
