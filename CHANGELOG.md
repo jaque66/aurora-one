@@ -1,12 +1,11 @@
 # Changelog
 
-Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1), nowa funkcja – trzecią (1.0.1). Wydania testowe mają dopisek `-beta.N` (np. 1.0.4-beta.1) i w HACS są widoczne po włączeniu „Pokaż wersje beta”.
+Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.1.0 – w przygotowaniu
+## 2.1.0-beta.1 (2026-12-23) – wydanie testowe
 
+- Nowa numeracja wersji: poprawki podnoszą trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Numer wersji integracji w Home Assistancie zgadza się teraz z numerem wydania.
 - Tło z grafiką: półprzezroczyste kafelki mają efekt rozmycia od razu po otwarciu dashboardu – wcześniej na części tabletów pojawiał się dopiero po pierwszym przewinięciu ekranu.
-- Ustawienia domu → Klimat i powietrze: czujniki temperatury i wilgotności pokazują się poprawnie – edytor czytał pary w odwrotnej kolejności (nazwa pokoju brana za encję → komunikat „nie ma takiej encji”), a zapis mógł je odwrócić i wyłączyć alarmy klimatu.
-- Przycisk **Ustawienia domu** (dla administratora) znów jest na górze Ustawień – w 2.0 nie pojawiał się w żadnym motywie.
 - **Kafelki Piłka nożna i Koszykówka NBA** (katalog kafelków → Informacje): mecze na żywo i najbliższe, z wynikiem, minutą lub kwartą; „Więcej” otwiera widok. **Zakładki Piłka i NBA w Powiadomieniach** – do włączenia w ustawieniach kafelka Powiadomienia (Zakładki); zakładka podświetla się, gdy trwa mecz.
 - **Piłka nożna i Koszykówka NBA** – nowe widoki (włączane w Ustawieniach domu → Inne): mecze na żywo z minutą, terminarz na najbliższe dni, wyniki z ostatnich dni i tabele (NBA: konferencje Wschodnia i Zachodnia). W piłce wybierasz ligi do śledzenia (na urządzeniu): Premier League, LaLiga, Bundesliga, Serie A, Ligue 1, Eredivisie, Liga Portugal, Liga Mistrzów, Liga Europy, Liga Konferencji oraz mecze reprezentacji – bez żadnej konfiguracji (dane ESPN). Ekstraklasa, I liga i Puchar Polski są dostępne po wpisaniu przez administratora darmowego klucza API-Football (100 zapytań dziennie; integracja oszczędza limit). Wymaga ponownego uruchomienia Home Assistanta po aktualizacji.
 - Zestawy teł dla motywów: Studio, Pulse, Zima, Święta i Material You mają własne gotowe grafiki (Material You w odcieniach wybranego akcentu, Studio i Material You w wersji jasnej i ciemnej); motyw Własny pokazuje wszystkie. Wgrane obrazy są dostępne w każdym motywie, a tło zapamiętuje się osobno dla każdego motywu.
@@ -14,6 +13,18 @@ Wszystkie zmiany w Aurora One. Wersje: poprawka podnosi czwartą cyfrę (1.0.0.1
 - Program TV, Radio i Ustawienia domu przy tle z grafiką: zawartość leży na kafelku (tło i krycie jak pozostałe kafelki), dzięki czemu jest czytelna na każdym obrazie.
 - Menu w nagłówku widoku: otwiera się za każdym razem – po przerysowaniu widoku (np. po zmianie tła) pozostała niewidoczna kopia menu mogła powodować, że dotknięcie nazwy widoku nic nie robiło aż do odświeżenia; menu ma też własną warstwę nad kafelkami z efektem szkła.
 - **Tło z grafiką** (Ustawienia → Wygląd → Tło, we wszystkich motywach): pięć gotowych grafik (Zorza, Góry nocą, Zimowy las, Świt, Ocean) albo własny obraz – wgrany z telefonu lub komputera albo wybrany z Multimediów Home Assistanta. Obraz jest zmniejszany w przeglądarce (najdłuższy bok 1920 px, WebP) i zapisywany w integracji Aurora One. Suwaki: przyciemnienie (w trybie jasnym rozjaśnienie), rozmycie i krycie kafelków; kadrowanie: wypełnij ekran lub cały obraz, góra / środek / dół. Tło i jego ustawienia zapisują się na urządzeniu, jak motyw (każde urządzenie może mieć inne tło albo żadne; z „Mój wygląd na wszystkich urządzeniach” – na koncie); wgrane obrazy trafiają do wspólnej galerii (wgrywanie i usuwanie – administrator). Kafelki nad obrazem są półprzezroczyste (baner, kafelki z własnym kolorem, menu nagłówka i wysuwane okienka bez zmian); w trybie oszczędnym prawie pełne i bez efektu szkła. Obraz jest statyczną warstwą – nie obciąża przewijania. Wgrywanie obrazów wymaga ponownego uruchomienia Home Assistanta po aktualizacji (gotowe grafiki działają od razu).
+
+## 2.0.0.2 (2026-12-23)
+
+- Ustawienia domu → Klimat i powietrze: czujniki temperatury i wilgotności pokazują się poprawnie – edytor czytał pary w odwrotnej kolejności (nazwa pokoju brana za encję → komunikat „nie ma takiej encji”), a zapis tej zakładki mógł je odwrócić i wyłączyć alarmy klimatu.
+
+## 2.0.0.1 (2026-12-23)
+
+- Przycisk **Ustawienia domu** (dla administratora) znów jest na górze Ustawień – w 2.0.0 nie pojawiał się w żadnym motywie, przez co z karty nie dało się wejść do ustawień domu (np. włączyć Formuły 1).
+
+## 2.0.0 (2026-12-23)
+
+Stabilne wydanie 2.0 – to samo co 2.0.0-rc.1 (bez zmian w kodzie): ustawienia w integracji, edycja bez YAML, start z obszarów Home Assistanta, motyw Własny, Zdrowie systemu i wygaszacz z animowaną pogodą. Przejście z 1.x odbywa się samo – szczegóły w docs/MIGRACJA.md.
 
 ## 2.0.0-rc.1 (2026-12-22) – wydanie testowe
 

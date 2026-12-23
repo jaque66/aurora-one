@@ -39,6 +39,6 @@ Nowy kafelek dopisujemy do list `TILES` we wszystkich trzech narzędziach.
 
 ## 6. Wydanie
 
-- Wersja: poprawka +0.0.0.1, nowa funkcja +0.0.1; większe zmiany najpierw jako wydanie testowe `X.Y.Z-beta.N`.
+- Wersja: poprawka +0.0.1, nowa funkcja +0.1 (od 2.1); większe zmiany najpierw jako wydanie testowe `X.Y.Z-beta.N`.
 - Przed wypchnięciem: `python3 tools/build.py <wersja>`, test dymny, audyt i kontrola danych prywatnych (żadnych prawdziwych nazw, encji ani danych domowników).
 - Przy tagu GitHub sprawdza, czy wersja w `manifest.json`, w zbudowanej karcie i w `CHANGELOG.md` zgadza się z tagiem.
