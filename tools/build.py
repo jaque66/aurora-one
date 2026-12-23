@@ -47,7 +47,7 @@ def build(ver):
     import hashlib
     hh = hashlib.sha256(open(DIST, 'rb').read()).hexdigest()[:8]   # skrot zawartosci w adresie karty: ten sam numer wersji z inna zawartoscia nie trafi na stara kopie w pamieci przegladarki
     json.dump({'v': ver + '-' + hh}, open(os.path.join(COMP, 'www', 'version.json'), 'w'))
-    mf = os.path.join(COMP, 'manifest.json'); m = json.load(open(mf)); m['version'] = re.sub(r'^(\d+\.\d+\.\d+).*', r'\1', ver); open(mf, 'w').write(json.dumps(m, indent=2) + '\n')
+    mf = os.path.join(COMP, 'manifest.json'); m = json.load(open(mf)); m['version'] = re.sub(r'^(\d+(?:\.\d+){2,3}).*', r'\1', ver); open(mf, 'w').write(json.dumps(m, indent=2) + '\n')
 
 
 async def install(ver):
