@@ -1,0 +1,76 @@
+/* Aurora One 2.1 – test Ustawien domu w happy-dom (atrapa integracji):
+   1. kazda zakladka i kazdy pokoj: brak „Nie ma takiej encji” przy istniejacych encjach, ponowne wpisanie tej samej wartosci w kazde pole nic nie zmienia;
+   2. zmiana jednego pola i zapis: w wyslanej konfiguracji zmienia sie tylko to pole;
+   3. lista widokow: ukryty widok znika z menu i dockow; 4. mecze: ostatnie znane wyniki, gdy zrodlo nie odpowiada.
+   Uruchomienie: cd tools/smoke && node home.mjs   (AO_CFG_FILE=<plik.json>: dodatkowo punkt 1 na wlasnej konfiguracji) */
+import {readFileSync, writeFileSync, unlinkSync} from 'node:fs';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import path from 'node:path';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url)), sm = readFileSync(path.join(HERE, 'smoke.mjs'), 'utf8'), tmp = path.join(HERE, '.home-tmp.mjs');
+writeFileSync(tmp, sm.slice(0, sm.indexOf('const TILES = [')) + '\nexport {makeWindow, fakeHass, CFG, BUNDLE, errors};\n');
+const M = await import(pathToFileURL(tmp).href); unlinkSync(tmp);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms)), cp = (x) => JSON.parse(JSON.stringify(x)), SRC = readFileSync(M.BUNDLE, 'utf8').replace(/import\.meta\.url/g, '"http://localhost/x.js"').replace(/^\s*export\s+/gm, '');
+let fails = 0; const check = (n, ok, info) => { if (!ok) fails++; console.log(`${ok ? 'OK  ' : 'BŁĄD'} ${n}${!ok && info ? ' (' + info + ')' : ''}`); };
+
+/* konfiguracja z kazdym rodzajem pola, razem z danymi, ktorych formularz nie pokazuje (trzeci element par, dodatkowe pola) */
+const FULL = Object.assign(cp(M.CFG), {warn: 'sensor.temp', alarm: 'alarm_control_panel.alarm', alarmSw: 'switch.gniazdko', door: 'binary_sensor.okno', gas: 'binary_sensor.ruch', floodK: '', deviceLocks: ['switch.gniazdko'], temps: [['Salon', 'sensor.temp']], hums: [['Salon', 'sensor.wilg'], ['Dwór', 'sensor.wilg']], humMin: 35, humMax: 60,
+  wash: {status: 'sensor.temp', end: 'sensor.wilg', idle: ['power_off', 'end'], phase: {rinse: 'Płukanie'}}, media: {active: '', radio: 'media_player.glosnik', tvs: [['media_player.tv', 'TV', 'mdi:television']]}, tvHome: [['media_player.tv', 'TV']], radioPlayers: ['media_player.glosnik'], mute: 'switch.gniazdko',
+  bats: ['sensor.wilg'], offline: [['light.salon', true], ['switch.gniazdko', false]], tab: {bat: 'sensor.wilg', chg: ''}, calDays: 2, remWarn: 3, f1: {on: false, extra: 1}, sport: {fb: true, nba: false}, guard: [{id: 'a', name: 'A'}], events: [{entity: 'binary_sensor.okno', type: 'x'}]});
+FULL.rooms = [{id: 'salon', name: 'Salon', icon: 'mdi:sofa', c: 'peach', t: 'sensor.temp', h: 'sensor.wilg', occ: 'binary_sensor.ruch', climate: 'climate.klima', mp: ['media_player.tv'], dev: [['light.salon', 'Lampa', 'mdi:lamp', {room: 'x'}], ['light.lampa', 'Lampka']], wash: true, custom: {a: 1}}, {id: 'pusty', name: 'Pusty', occ: null}];
+
+async function open(cfg, mod) {
+  M.errors.length = 0; const win = M.makeWindow(1280, 800); new win.Function(SRC)();
+  const I = {c: {cfg: cp(cfg), opts: {}, rev: 1, at: 1, src: 'editor'}, sent: null, sport: null, subs: []}, h = M.fakeHass('ok');
+  h.connection = {subscribeMessage: async (cb, m) => { if (m.type === 'aurora_one/config/subscribe') { I.subs.push(cb); setTimeout(() => cb(cp(I.c)), 5); } return () => {}; }, subscribeEvents: async () => () => {}, sendMessagePromise: async () => ({})};
+  h.callWS = async (m) => { if (m.type === 'aurora_one/config/set') { I.sent = cp(m.cfg); I.c = {cfg: cp(m.cfg), opts: I.c.opts, rev: I.c.rev + 1, at: 2, src: 'editor'}; setTimeout(() => I.subs.forEach((f) => f(cp(I.c))), 5); return cp(I.c); }
+    if (m.type === 'aurora_one/sport/get' || m.type === 'aurora_one/sport/info') { if (I.sport) return I.sport(m); } if (m.type === 'frontend/get_system_data') return {value: null}; return []; };
+  if (mod) mod(h, I, win);
+  const card = win.document.createElement('aurora-one-card'); card.setConfig({type: 'custom:aurora-one-card'}); win.document.body.appendChild(card); card.hass = h; await wait(300);
+  const go = async () => { card._pOpen('dom'); await wait(120); return card.shadowRoot.querySelector('.aohsv'); };
+  return {win, card, I, h, go}; }
+const tap = (el, s) => { const b = el.querySelector(s); if (!b) throw new Error('brak ' + s); b.click(); };
+const fire = (win, x) => x.dispatchEvent(new win.Event('change', {bubbles: true}));
+
+async function round(cfg, name, mod) {
+  const {win, card, go} = await open(cfg, mod), el = await go(), bad = [], st = card._hass.states; let n = 0;
+  if (!el) { check(name + ': widok się otwiera', false); return; }
+  const orig = JSON.stringify(card._aHs.d);
+  const walk = (where) => {
+    el.querySelectorAll('.aohsh.bad').forEach((b) => { const r = b.previousElementSibling, i = r && (r.matches('input') ? r : r.querySelector('input')); if (!i || !i.value || st[i.value] || !/^[a-z_]+\.[a-z0-9_]+$/.test(i.value)) bad.push(where + ': fałszywe „Nie ma takiej encji” ' + ((i && i.value) || '')); });
+    const cnt = el.querySelectorAll('[data-hf]').length;
+    for (let q = 0; q < cnt; q++) { const x = el.querySelectorAll('[data-hf]')[q]; if (!x) { bad.push(where + ': pole zniknęło'); break; } if (x.tagName === 'SELECT' && !x.querySelector('option[selected]')) continue;   /* lista bez zapisanej wartosci: przegladarka nie wysle zmiany bez wyboru */
+      if (x.tagName === 'SELECT') x.value = x.querySelector('option[selected]').getAttribute('value');   /* happy-dom zle liczy wartosc listy z atrybutu selected */
+      const id = x.dataset.hf + (x.dataset.hi || ''); fire(win, x); n++; if (JSON.stringify(card._aHs.d) !== orig || card._aHs.dirty) { bad.push(where + ': pole ' + id + ' zmienia konfigurację'); card._aHs.d = JSON.parse(orig); card._aHs.dirty = false; card._aHsDraw(); } } };
+  for (const t of [...el.querySelectorAll('[data-hs="tab"]')].map((b) => b.dataset.v)) { tap(el, `[data-hs="tab"][data-v="${t}"]`); await wait(5);
+    if (t === 'rooms') for (let i = 0; i < card._aHs.d.rooms.length; i++) { tap(el, `[data-hs="room"][data-v="${i}"]`); walk('pokój ' + i); tap(el, '[data-hs="rooms"]'); } else walk(t); }
+  check(`${name}: ${n} pól bez zmian po ponownym wpisaniu`, !bad.length && n > 20, bad.slice(0, 6).join(' | ')); await win.happyDOM.close(); }
+
+await round(FULL, 'pełna konfiguracja'); await round({rooms: [{id: 'a', name: 'A'}]}, 'prawie pusta konfiguracja');
+if (process.env.AO_CFG_FILE) await round(JSON.parse(readFileSync(process.env.AO_CFG_FILE, 'utf8')), 'własna konfiguracja', (h) => { readFileSync(process.env.AO_CFG_FILE, 'utf8').replace(/"([a-z_]+\.[a-z0-9_]+)"/g, (a, e) => { if (!h.states[e]) h.states[e] = {entity_id: e, state: 'on', attributes: {friendly_name: e}, last_changed: '2026-01-01T00:00:00Z', last_updated: '2026-01-01T00:00:00Z', context: {id: 'x'}}; return a; }); });
+
+{ /* 2. zmiany i zapis */
+  const {win, card, I, go} = await open(FULL), el = await go(), exp = cp(FULL), set = (s, v) => { const x = el.querySelector(s); if (!x) throw new Error('brak ' + s); if (x.type === 'checkbox') x.checked = v; else x.value = v; fire(win, x); };
+  tap(el, '[data-hs="tab"][data-v="air"]'); set('[data-hf="humMin"]', '40'); exp.humMin = 40; set('[data-hf="humMax"]', ''); delete exp.humMax; set('[data-hf="temps"][data-hj2="0"]', 'Pokój'); exp.temps[0][0] = 'Pokój';
+  check('puste pole liczbowe pokazuje wartość domyślną', el.querySelector('[data-hf="humMax"]').placeholder === '60');
+  tap(el, '[data-hs="tab"][data-v="dev"]'); set('[data-hf="offline"][data-hi="1"][data-hj2="1"]', true); exp.offline[1][1] = true; set('[data-hf="bats"][data-hk="el-add"]', 'sensor.temp'); exp.bats.push('sensor.temp');
+  tap(el, '[data-hs="tab"][data-v="views"]'); set('[data-hf="nba"]', true); exp.sport.nba = true; set('[data-hf="historia"]', false); set('[data-hf="kalendarz"]', false); exp.hideViews = ['historia', 'kalendarz'];
+  tap(el, '[data-hs="save"]'); await wait(150); const srt = (o) => Array.isArray(o) ? o.map(srt) : o && typeof o === 'object' ? Object.fromEntries(Object.keys(o).sort().map((k) => [k, srt(o[k])])) : o;
+  check('zapis zmienia tylko edytowane pola', JSON.stringify(srt(I.sent)) === JSON.stringify(srt(exp)), JSON.stringify(I.sent));
+  /* 3. ukryte widoki */
+  card._pCloseV(); await wait(500); const all = card._aAllViews().map((x) => x[0]); check('ukryte widoki znikają z menu nagłówka', all.indexOf('historia') < 0 && all.indexOf('kalendarz') < 0 && all.indexOf('nba') >= 0 && all.indexOf('pogoda') >= 0, all.join(','));
+  check('ukryte widoki znikają z docków', [true, false].every((ph) => card._pStoNavDef(ph).every((x) => x !== 'events' && x !== 'historia')) && card._pDockIds().indexOf('kalendarz') < 0, card._pStoNavDef(false).join(','));
+  card._tb = false; card._pMenu(true); card._tb = true; const mn = card.shadowRoot.getElementById('rmn').innerHTML; check('ukryte widoki znikają z menu Więcej (Pulse)', !/data-go="historia"/.test(mn) && /data-go="serwer"/.test(mn));
+  card._pGo('kalendarz'); await wait(80); check('kafelek nadal otwiera ukryty widok', card._vw && card._vw.k === 'kalendarz');
+  const cl = card._aRsInfo(card._roomsL().find((r) => r.id === 'salon')); check('termostat pokoju z formularza widoczny na kafelku pokoju', JSON.stringify(cl).indexOf('climate.klima') >= 0);
+  const E = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('bez błędów w konsoli', !E.length, E.slice(0, 3).join(' || ')); await win.happyDOM.close(); }
+
+{ /* 4. mecze: zrodlo nie odpowiada */
+  const T = (n, ago) => ({n, f: n, ab: '', logo: '', s: ago ? '1' : null, w: false, rec: ''}), mt = (lg, i, dt, st) => ({id: lg + ':' + i, lg, t: new Date(Date.now() + dt).toISOString(), st, done: st === 'post', clock: '', det: '', name: '', h: T('Dom' + i, st === 'post'), a: T('Gość' + i, st === 'post'), note: '', venue: ''});
+  let mode = 'ok'; const D = {matches: [mt('eng.1', 1, 86400000, 'pre'), mt('uefa.champions', 2, 90000000, 'pre')], tables: {}, errors: {}, quota: null}, sp = (h, I) => { I.sport = (m) => { if (mode === 'old') return Promise.reject(Object.assign(new Error('x'), {code: 'unknown_command'})); if (/info/.test(m.type)) return Promise.resolve({key: false, quota: null}); if (mode === 'err') return Promise.reject(new Error('timeout')); const r = cp(D); if (mode === 'part') { r.matches = r.matches.filter((x) => x.lg !== 'eng.1'); r.errors = {'eng.1': 'fetch'}; } return Promise.resolve(r); }; };
+  let o = await open(FULL, sp); const txt = async () => { o.card._pOpen('pilka'); await wait(150); return o.card.shadowRoot.getElementById('vb').textContent; };
+  check('mecze: lista', /Dom1/.test(await txt())); const c1 = o.win.localStorage.getItem('aone_spc_pilka'); check('mecze: zapamiętane na urządzeniu', !!c1);
+  mode = 'part'; o.card._spLoad('pilka', true); await wait(80); check('mecze: liga z błędem zachowuje ostatnie wyniki', /Dom1/.test(await txt())); await o.win.happyDOM.close();
+  mode = 'err'; o = await open(FULL, (h, I, win) => { sp(h, I); const c = JSON.parse(c1); c.at -= 3600000; win.localStorage.setItem('aone_spc_pilka', JSON.stringify(c)); }); let t = await txt(); check('mecze: źródło nie odpowiada – ostatnie wyniki z godziną', /Dom1/.test(t) && /dane z \d\d:\d\d|dane z .+, \d\d:\d\d/.test(t), t.slice(0, 200)); await o.win.happyDOM.close();
+  mode = 'old'; o = await open(FULL, sp); t = await txt(); check('mecze: komunikat o ponownym uruchomieniu po aktualizacji', /ponownego uruchomienia/.test(t), t.slice(0, 200)); o.card._aHlLoad(true); await wait(80); check('zdrowie: „Dokończ aktualizację Aurora One”', o.card._aHlItems0().some((x) => x.k === 'rst')); await o.win.happyDOM.close(); }
+console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK'); process.exit(fails ? 1 : 0);

@@ -13,11 +13,11 @@ Object.assign(AuroraOneCard.prototype, {
   _aHlLoad(force) {   /* dane z WebSocket: kopie, naprawy, integracje, dysk (Supervisor); bledy = brak danych w danej kategorii */
     if (!this._aHlOk()) return; const H = this._aHlA = this._aHlA || {t: 0}; if (H.busy || (!force && Date.now() - H.t < 15 * 60000)) return; H.busy = 1;
     const ws = (m) => this._hass.callWS(m).then((r) => r, () => null);
-    Promise.all([ws({type: 'backup/info'}), ws({type: 'repairs/list_issues'}), ws({type: 'config_entries/get'}), ws({type: 'supervisor/api', endpoint: '/host/info', method: 'get'})]).then(async (Q) => { let [B, R, CE, HI] = Q;
+    Promise.all([ws({type: 'backup/info'}), ws({type: 'repairs/list_issues'}), ws({type: 'config_entries/get'}), ws({type: 'supervisor/api', endpoint: '/host/info', method: 'get'}), this._hass.callWS({type: 'aurora_one/sport/info'}).then(() => false, (e) => !!e && e.code === 'unknown_command')]).then(async (Q) => { let [B, R, CE, HI, OLD] = Q;   /* OLD: pliki karty nowsze niz uruchomiona integracja */
       B = B && typeof B === 'object' && ('backups' in B || 'last_completed_automatic_backup' in B) ? B : null; CE = Array.isArray(CE) ? CE : null; HI = HI && HI.disk_total ? HI : null;   /* nietypowa odpowiedz = brak danych */
       const I = !Array.isArray(R && R.issues) ? null : R.issues.filter((x) => !x.ignored && !x.dismissed_version), dm = [...new Set((I || []).map((x) => x.domain))];
       if (dm.length && this._hass.loadBackendTranslation) { try { await this._hass.loadBackendTranslation('issues', dm); } catch (e) { /* ignore */ } }
-      Object.assign(H, {B, I, CE, HI, t: Date.now(), busy: 0}); this._aHlRe();
+      Object.assign(H, {B, I, CE, HI, OLD, t: Date.now(), busy: 0}); this._aHlRe();
     }).catch(() => { H.busy = 0; H.t = Date.now(); }); },
   _aHlRe() { this._aHlM = null; this._aMzM = null; this._sig = ''; if (this._aCln && this._aCln.tab === 'hl') this._aClnDraw(); if (this._hass) this.hass = this._hass; },
   _aHlRepT(x) {   /* tytul naprawy HA (tlumaczenie integracji, gdy jest) */
@@ -28,6 +28,7 @@ Object.assign(AuroraOneCard.prototype, {
     const M = this._aHlM, ht = (this._aHlA || {}).t || 0; if (M && M.ht === ht && Date.now() - M.t < 30000) return M.v.map((x) => Object.assign({}, x)); const v = this._aHlItems0(); this._aHlM = {v, t: Date.now(), ht}; return v.map((x) => Object.assign({}, x)); },
   _aHlItems0() {   /* kategorie: {k, ic, t, sub, sev (-1 = brak danych, 0 = ok / informacja, 1 = uwaga, 2 = wazne), L: [[nazwa, opis, adres]], go, act} */
     const H = this._aHlA || {}, st = this._aStReal || this._hass.states,   /* stany bez sledzenia (przeglad wszystkich encji nie moze wymuszac przerysowan ekranu glownego) */ ER = this._hass.entities || {}, DV = this._hass.devices || {}, IG = new Set(PC.ignore || []), out = [], now = Date.now();
+    if (H.OLD) out.push({k: 'rst', ic: 'mdi:restart-alert', t: 'Dokończ aktualizację Aurora One', sub: 'uruchom ponownie Home Assistanta – do tego czasu nie działają mecze i własne tła', sev: 1, L: [], go: '/config/system'});
     { const B = H.B; if (!B) out.push({k: 'bak', ic: 'mdi:backup-restore', t: 'Kopia zapasowa', sub: H.t ? 'brak danych' : 'sprawdzam…', sev: -1, L: [], go: '/config/backup'});
       else { const ds = (Array.isArray(B.backups) ? B.backups : []).map((x) => Date.parse(x.date)).filter((x) => !isNaN(x)), last = Math.max(Date.parse(B.last_completed_automatic_backup || '') || 0, ds.length ? Math.max(...ds) : 0), att = Date.parse(B.last_attempted_automatic_backup || '') || 0, fail = att && att > last + 3600000, d = last ? (now - last) / 86400000 : 999;
         out.push({k: 'bak', ic: 'mdi:backup-restore', t: !last ? 'Brak kopii zapasowej' : d > 3 ? 'Kopia zapasowa nieaktualna' : 'Kopia zapasowa', sub: (last ? 'ostatnia ' + aoHlAgo(last) : 'żadna kopia nie powstała') + (fail ? ' · nieudana próba ' + aoHlAgo(att) : ''), sev: !last || d > 14 ? 2 : d > 3 || fail ? 1 : 0, L: [], go: '/config/backup', act: B.state === 'idle' || !B.state ? ['Kopia teraz', 'bak'] : null}); } }

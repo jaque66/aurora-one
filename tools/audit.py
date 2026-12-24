@@ -34,7 +34,7 @@ TILES = [
     ('energy', 'energy', {}), ('people', 'people', {}), ('entity', 'entity', {'e': TMP}), ('btn', 'entity', {'e': RGB, 'mode': 'button'}),
     ('slider', 'slider', {'e': BLIND}), ('alarm', 'alarm', {}), ('timers', 'timers', {}), ('media', 'media', {'e': TV, 'pw': True}),
     ('media:spk', 'media', {'e': SPK}), ('camera', 'camera', {}), ('notes', 'notes', {}), ('cal', 'cal', {}), ('todo', 'todo', {}),
-    ('gauge', 'gauge', {'e': PM, 'min': 0, 'max': 75}), ('graph', 'graph', {'e': TMP}), ('school', 'school', {}), ('fuel', 'fuel', {}), ('guard', 'guard', {}),
+    ('gauge', 'gauge', {'e': PM, 'min': 0, 'max': 75}), ('graph', 'graph', {'e': TMP}), ('school', 'school', {}), ('fuel', 'fuel', {}), ('guard', 'guard', {}), ('sport', 'sport', {}), ('nba', 'nba', {}),
 ]
 
 

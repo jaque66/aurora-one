@@ -65,10 +65,20 @@ Object.assign(AuroraOneCard.prototype, {
   _spLgN(id) { const x = AO_SP_LG.find((y) => y[0] === id); return x ? aoT(x[1]) : id; },
   _spLoad(k, force) {   /* pobranie z integracji (bufor w integracji; tu: co 5 min, co 1 min gdy trwa mecz) */
     if (!this._hass) return; const S = this._sp = this._sp || {}, s = S[k] = S[k] || {}, P = this._spP(k), sig = k === 'nba' ? 'nba' : P.lg.join(','), live = !!(s.d && Array.isArray(s.d.matches) && s.d.matches.some((m) => m.st === 'in'));
-    if (!this._spInfo && !this._spInfoP) { this._spInfoP = 1; this._hass.callWS({type: 'aurora_one/sport/info'}).then((r) => { this._spInfo = r; this._spH = ''; if (this._vw && (this._vw.k === 'pilka' || this._vw.k === 'nba')) this._pVRender(true); }).catch(() => { this._spInfo = {key: false, quota: null, off: true}; }).then(() => { this._spInfoP = 0; }); }
+    if (!this._spInfo && !this._spInfoP) { this._spInfoP = 1; this._hass.callWS({type: 'aurora_one/sport/info'}).then((r) => { this._spInfo = r; this._spH = ''; if (this._vw && (this._vw.k === 'pilka' || this._vw.k === 'nba')) this._pVRender(true); }).catch((e) => { this._spInfo = {key: false, quota: null, off: !!e && e.code === 'unknown_command'}; }).then(() => { this._spInfoP = 0; }); }
+    if (!s.d && !s.c) { s.c = 1; const c = this._spCacheGet(k, sig); if (c) { s.d = c.d; s.ok = c.at; s.old = 1; } }   /* ostatnie znane wyniki z tego urzadzenia */
     if (s.busy || (!force && s.sig === sig && s.at && Date.now() - s.at < (live ? 60000 : 300000))) return; s.busy = 1;
-    this._hass.callWS({type: 'aurora_one/sport/get', sport: k === 'nba' ? 'nba' : 'soccer', leagues: k === 'nba' ? [] : P.lg}).then((r) => { if (!r || !Array.isArray(r.matches)) throw new Error('bad'); s.d = r; s.err = ''; if (r && r.quota !== undefined && this._spInfo) this._spInfo.quota = r.quota; })
+    this._hass.callWS({type: 'aurora_one/sport/get', sport: k === 'nba' ? 'nba' : 'soccer', leagues: k === 'nba' ? [] : P.lg}).then((r) => { if (!r || !Array.isArray(r.matches)) throw new Error('bad'); this._spKeep(r, s.d); s.d = r; s.err = ''; s.old = 0; s.ok = r.stale ? Date.parse(r.stale) || Date.now() : Date.now(); s.st = !!r.stale; if (!Object.keys(r.errors || {}).some((x) => r.errors[x] !== 'no_key') && !r.stale) this._spCacheSet(k, sig, r); if (r && r.quota !== undefined && this._spInfo) this._spInfo.quota = r.quota; })
       .catch((e) => { s.err = (e && (e.code === 'unknown_command' ? 'old' : e.message)) || String(e); }).then(() => { s.busy = 0; s.at = Date.now(); s.sig = sig; this._spH = ''; if (this._vw && this._vw.k === k) this._pVRender(true); else if (this._pg && !this._vw) { this._pg.bento = null; this._pRender(); } }); },
+  _spKeep(r, o) {   /* liga, ktorej nie udalo sie pobrac: zostaja jej ostatnie znane mecze i tabela */
+    if (!o || !Array.isArray(o.matches)) return; Object.keys(r.errors || {}).forEach((lg) => { if (r.errors[lg] === 'no_key') return; const M = o.matches.filter((m) => m.lg === lg); if (M.length && !r.matches.some((m) => m.lg === lg)) { r.matches = r.matches.concat(M).sort((a, b) => (Date.parse(a.t) || 0) - (Date.parse(b.t) || 0)); } if (o.tables && o.tables[lg] && !(r.tables || {})[lg]) { r.tables = r.tables || {}; r.tables[lg] = o.tables[lg]; } }); },
+  _spCacheSet(k, sig, d) { try { const v = JSON.stringify({sig, at: Date.now(), d}); if (v.length < 400000) localStorage.setItem('aone_spc_' + k, v); } catch (e) { /* ignore */ } },
+  _spCacheGet(k, sig) {   /* najwyzej 3 dni; mecze, ktore w miedzyczasie musialy sie zmienic (trwajace, rozpoczete), sa pomijane */
+    try { const c = JSON.parse(localStorage.getItem('aone_spc_' + k) || 'null'), now = Date.now(); if (!c || c.sig !== sig || !c.d || !Array.isArray(c.d.matches) || now - c.at > 3 * 86400000) return null;
+      c.d.matches = c.d.matches.filter((m) => m.st === 'post' || (m.st === 'pre' && Date.parse(m.t) > now) || now - c.at < 600000); return c; } catch (e) { return null; } },
+  _spOldH(s) {   /* informacja, z kiedy sa dane, gdy zrodlo nie odpowiada */
+    if (!s.d || !s.ok || !(s.err || s.st) || s.err === 'old' || Date.now() - s.ok < 600000) return ''; const d = new Date(s.ok), t = this._spTime(s.ok), day = d.toDateString() === new Date().toDateString() ? '' : d.toLocaleDateString(AO_LNG === 'en' ? 'en-GB' : 'pl-PL', {day: 'numeric', month: 'short'}) + ', ';
+    return `<div class="xserr">${esc(aoT('Źródło nie odpowiada – dane z') + ' ' + day + t)}</div>`; },
   _spTime(t) { const d = new Date(t); return isNaN(d) ? '' : d.toLocaleTimeString(AO_LNG === 'en' ? 'en-GB' : 'pl-PL', {hour: '2-digit', minute: '2-digit'}); },
   _spDay(t) { const d = new Date(t); if (isNaN(d)) return ''; const a = new Date(); a.setHours(0, 0, 0, 0); const b = new Date(d); b.setHours(0, 0, 0, 0); const n = Math.round((b - a) / 86400000);
     return n === 0 ? aoT('Dzisiaj') : n === 1 ? aoT('Jutro') : n === -1 ? aoT('Wczoraj') : d.toLocaleDateString(AO_LNG === 'en' ? 'en-GB' : 'pl-PL', {weekday: 'long', day: 'numeric', month: 'long'}); },
@@ -93,6 +103,7 @@ Object.assign(AuroraOneCard.prototype, {
     const grp = AO_SP_GR.map((g) => `<div class="xsd">${aoT(g[1])}</div><div class="xsg">${AO_SP_LG.filter((x) => x[2] === g[0]).map((x) => `<button class="${P.lg.indexOf(x[0]) >= 0 ? 'on' : ''}" data-a="aosplg" data-v="${x[0]}"${x[2] === 'pl' && !I.key ? ' disabled' : ''}><i>${P.lg.indexOf(x[0]) >= 0 ? '✓' : ''}</i>${esc(aoT(x[1]))}</button>`).join('')}</div>${g[0] === 'pl' ? this._spKeyH(adm, I) : ''}`).join('');
     return `<div class="vc gl"><h4>${aoT('Ligi do śledzenia')}</h4>${grp}<div class="note">${aoT('Wybór lig dotyczy tego urządzenia. Wyniki i terminarze: ESPN (bez klucza) oraz – dla polskich lig – API-Football.')}</div><div class="xsk" style="margin-top:12px"><button data-a="aospcfg">${aoT('Gotowe')}</button></div></div>`; },
   _spKeyH(adm, I) {
+    if (I.off) return `<div class="note">${aoT('Mecze wymagają ponownego uruchomienia Home Assistanta po aktualizacji Aurora One.')}</div>`;
     const q = I.quota != null ? ' · ' + aoT('pozostało dziś') + ': ' + I.quota : '';
     if (I.key) return `<div class="note">${aoT('Klucz API-Football zapisany')}${esc(q)}.</div>${adm ? `<div class="xsk"><button class="sec" data-a="aospkeydel">${aoT('Usuń klucz')}</button></div>` : ''}`;
     return `<div class="note">${aoT('Polskie ligi wymagają darmowego klucza API-Football (100 zapytań dziennie): załóż konto na dashboard.api-football.com i skopiuj klucz z zakładki Account.')}${adm ? '' : ' ' + aoT('Klucz wpisuje administrator.')}</div>${adm ? `<div class="xsk"><input id="aospkey" type="password" autocomplete="off" placeholder="${esc(aoT('Klucz API-Football'))}"><button data-a="aospkey">${aoT('Zapisz klucz')}</button></div>` : ''}`; },
@@ -101,10 +112,10 @@ Object.assign(AuroraOneCard.prototype, {
   _spMini(k, n) {   /* skrot: na zywo + najblizsze (albo ostatnie wyniki) - kafelek i zakladka Powiadomien */
     this._spCss(); this._spLoad(k); const nba = k === 'nba', s = (this._sp || {})[k] || {}, D = s.d, P = this._spP(k);
     if (!nba && !P.lg.length) return `<div class="aosp xsmini"><div class="so-em">${aoT('Wybierz ligi do śledzenia (przycisk Ligi).')}</div></div>`;
-    if (!D) return `<div class="aosp xsmini"><div class="so-em">${s.err ? aoT('Nie udało się pobrać meczów') : aoT('Wczytuję…')}</div></div>`;
+    if (!D) return `<div class="aosp xsmini"><div class="so-em">${s.err === 'old' ? aoT('Mecze wymagają ponownego uruchomienia Home Assistanta po aktualizacji Aurora One.') : s.err ? aoT('Nie udało się pobrać meczów') : aoT('Wczytuję…')}</div></div>`;
     const M = D.matches, tag = !nba && P.lg.length > 1, live = M.filter((m) => m.st === 'in'), up = M.filter((m) => m.st === 'pre'), done = M.filter((m) => m.st === 'post');
     const L = live.concat(up).slice(0, Math.max(n, live.length)), body = L.length ? this._spList(L, nba, tag) : done.length ? this._spList(done.slice(-n), nba, tag, true) : `<div class="so-em">${aoT('Brak meczów w najbliższych dniach')}</div>`;
-    return `<div class="aosp xsmini">${body}</div>`; },
+    return `<div class="aosp xsmini">${this._spOldH(s)}${body}</div>`; },
   _spTile(t, p, nm) { const k = t === 'nba' ? 'nba' : 'pilka', n = +p.cnt || 5;
     return `<div class="so-k st-sp">${nm(k === 'nba' ? 'Koszykówka NBA' : 'Piłka nożna', `<a data-a="go" data-go="${k}">${aoT('Więcej')} ›</a>`)}${this._spMini(k, n)}</div>`; },
   _spRender(vb, k) {
@@ -117,7 +128,7 @@ Object.assign(AuroraOneCard.prototype, {
     let body = '';
     if (!nba && this._spCfg) body = this._spCfgH();
     else if (!nba && !P.lg.length) body = `<div class="vc gl"><div class="empty">${aoT('Wybierz ligi do śledzenia (przycisk Ligi).')}</div></div>`;
-    else if (s.err === 'old') body = `<div class="vc gl"><div class="empty">${aoT('Mecze wymagają ponownego uruchomienia Home Assistanta po aktualizacji Aurora One.')}</div></div>`;
+    else if (s.err === 'old' && !D) body = `<div class="vc gl"><div class="empty">${aoT('Mecze wymagają ponownego uruchomienia Home Assistanta po aktualizacji Aurora One.')}</div></div>`;
     else if (!D) body = `<div class="vc gl"><div class="empty">${s.err ? esc(aoT('Nie udało się pobrać meczów') + ': ' + s.err) : aoT('Wczytuję…')}</div></div>`;
     else {
       const E = D.errors || {}, errs = Object.keys(E).filter((x) => nba || P.f === 'all' || P.f === x).map((x) => (nba ? 'NBA' : this._spLgN(x)) + ': ' + aoT(E[x] === 'no_key' ? 'wymaga klucza API-Football' : E[x] === 'quota' ? 'wyczerpany dzienny limit API-Football' : 'nie udało się pobrać')), eh = errs.length ? `<div class="xserr">${esc(errs.join(' · '))}</div>` : '';
@@ -131,7 +142,7 @@ Object.assign(AuroraOneCard.prototype, {
           : `${live.length ? `<div class="vc gl"><h4>${aoT('Na żywo')}</h4>${live.map((m) => this._spRow(m, nba, tag)).join('')}</div>` : ''}<div class="vc gl">${eh}${up.length ? this._spList(up, nba, tag) : `<div class="empty">${aoT('Brak meczów w najbliższych dniach')}</div>`}</div>`;
       }
     }
-    const h = `<div class="aosp"><div class="xsch">${chips}</div>${body}</div>`;
+    const h = `<div class="aosp"><div class="xsch">${chips}</div>${this._spCfg && !nba ? '' : this._spOldH(s)}${body}</div>`;
     if (this._spH !== h || !vb.querySelector('.aosp')) { const y = vb.scrollTop; this._spH = h; vb.innerHTML = h; vb.scrollTop = y; } },
   _spAct(a, b) {
     const k = this._vw && this._vw.k === 'nba' ? 'nba' : 'pilka', P = this._spP(k);

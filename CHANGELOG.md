@@ -2,6 +2,15 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.1.0-beta.2 (2026-12-24) – wydanie testowe
+
+- **Ustawienia domu → Widoki** – lista wszystkich widoków z przełącznikami. Odznaczony widok znika z menu i z docka na wszystkich urządzeniach (kafelki, które go otwierają, działają dalej). Tu włącza się też Formułę 1, Piłkę nożną i Koszykówkę NBA (wcześniej w zakładce Inne).
+- Ustawienia domu → Urządzenia do pilnowania: drugie pole to przełącznik „ważne” (czerwone powiadomienie). Wcześniej formularz pokazywał je jako nazwę („true” / „false”), a jego edycja mogła zmienić zwykłe powiadomienie w ważne.
+- Ustawienia domu: wyczyszczone pole liczbowe (np. minimum wilgotności) wraca do wartości domyślnej zamiast zapisywać 0; ponowne wpisanie tej samej wartości nie oznacza już niezapisanych zmian; przy pokoju z obszarem widać odtwarzacze dobrane z obszaru.
+- Termostat pokoju wybrany w Ustawieniach domu (albo w kreatorze) jest widoczny także na kafelku i w oknie pokoju – wcześniej tylko w widoku pokoju i w Ogrzewaniu.
+- Piłka nożna i NBA: gdy źródło wyników nie odpowiada, zostają ostatnie znane mecze i tabele z informacją, z której godziny są dane (także po odświeżeniu strony); awaria jednej ligi nie usuwa jej meczów z listy.
+- Po aktualizacji bez ponownego uruchomienia Home Assistanta administrator dostaje w Zdrowiu systemu i w powiadomieniach wpis „Dokończ aktualizację Aurora One”, a widok i kafelki meczów mówią wprost, że potrzebny jest restart.
+
 ## 2.1.0-beta.1 (2026-12-23) – wydanie testowe
 
 - Nowa numeracja wersji: poprawki podnoszą trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Numer wersji integracji w Home Assistancie zgadza się teraz z numerem wydania.

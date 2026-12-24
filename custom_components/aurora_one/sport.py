@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -62,6 +63,7 @@ class Sport:
         self.cache: dict[str, tuple[float, object]] = {}
         self.locks: dict[str, asyncio.Lock] = {}
         self.af_ids: dict[str, int] = {}
+        self.stale: dict[str, float] = {}   # klucz bufora -> czas (unix) starych danych oddanych po bledzie zrodla
 
     async def load(self) -> None:
         data = await self.store.async_load() or {}
@@ -90,9 +92,11 @@ class Sport:
             except Exception as err:  # noqa: BLE001 - blad sieci: oddaj stare dane, jesli sa
                 if hit:
                     _LOGGER.debug("sport %s: %s (stare dane)", ck, err)
+                    self.stale[ck] = time.time() - (time.monotonic() - hit[0])
                     return hit[1]
                 raise
             self.cache[ck] = (time.monotonic(), val)
+            self.stale.pop(ck, None)
             return val
 
     async def _json(self, url: str, params: dict | None = None, headers: dict | None = None):
@@ -299,7 +303,11 @@ class Sport:
                 _LOGGER.debug("sport %s: %s", lg, err)
 
         L = ["nba"] if sport == "nba" else [x for x in dict.fromkeys(leagues) if x in ESPN_SOCCER or x in AF_LEAGUES][:20]
+        mine = lambda ck: any(p in L for p in re.split("[:/]", ck))  # noqa: E731
+        for ck in [ck for ck in self.stale if mine(ck)]:   # wpisy sprzed tego pobrania (nieaktualne klucze dni / miesiecy)
+            self.stale.pop(ck, None)
         await asyncio.gather(*(one(x) for x in L))
+        old = [t for ck, t in self.stale.items() if mine(ck)]
         seen, out = set(), []
         for m in matches:
             try:
@@ -311,7 +319,8 @@ class Sport:
             seen.add(m["id"])
             out.append(m)
         out.sort(key=lambda m: m["t"])
-        return {"matches": out, "tables": tables, "errors": errors, "quota": self.quota, "at": now.isoformat()}
+        return {"matches": out, "tables": tables, "errors": errors, "quota": self.quota, "at": now.isoformat(),
+                "stale": datetime.fromtimestamp(min(old), timezone.utc).isoformat() if old else None}
 
 
 async def async_setup_sport(hass: HomeAssistant) -> None:
