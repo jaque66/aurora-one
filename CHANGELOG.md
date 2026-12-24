@@ -8,7 +8,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - Automat można wyłączyć w kafelku (stały zestaw) albo na jednym urządzeniu (Ustawienia → Wygląd → „Na teraz – automatyczny dobór”), a bieżący zestaw przypiąć pinezką. W edytorze: co może się pojawiać, godziny pór dnia, liczba kafelków, kamera i lista zadań.
 - **„Dlaczego?”** – w oknie urządzenia (przytrzymanie światła, okna termostatu, rolety, wentylatora, przełącznika itd.) widać, co je ostatnio włączyło lub wyłączyło: automatyzacja (z nazwą i tym, co ją wyzwoliło), skrypt, osoba, asystent głosowy, inne urządzenie albo samo urządzenie (przycisk, pilot, aplikacja producenta). Pod spodem lista wcześniejszych zmian z 3 dni. Dane pochodzą z dziennika Home Assistanta.
 
-## 2.1.0-beta.3 (w przygotowaniu) – wydanie testowe
+## 2.1.0-beta.3 (2026-12-24) – wydanie testowe
 
 - Dotknięcia po zapisaniu ustawień: po każdej zmianie konfiguracji (np. „Zapisz” w Ustawieniach domu, także z innego urządzenia) otwarty dashboard liczył każde dotknięcie podwójnie aż do odświeżenia strony – światło włączało się i od razu gasło. Teraz dotknięcie działa zawsze raz.
 
