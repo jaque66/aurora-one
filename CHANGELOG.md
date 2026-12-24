@@ -7,6 +7,8 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Kafelek „Na teraz”** – dashboard, który sam się zmienia. Kafelek pokazuje od 1 do 4 zwykłych kafelków dobranych do pory dnia (poranek, dzień, wieczór, noc), obecności (osobny zestaw, gdy nikogo nie ma w domu) i tego, co się dzieje: alarm, minutnik, trwający mecz, muzyka, sprzątanie. Zmienia się spokojnie – najwyżej co 5 minut w tej samej porze i nigdy tuż po dotknięciu; tylko alarm pojawia się od razu. Reszta układu zostaje na miejscu.
 - Automat można wyłączyć w kafelku (stały zestaw) albo na jednym urządzeniu (Ustawienia → Wygląd → „Na teraz – automatyczny dobór”), a bieżący zestaw przypiąć pinezką. W edytorze: co może się pojawiać, godziny pór dnia, liczba kafelków, kamera i lista zadań.
 - **„Dlaczego?”** – w oknie urządzenia (przytrzymanie światła, okna termostatu, rolety, wentylatora, przełącznika itd.) widać, co je ostatnio włączyło lub wyłączyło: automatyzacja (z nazwą i tym, co ją wyzwoliło), skrypt, osoba, asystent głosowy, inne urządzenie albo samo urządzenie (przycisk, pilot, aplikacja producenta). Pod spodem lista wcześniejszych zmian z 3 dni. Dane pochodzą z dziennika Home Assistanta.
+- **Własne menu „Światła” z docka** – Ustawienia domu → Menu świateł (albo „Edytuj menu” na dole samego menu, dla administratora): wybór świateł, kolejność, nazwy i ikony, bez wpływu na pokoje i kafelki. Bez własnej listy menu układa się samo, jak dotąd.
+
 ## 2.1.0-beta.4 (w przygotowaniu) – wydanie testowe
 
 - Okno powiadomień (dzwoneczek w nagłówku widoku): aktualna zakładka jest podkreślona równą linią, jak na kafelku Powiadomienia – wcześniej podkreślenie zawijało się na końcach.

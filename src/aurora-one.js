@@ -1,8 +1,8 @@
 /* Aurora One - jeden kafelkowy dashboard Home Assistant; wyglad (Studio, Pulse...) to motyw.
    Zrodlo: src/aurora-one.js (edytowane bezposrednio). Budowanie i instalacja: python3 tools/build.py <wersja>.
    Punkt startowy: Aurora Studio 4.0.2 (Aurora Manager, zarchiwizowany). */
-let PC = {"rooms": [], "out": {"t": "", "h": "", "weather": ""}, "pm": "", "purifier": "", "fuel": [], "cal": [], "calDays": 2, "lightsOff": [], "mute": "", "wash": {"status": "", "end": "", "idle": [], "phase": {}}, "gas": "", "floodK": "", "floodL": "", "alarm": "", "alarmSw": "", "door": "", "bats": [], "temps": [], "hums": [], "humMin": 35, "humMax": 60, "offline": [], "events": [], "f1": {"on": false}, "tab": {"bat": "", "chg": ""}, "reminders": [], "remSlots": [], "remWarn": 3, "order": [], "hide": [], "pipeline": "", "warn": "", "media": {"active": "", "radio": "", "tvs": []}, "server": {"nodes": [], "guests": [], "storages": []}};
-const PC_EMPTY = {"rooms": [], "out": {"t": "", "h": "", "weather": ""}, "pm": "", "purifier": "", "fuel": [], "cal": [], "calDays": 2, "lightsOff": [], "mute": "", "wash": {"status": "", "end": "", "idle": [], "phase": {}}, "gas": "", "floodK": "", "floodL": "", "alarm": "", "alarmSw": "", "door": "", "bats": [], "temps": [], "hums": [], "humMin": 35, "humMax": 60, "offline": [], "events": [], "f1": {"on": false}, "tab": {"bat": "", "chg": ""}, "reminders": [], "remSlots": [], "remWarn": 3, "order": [], "hide": [], "pipeline": "", "warn": "", "media": {"active": "", "radio": "", "tvs": []}, "server": {"nodes": [], "guests": [], "storages": []}};
+let PC = {"rooms": [], "out": {"t": "", "h": "", "weather": ""}, "pm": "", "purifier": "", "fuel": [], "cal": [], "calDays": 2, "lightsOff": [], "lightMenu": [], "mute": "", "wash": {"status": "", "end": "", "idle": [], "phase": {}}, "gas": "", "floodK": "", "floodL": "", "alarm": "", "alarmSw": "", "door": "", "bats": [], "temps": [], "hums": [], "humMin": 35, "humMax": 60, "offline": [], "events": [], "f1": {"on": false}, "tab": {"bat": "", "chg": ""}, "reminders": [], "remSlots": [], "remWarn": 3, "order": [], "hide": [], "pipeline": "", "warn": "", "media": {"active": "", "radio": "", "tvs": []}, "server": {"nodes": [], "guests": [], "storages": []}};
+const PC_EMPTY = {"rooms": [], "out": {"t": "", "h": "", "weather": ""}, "pm": "", "purifier": "", "fuel": [], "cal": [], "calDays": 2, "lightsOff": [], "lightMenu": [], "mute": "", "wash": {"status": "", "end": "", "idle": [], "phase": {}}, "gas": "", "floodK": "", "floodL": "", "alarm": "", "alarmSw": "", "door": "", "bats": [], "temps": [], "hums": [], "humMin": 35, "humMax": 60, "offline": [], "events": [], "f1": {"on": false}, "tab": {"bat": "", "chg": ""}, "reminders": [], "remSlots": [], "remWarn": 3, "order": [], "hide": [], "pipeline": "", "warn": "", "media": {"active": "", "radio": "", "tvs": []}, "server": {"nodes": [], "guests": [], "storages": []}};
 const PC0 = PC;
 const PAL = {   // jasny motyw: [tlo kafla, akcent]; ciemny wylicza sie w CSS
   lav: ['#e6dcff', '#8f78e0'], peach: ['#ffe0cf', '#f08a5d'], butter: ['#fff3c4', '#d9a521'], rose: ['#ffd9e6', '#e5719a'],
@@ -3628,7 +3628,7 @@ class AuroraPulseCard extends AuroraBase {
     /* swiatla: wszystkie wlaczniki w jednym miejscu (dlugie przytrzymanie = jasnosc / kolor) */
     const seen = new Set(), LP = []; (PC.rooms || []).forEach((r) => (r.dev || []).forEach((x) => { if (/^(light|switch)\./.test(x[0]) && !(x[3] && x[3].room) && !/hdmi/i.test(x[1] + ' ' + x[0]) && !seen.has(x[0]) && this._hass.states[x[0]]) { seen.add(x[0]); LP.push([x[0], x[1], /(piec|blat)/.test(x[0]) ? 'mdi:led-strip-variant' : x[2], r.name]); } }));
     (PC.lightsOff || []).forEach((e) => { if (!seen.has(e) && this._hass.states[e]) { seen.add(e); LP.push([e, String(this._hass.states[e].attributes.friendly_name || e), 'mdi:lightbulb-outline', '']); } });
-    const nOn = LP.filter((x) => this._s(x[0]) === 'on').length; this._pLP = LP; const dl = this.shadowRoot.getElementById('dlt'); if (dl) dl.classList.toggle('lit', nOn > 0);
+    this._pLP = LP; const nOn = this._pLMenu().filter((x) => this._s(x[0]) === 'on').length; const dl = this.shadowRoot.getElementById('dlt'); if (dl) dl.classList.toggle('lit', nOn > 0);
     try { this._pBento({iss, alOn, ch, lOn, lAll, rooms, wx, ot, oh, air, LP, hp, hpC}); } catch (e) { /* ekran Kafelki nie moze zablokowac reszty karty */ }
     if (!this._mqMO) { this._mqDirty = true; try { this._mqMO = new MutationObserver(() => { this._mqDirty = true; }); this._mqMO.observe(this.shadowRoot, {childList: true, subtree: true}); } catch (x) { this._mqMO = 1; } }   /* przewijane napisy: sprawdzaj tylko po zmianie zawartosci */
     if (!this._mqT) this._mqT = setInterval(() => { if (this.isConnected && this._mqDirty) { this._mqDirty = false; this._pMarq(); } }, 1500);
@@ -4157,7 +4157,7 @@ class AuroraPulseCard extends AuroraBase {
     this._nlT = setInterval(chk, 2000); setTimeout(chk, 300); }
   _pStoNavLit(id) {   /* ikona paska/docka swieci, gdy w tym widoku jest wlaczone swiatlo z kafelkow */
     try { if (!this._pStudio() || this._pStoSv()) return false; const LP = (this._pLP || []).map((x) => x[0]), isL = (e) => /^(light|switch)\./.test(e) && !/browser_mod/i.test(e), lit = (L) => L.some((e) => isL(e) && this._s(e) === 'on');
-      if (id === 'lights') return lit(LP.length ? LP : Object.keys(this._hass.states).filter((e) => /^light\./.test(e) && this._aVis(e)));
+      if (id === 'lights') return lit(this._pLMOwn() ? this._pLMenu().map((x) => x[0]) : LP.length ? LP : Object.keys(this._hass.states).filter((e) => /^light\./.test(e) && this._aVis(e)));
       const C = this._lyOv && this._lyOv.studio; if (!C || !C.tiles) return false; let V = null; if (id === 'home') V = C; else if (/^sv:/.test(id)) V = (C.views || {})[id.slice(3)]; if (!V || !V.tiles) return false;
       const dev = this._tb ? (this._pDev() === 'desktop' ? 'desktop' : 'tablet') : 'phone', pos = (V[dev] && V[dev].pos) || null, E = [];
       Object.keys(V.tiles).forEach((k) => { if (pos && !pos[k]) return; const T = this._aTE(V.tiles[k] || {}) || {}, P = T.p || {}; if (T.t === 'lights') (Array.isArray(P.e) && P.e.length ? P.e : LP).forEach((e) => E.push(e)); else if (T.t === 'entity' && P.e) E.push(P.e); });
@@ -4453,6 +4453,11 @@ class AuroraPulseCard extends AuroraBase {
       <button class="rt all" style="--i:${rooms.length};--rc:${aoTc(hs.a)}" data-a="go" data-go="klimat"><span class="ri"><ha-icon icon="mdi:thermometer-lines"></ha-icon></span><span><b>Klimat w całym domu</b><small>temperatury, wilgotność, wykresy</small></span></button></div>`;
     this._pOv('rmenu');
   }
+  _pLMRaw() { const c = this._aCfgPend && AO_CF.c && AO_CF.c.cfg, L = c ? c.lightMenu : PC.lightMenu; return Array.isArray(L) ? L : []; }   /* zapis w otwartych Ustawieniach domu: menu od razu nowe (reszta karty po zamknieciu widoku) */
+  _pLMOwn() { return this._pLMRaw().some((x) => x && (Array.isArray(x) ? x[0] : x)); }
+  _pLMenu() {   /* 2.2: menu „Swiatla” z docka: wlasna lista (cfg.lightMenu: [encja, nazwa, ikona]) albo automatyczna z pokoi */
+    const LP = this._pLP || []; if (!this._pLMOwn()) return LP; const st = this._hass.states, seen = new Set();
+    return this._pLMRaw().map((x) => (Array.isArray(x) ? x : [x])).filter((x) => x[0] && st[x[0]] && !seen.has(x[0]) && seen.add(x[0])).map((x) => { const q = LP.find((y) => y[0] === x[0]) || [], a = st[x[0]].attributes || {}; return [x[0], x[1] || q[1] || a.friendly_name || x[0], x[2] || q[2] || a.icon || 'mdi:lightbulb-outline', q[3] || '']; }); }
   _pMI(e) { if (!e || !this._hass || !this._hass.states[e]) return; if (/^media_player\./.test(e)) { this._mpE = e; this._pSheet('mplayer'); return; } if (/^light\./.test(e)) { this._lE = e; this._pSheet('light'); } else { this._miE = e; this._pSheet('ent'); } }   /* szczegoly encji w oknie karty */
   _pSheet(kind) {
     const sh = this.shadowRoot.getElementById('sh'); let h = '<div class="gp"></div>';
@@ -4498,8 +4503,9 @@ class AuroraPulseCard extends AuroraBase {
         <label class="ck"><input id="ma" type="checkbox" ${ascii ? 'checked' : ''}> Zamień polskie znaki na bezogonkowe</label>
         <div id="mm" class="efm"></div><div class="tw"><button type="button" class="btn2" data-a="closeov">Anuluj</button><button type="submit" class="btn2 pri2">Wyślij</button></div></form>`;
     } else if (kind === 'lights') {
-      const LP = this._pLP || [], nOn = LP.filter((x) => this._s(x[0]) === 'on').length;
+      const LP = this._pLMenu(), own = this._pLMOwn(), nOn = (own ? (PC.lightsOff || []).map((e) => [e]) : LP).filter((x) => this._s(x[0]) === 'on').length;   /* wlasne menu: licznik = to, co zgasi przycisk */
       h += `<h2>Światła · ${nOn ? nOn + ' włączone' : 'zgaszone'}</h2><button class="row${nOn ? ' on' : ''}" data-a="lightsoff" style="margin-bottom:10px"><ha-icon icon="mdi:lightbulb-off-outline"></ha-icon><div><b>Zgaś wszystkie światła</b><small>${nOn ? nOn + ' włączone' : 'wszystko zgaszone'}</small></div></button><div class="lts" style="padding:0">${LP.map((x) => `<button class="lp${this._s(x[0]) === 'on' ? ' on' : ''}" data-a="tg" data-e="${esc(x[0])}"><ha-icon icon="${x[2] || 'mdi:lightbulb-outline'}"></ha-icon><span><b>${esc(x[1])}</b>${(x[3] || this._pBp(x[0])) ? `<small>${this._pBp(x[0]) ? `<em class="bp">${this._pBp(x[0])}</em>` : ''}${x[3] && this._pBp(x[0]) ? ' · ' : ''}${esc(x[3] || '')}</small>` : ''}</span></button>`).join('')}</div>`;
+      if ((this._hass.user || {}).is_admin) h += '<button class="row" data-a="lmed" style="margin-top:10px"><ha-icon icon="mdi:pencil-outline"></ha-icon><div><b>Edytuj menu</b><small>wybór świateł, kolejność, nazwy</small></div></button>';
     } else if (kind === 'evdel') {
       const e = this._pEvSel; if (!e) return; const rec = !!e.rid, hm = e.ad ? 'cały dzień' : String(e.s.getHours()).padStart(2, '0') + ':' + String(e.s.getMinutes()).padStart(2, '0');
       h += `<h2>Usunąć wydarzenie?</h2><div class="vc gl"><b>${esc(e.t)}</b><div style="opacity:.75;font-size:13px;margin-top:4px">${e.s.getDate()} ${MONTHS[e.s.getMonth()]} · ${hm}${rec ? ' · wydarzenie cykliczne' : ''}</div></div>`
@@ -5613,6 +5619,7 @@ class AuroraPulseCard extends AuroraBase {
     if (a === 'nqa') { const [dm, sv] = String(b.dataset.sv || '').split('.'), E = String(b.dataset.e || '').split(',').filter(Boolean); if (dm && sv && E.length) { this._call(dm, sv, {entity_id: E}); this._pToast('Wykonano: ' + b.textContent.trim()); } return; }   /* szybka akcja z powiadomienia */
     if (a === 'nsz') { const S = this._aSnz(); S[b.dataset.t] = Date.now() + 3600000; try { localStorage.setItem('aone_snz', JSON.stringify(S)); } catch (x) { /* ignore */ } this._aSnzC = null; this._pToast('Odłożono na godzinę'); this._pg.bento = null; this._pRender(); return; }   /* odloz powiadomienie */
     if (a === 'aocln') { this._pOpen('porzadki'); return; }
+    if (a === 'lmed') { const H = this._aHs; if (this._vw && this._vw.k === 'dom' && H && H.el && H.el.isConnected) { this._pOv(null); this._aHsAct('tab', {v: 'lmenu'}); return; } this._aHs = Object.assign(H || {}, {tab: 'lmenu'}); this._pOv(null); this._pOpen('dom'); return; }
     if (a === 'aohs') { this._pOpen('dom'); return; }
     if (a === 'aont') { e.stopPropagation(); this._aNtOpen(); return; }
     if (a === 'aovst') { e.stopPropagation(); this._pRepl = true; this._pOpen('ustawienia'); return; }
