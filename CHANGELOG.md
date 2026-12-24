@@ -2,6 +2,15 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.2.0 (w przygotowaniu)
+
+- **Kafelek „Na teraz”** – dashboard, który sam się zmienia. Kafelek pokazuje od 1 do 4 zwykłych kafelków dobranych do pory dnia (poranek, dzień, wieczór, noc), obecności (osobny zestaw, gdy nikogo nie ma w domu) i tego, co się dzieje: alarm, minutnik, trwający mecz, muzyka, sprzątanie. Zmienia się spokojnie – najwyżej co 5 minut w tej samej porze i nigdy tuż po dotknięciu; tylko alarm pojawia się od razu. Reszta układu zostaje na miejscu.
+- Automat można wyłączyć w kafelku (stały zestaw) albo na jednym urządzeniu (Ustawienia → Wygląd → „Na teraz – automatyczny dobór”), a bieżący zestaw przypiąć pinezką. W edytorze: co może się pojawiać, godziny pór dnia, liczba kafelków, kamera i lista zadań.
+
+## 2.1.0-beta.3 (w przygotowaniu) – wydanie testowe
+
+- Dotknięcia po zapisaniu ustawień: po każdej zmianie konfiguracji (np. „Zapisz” w Ustawieniach domu, także z innego urządzenia) otwarty dashboard liczył każde dotknięcie podwójnie aż do odświeżenia strony – światło włączało się i od razu gasło. Teraz dotknięcie działa zawsze raz.
+
 ## 2.1.0-beta.2 (2026-12-24) – wydanie testowe
 
 - **Ustawienia domu → Widoki** – lista wszystkich widoków z przełącznikami. Odznaczony widok znika z menu i z docka na wszystkich urządzeniach (kafelki, które go otwierają, działają dalej). Tu włącza się też Formułę 1, Piłkę nożną i Koszykówkę NBA (wcześniej w zakładce Inne).
