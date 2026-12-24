@@ -81,6 +81,10 @@ const AO_TS = {
   rpanel: [{t: 'blk', b: 'rpanel', ks: ['alt', 'e1', 'nm', 'r', 's', 'es']}],
   lightgrid: [{t: 'blk', b: 'lightgrid', ks: ['e', 'exi', 'exn', 'n', 'lay']}],
   scenes: [{t: 'blk', b: 'scenes', ks: ['cf', 'e', 'exi', 'exn', 'n']}],
+  now: [{k: 'auto', t: 'bool', l: 'Dobieraj automatycznie', d: true}, {t: 'note', sub: 'Włączone: kafelki zmieniają się wg pory dnia, obecności i tego, co dzieje się w domu. Wyłączone: stały zestaw. Na pojedynczym urządzeniu wyłączysz to w Ustawienia → Wygląd.'},
+    {k: 'cnt', t: 'sel', l: 'Najwyżej kafelków naraz', o: [1, 2, 4].map((x) => [String(x), String(x)]), num: true, e: 'domyślnie (3)'}, {k: 'hide', t: 'list', inv: true, l: 'Co może się pojawiać', o: () => Object.keys(AO_NOW_K).map((k) => [k, AO_NOW_K[k]]), hmax: 260},
+    {k: 'away', t: 'bool', l: 'Osobny zestaw, gdy nikogo nie ma w domu', d: true, show: (p) => p.auto !== false}, {k: 'hm', t: 'num', l: 'Poranek od godziny', ph: '6', show: (p) => p.auto !== false}, {k: 'hd', t: 'num', l: 'Dzień od godziny', ph: '9', show: (p) => p.auto !== false}, {k: 'he', t: 'num', l: 'Wieczór od godziny', ph: '16', show: (p) => p.auto !== false}, {k: 'hn', t: 'num', l: 'Noc od godziny', ph: '22', show: (p) => p.auto !== false},
+    {k: 'cam', t: 'ent', l: 'Kamera', re: /^camera\./, e: 'pierwsza widoczna'}, {k: 'td', t: 'ent', l: 'Lista zadań', re: /^todo\./, e: 'pierwsza widoczna'}, {k: 'head', t: 'bool', l: 'Nagłówek z porą i przypinaniem', d: true}, AO_TS_NAME],
   sport: [{k: 'cnt', t: 'sel', l: 'Liczba meczów', o: [3, 4, 5, 6, 8, 10].map((x) => [String(x), String(x)]), num: true, e: 'domyślnie (5)'}], nba: [{k: 'cnt', t: 'sel', l: 'Liczba meczów', o: [3, 4, 5, 6, 8, 10].map((x) => [String(x), String(x)]), num: true, e: 'domyślnie (5)'}],
   clockhouse: [], energy: [], fuel: [], house: [], school: [],   /* bez opcji tresci: polozenie, rozmiar, styl, akcje, widocznosc */
 };
