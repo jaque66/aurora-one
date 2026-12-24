@@ -1,4 +1,4 @@
-/* Aurora One 2.1.0-beta.2 */
+/* Aurora One 2.1.0-dev.21 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -3544,7 +3544,8 @@ class AuroraPulseCard extends AuroraBase {
       <div id="ov"><div class="bd" data-a="closeov"></div><div id="menu" style="display:none"></div><div id="rmn" class="gl" style="display:none"></div><div id="sh" class="gl" style="display:none"></div></div><div id="alm"></div><div id="toast"></div></div>`;
     this._built = true; this._pg = {}; this._fxK = ''; this._pDk = null;
     this._pTb(); if (!this._pRz) { this._pRz = () => this._pTb(); window.addEventListener('resize', this._pRz); }
-    const r = this.shadowRoot; this._root = r.getElementById('root'); this._scr = r.getElementById('scroll'); if (this._scr && !this._pScL) { this._pScL = () => { if (!this._pScOn) { this._pScOn = true; this._root.classList.add('scr'); } clearTimeout(this._pScT); this._pScT = setTimeout(() => { this._pScOn = false; this._root.classList.remove('scr'); }, 160); }; this._root.addEventListener('scroll', this._pScL, {passive: true, capture: true});   /* capture: przewijanie dowolnej listy (tablet: kolumny) */ }   /* telefon: na czas przewijania wstrzymaj animacje (glicze kafelkow i pulsu) */
+    const r = this.shadowRoot; this._root = r.getElementById('root'); this._scr = r.getElementById('scroll'); if (this._scr) { this._pScL = () => { if (!this._pScOn) { this._pScOn = true; this._root.classList.add('scr'); } clearTimeout(this._pScT); this._pScT = setTimeout(() => { this._pScOn = false; this._root.classList.remove('scr'); }, 160); }; this._root.addEventListener('scroll', this._pScL, {passive: true, capture: true});   /* capture: przewijanie dowolnej listy (tablet: kolumny) */ }   /* telefon: na czas przewijania wstrzymaj animacje (glicze kafelkow i pulsu) */
+    if (!this._pLisR) { this._pLisR = 1;   /* raz na karte: setConfig wraca po kazdej zmianie konfiguracji w integracji, a shadowRoot zostaje (inaczej kazde dotkniecie liczyloby sie podwojnie) */
     r.addEventListener('click', (e) => this._pclick(e));
     r.addEventListener('pointerdown', (e) => { const t = e.target.closest && e.target.closest('[data-a="tg"]'); if (!t || !/^light\./.test(t.dataset.e || '')) return; const o = this._hass && this._hass.states[t.dataset.e], M = (o && o.attributes.supported_color_modes) || []; if (!M.some((m) => m !== 'onoff')) return; this._lx = e.clientX; this._ly = e.clientY; clearTimeout(this._lpT); this._lpT = setTimeout(() => { this._lpFired = true; if (navigator.vibrate) { try { navigator.vibrate(15); } catch (x) { /* ignore */ } } this._lE = t.dataset.e; this._pSheet('light'); }, 480); });
     r.addEventListener('pointerdown', (e) => { if (e.target.type === 'range') this._lDrag = 1; });
@@ -3576,6 +3577,7 @@ class AuroraPulseCard extends AuroraBase {
     r.addEventListener('submit', (e) => { const tf = e.target.closest && e.target.closest('#tdf'); if (tf) { e.preventDefault(); const inp = r.getElementById('tdn'), tx = inp.value.trim(); if (!tx || !this._pTdEdit()) return; inp.value = ''; this._call('todo', 'add_item', {entity_id: this._tdSel, item: tx}); const c = this._tdC && this._tdC[this._tdSel]; if (c) c.sig = ''; setTimeout(() => this._pTdLoad(this._tdSel), 400); setTimeout(() => this._pTdLoad(this._tdSel), 1500); return; } });
     r.addEventListener('change', (e) => { const t = e.target; if (t && t.dataset && t.dataset.a === 'tdren' && this._pTdEdit()) { const v = t.value.trim(); if (v) this._call('todo', 'update_item', {entity_id: t.dataset.e, item: t.dataset.u, rename: v}); } });
     r.addEventListener('submit', (e) => { const f = e.target.closest('#askf'); if (!f) return; e.preventDefault(); const inp = r.getElementById('asktx'), tx = inp.value.trim(); if (!tx) return; inp.value = ''; this._askSend(tx); });
+    }
     const orb = r.getElementById('orb');
     orb.addEventListener('pointerdown', (e) => this._lpDown(e, '#orb', () => { this._lpFired = true; if (navigator.vibrate) { try { navigator.vibrate(15); } catch (x) { /* ignore */ } } this._pOpen('asystent'); }));
     ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => orb.addEventListener(ev, () => this._lpUp()));
