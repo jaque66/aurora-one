@@ -3217,6 +3217,7 @@ class AuroraPulseCard extends AuroraBase {
     r.addEventListener('pointerdown', (e) => { if (this._stEd && e.target.closest && e.target.closest('.st-f')) this._stEdDown(e); });   /* edytor Studio */
     r.addEventListener('pointerdown', () => { if (this._pStudio() && this._pStoSv() && !this._stEd && /\/wygaszacz\/?$/.test(location.pathname)) { const HOME = '/' + location.pathname.split('/')[1] + '/home'; try { history.replaceState(null, '', HOME); window.dispatchEvent(new CustomEvent('location-changed', {detail: {replace: true}})); } catch (x) { /* ignore */ } } });   /* wygaszacz Studio: dotkniecie wraca do dashboardu */
     r.addEventListener('pointerdown', (e) => { const t = e.target.closest && e.target.closest('#bnav .bo'); if (!t) return; this._lx = e.clientX; this._ly = e.clientY; clearTimeout(this._lpT); this._lpT = setTimeout(() => { this._lpFired = true; if (navigator.vibrate) { try { navigator.vibrate(15); } catch (x) { /* ignore */ } } this._pOpen('asystent'); }, 480); });   /* pasek Kafelek / Studio: przytrzymanie asystenta = jego widok */
+    this._aWhyLis(r);   /* 2.2: przytrzymanie urzadzenia w widoku = okno z „Dlaczego?” */
     r.addEventListener('pointerup', () => { setTimeout(() => { this._lDrag = 0; }, 300); });
     r.addEventListener('pointermove', (e) => { if (this._lpT && Math.hypot(e.clientX - this._lx, e.clientY - this._ly) > 10) this._lpUp(); });
     ['pointerup', 'pointercancel'].forEach((ev) => r.addEventListener(ev, () => this._lpUp()));
@@ -4457,7 +4458,8 @@ class AuroraPulseCard extends AuroraBase {
   _pLMOwn() { return this._pLMRaw().some((x) => x && (Array.isArray(x) ? x[0] : x)); }
   _pLMenu() {   /* 2.2: menu „Swiatla” z docka: wlasna lista (cfg.lightMenu: [encja, nazwa, ikona]) albo automatyczna z pokoi */
     const LP = this._pLP || []; if (!this._pLMOwn()) return LP; const st = this._hass.states, seen = new Set();
-    return this._pLMRaw().map((x) => (Array.isArray(x) ? x : [x])).filter((x) => x[0] && st[x[0]] && !seen.has(x[0]) && seen.add(x[0])).map((x) => { const q = LP.find((y) => y[0] === x[0]) || [], a = st[x[0]].attributes || {}; return [x[0], x[1] || q[1] || a.friendly_name || x[0], x[2] || q[2] || a.icon || 'mdi:lightbulb-outline', q[3] || '']; }); }
+    return this._pLMRaw().map((x) => (Array.isArray(x) ? x : [x])).filter((x) => x[0] && st[x[0]] && !seen.has(x[0]) && seen.add(x[0])).map((x) => { const q = LP.find((y) => y[0] === x[0]) || [], a = st[x[0]].attributes || {}; return [x[0], x[1] || q[1] || a.friendly_name || x[0], x[2] || q[2] || a.icon || 'mdi:lightbulb-outline', q[3] || this._pLMRoom(x[0])]; }); }
+  _pLMRoom(e) { const r = (PC.rooms || []).find((y) => (y.dev || []).some((d) => (Array.isArray(d) ? d[0] : d) === e)); return (r && r.name) || (this._pArea ? this._pArea(e) : '') || ''; }   /* pomieszczenie swiatla spoza automatycznej listy: pokoj z dashboardu albo obszar HA */
   _pMI(e) { if (!e || !this._hass || !this._hass.states[e]) return; if (/^media_player\./.test(e)) { this._mpE = e; this._pSheet('mplayer'); return; } if (/^light\./.test(e)) { this._lE = e; this._pSheet('light'); } else { this._miE = e; this._pSheet('ent'); } }   /* szczegoly encji w oknie karty */
   _pSheet(kind) {
     const sh = this.shadowRoot.getElementById('sh'); let h = '<div class="gp"></div>';
@@ -4580,7 +4582,7 @@ class AuroraPulseCard extends AuroraBase {
         + (iss.length ? '<h2 style="margin-top:16px;font-size:15px;opacity:.85">Uwagi — dotknij, aby rozwinąć</h2>' + iss.map((i) => { const k = key(i), det = (i.sub ? `<p>${esc(i.sub)}</p>` : '') + (i.more || []).filter((x) => x && x[1]).map((x) => `<div class="kvl"><span>${esc(x[0])}</span><b>${esc(x[1])}</b></div>`).join('');
           return `<div class="iw${this._pExp.has(k) ? ' open' : ''}"><button class="row" data-a="exp" data-k="${esc(k)}"><ha-icon icon="${i.icon}" style="color:${i.sev >= 2 ? 'var(--tc-ff5d73, #ff5d73)' : 'var(--tc-ffc24b, #ffc24b)'}"></ha-icon><div><b>${esc(i.text)}</b><small>${esc(i.cat)}${i.sub ? ' · ' + esc(String(i.sub).slice(0, 38)) : ''}</small></div><ha-icon class="chev" icon="mdi:chevron-down"></ha-icon></button><div class="det">${det || '<p>Brak dodatkowych informacji.</p>'}</div></div>`; }).join('') : '');
     }
-    if (kind === 'light' || kind === 'ent') h += this._aWhyH(kind === 'light' ? this._lE : this._miE);   /* 2.2: Dlaczego? */
+    if (kind === 'light' || kind === 'ent' || kind === 'mplayer') h += this._aWhyH(kind === 'light' ? this._lE : kind === 'ent' ? this._miE : this._mpE);   /* 2.2: Dlaczego? */
     const live = this._ovK === 'sheet' && this._shF === kind;
     if (live && this._shH === h) return;   /* bez zmian: nie przebudowuj panelu (to powodowalo mruganie) */
     if (kind === 'status' && this._tb && this._pStyle() === 'bento') h = '<button class="bk gl shbk" data-a="closeov" aria-label="Wstecz"><ha-icon icon="mdi:arrow-left"></ha-icon></button>' + h;   /* Kafelki: Puls domu na caly ekran ze strzalka powrotu */
