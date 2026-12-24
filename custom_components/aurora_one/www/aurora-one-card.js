@@ -1,4 +1,4 @@
-/* Aurora One 2.1.0-dev.21 */
+/* Aurora One 2.1.0-beta.3 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)

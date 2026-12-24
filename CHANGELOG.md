@@ -2,7 +2,7 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.1.0-beta.3 (w przygotowaniu) – wydanie testowe
+## 2.1.0-beta.3 (2026-12-24) – wydanie testowe
 
 - Dotknięcia po zapisaniu ustawień: po każdej zmianie konfiguracji (np. „Zapisz” w Ustawieniach domu, także z innego urządzenia) otwarty dashboard liczył każde dotknięcie podwójnie aż do odświeżenia strony – światło włączało się i od razu gasło. Teraz dotknięcie działa zawsze raz.
 
