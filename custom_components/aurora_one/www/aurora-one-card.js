@@ -1,4 +1,4 @@
-/* Aurora One 2.2.0-dev.7 */
+/* Aurora One 2.2.0-dev.8 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -7314,7 +7314,8 @@ Object.assign(AuroraOneCard.prototype, {
     if (!url) { rt.style.removeProperty('--aobg-img'); this._aBgCss = ''; return; }
     let L = rt.querySelector(':scope > #aobg'); if (!L) { L = document.createElement('div'); L.id = 'aobg'; L.innerHTML = '<i></i>'; rt.insertBefore(L, rt.firstChild); }
     const dk = this._aMotif() === 'pulse' || this._aMotif() === 'winter' || this._aMotif() === 'xmas' || this._pStoDark(), css = 'url("' + url.replace(/"/g, '%22') + '")';
-    if (this._aBgCss !== css) { this._aBgCss = css; rt.style.setProperty('--aobg-img', css); const im = new Image(); im.onload = () => this._aBgNudge(rt); im.src = url; }   /* obraz gotowy -> przeliczenie rozmycia pod kafelkami */
+    if (this._aBgCss !== css || !rt.style.getPropertyValue('--aobg-img')) {   /* takze gdy #root powstal od nowa (zapis Ustawien domu) */
+      this._aBgCss = css; rt.style.setProperty('--aobg-img', css); const im = new Image(); im.onload = () => this._aBgNudge(rt); im.src = url; }   /* obraz gotowy -> przeliczenie rozmycia pod kafelkami */
     rt.style.setProperty('--aobg-b', B.blur + 'px'); rt.style.setProperty('--aobg-fit', B.fit); rt.style.setProperty('--aobg-pos', B.pos === 'top' ? 'center top' : B.pos === 'bottom' ? 'center bottom' : 'center');
     rt.style.setProperty('--aobg-dim', dk ? `rgba(0, 0, 0, ${B.dim / 100})` : `rgba(255, 255, 255, ${B.dim / 100})`); rt.style.setProperty('--aobg-op', (this._liteU && this._liteU() ? Math.max(B.op, 92) : B.op) + '%'); rt.style.setProperty('--aobg-pad', dk ? '#05080f' : '#e9eef5'); },
   _aBgNudge(rt) {   /* WebView liczy szklo (backdrop-filter) przed narysowaniem obrazu tla i nie odswieza go az do przewiniecia -> chwilowa zmiana promienia rozmycia wymusza przeliczenie */
