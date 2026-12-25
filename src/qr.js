@@ -32,8 +32,7 @@ function aoQr(text) {   /* -> macierz [wiersz][kolumna] = 0 | 1; null = tekst za
   let best = 0, bs = Infinity; for (let m = 0; m < 8; m++) { mask(m); fmt(m); const s = pen(); if (s < bs) { bs = s; best = m; } mask(m); } mask(best); fmt(best); return M;
 }
 const AO_QR_CSS = `.so-k.st-qr { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px !important; min-height: 0; overflow: hidden; }
-.st-qr svg { flex: 1 1 0; min-height: 0; width: 100%; display: block; } .st-qr b { flex: none; max-width: 100%; font-size: 14px; font-weight: 600; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#root.sto-m .st-qr svg { min-height: 120px; }`;
+.st-qr svg { flex: 1 1 0; min-height: 0; width: 100%; display: block; } .st-qr b { flex: none; max-width: 100%; font-size: 14px; font-weight: 600; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }`;
 
 Object.assign(AuroraOneCard.prototype, {
   _aQrTile(p) {
