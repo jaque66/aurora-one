@@ -2,6 +2,10 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.2.0-beta.2 (w przygotowaniu)
+
+- Dock na telefonie: mniejsze okręgi zaznaczenia – zaznaczony ekran główny i otwarte menu Światła nie nachodzą już na siebie. Pole dotyku ikon zostało takie samo.
+
 ## 2.2.0-beta.1 (2026-12-25) – wydanie testowe
 
 - **Kafelek „Na teraz”** – dashboard, który sam się zmienia. Kafelek pokazuje od 1 do 4 zwykłych kafelków dobranych do pory dnia (poranek, dzień, wieczór, noc), obecności (osobny zestaw, gdy nikogo nie ma w domu) i tego, co się dzieje: alarm, minutnik, trwający mecz, muzyka, sprzątanie. Zmienia się spokojnie – najwyżej co 5 minut w tej samej porze i nigdy tuż po dotknięciu; tylko alarm pojawia się od razu. Reszta układu zostaje na miejscu.

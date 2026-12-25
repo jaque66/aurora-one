@@ -1,4 +1,4 @@
-/* Aurora One 2.2.0-beta.1 */
+/* Aurora One 2.2.0-dev.13 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -3077,6 +3077,9 @@ ${aoStAccCss()}
 #root.bn.sto #vw .chlog .m.a, #root.bn.sto #vw .chlog .m:not(.u) { background: var(--s-soft) !important; color: var(--s-ink) !important; } #root.bn.sto #vw .chlog .m.u { background: var(--s-grn) !important; color: #fff !important; }
 #root.bn.sto #vw .askf input { background: var(--s-card) !important; color: var(--s-ink) !important; border: 1px solid var(--s-bd) !important; box-shadow: var(--s-sh); } #root.bn.sto #vw .askf button { background: var(--s-grn) !important; color: #fff !important; border: 0 !important; } #root.bn.sto #vw .askf .mic { background: var(--s-or) !important; color: #2b1606 !important; }
 #root.sto #bnav .bi.lit:not(.on) { color: #ffbf3c; opacity: 1; } #root.sto #bnav .bi.lit :is(ha-icon, ao-i) { filter: drop-shadow(0 0 6px rgba(255, 191, 60, .65)); } #root.sto #bnav .bi.lit.on { box-shadow: 0 0 0 6px color-mix(in srgb, var(--s-mint) 30%, transparent), 0 0 14px rgba(255, 191, 60, .55); }   /* swiatlo wlaczone w tym widoku */
+/* telefon: okrag zaznaczenia miesci sie w swoim polu (dwa zaznaczone obok siebie nie nachodza); pole dotyku zostaje na cala wysokosc paska */
+#root.sto.sto-m #bnav .bi { position: relative; height: auto !important; aspect-ratio: 1; max-width: 36px; margin: 0 3px !important; } #root.sto.sto-m #bnav .bi.bo { margin: 0 3px !important; } #root.sto.sto-m #bnav .bi::after { content: ''; position: absolute; inset: -8px -3px; } #root.sto.sto-m #bnav .bi.on, #root.sto.sto-m #bnav .bi.lit.on { box-shadow: 0 0 0 2px color-mix(in srgb, var(--s-mint) 30%, transparent); }
+#root.sto.sto-m.mo-pl:not(.mo-xm) #bnav .bi.on { box-shadow: 0 0 0 2px color-mix(in srgb, var(--pl-a) 30%, transparent) !important; }
 #root.sto .so-ni.lit { background: color-mix(in srgb, var(--cc) 26%, var(--s-card)); box-shadow: 0 0 16px color-mix(in srgb, var(--cc) 45%, transparent); } #root.sto .so-ni.lit :is(ha-icon, ao-i) { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cc) 70%, transparent)); }
 #root.sto #bnav .bi.bo.st-l, #root.sto #bnav .bi.bo.st-p, #root.sto #bnav .bi.bo.st-r { background: var(--s-or); color: #2b1606; animation: sohl 1.2s ease-in-out infinite; opacity: 1; }
 #root.sto .so-pop { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; width: min(420px, 80vw); padding: 14px !important; transform-origin: 0 100%; animation: sopopin .28s cubic-bezier(.2,.9,.3,1.15) both; }
