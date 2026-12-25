@@ -5,6 +5,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 ## 2.1.0-beta.4 (w przygotowaniu) – wydanie testowe
 
 - Okno powiadomień (dzwoneczek w nagłówku widoku): aktualna zakładka jest podkreślona równą linią, jak na kafelku Powiadomienia – wcześniej podkreślenie zawijało się na końcach.
+- Własne tło nie znika już po zapisaniu Ustawień domu (np. po włączeniu lub wyłączeniu widoku) i powrocie na ekran główny.
 
 ## 2.1.0-beta.3 (2026-12-24) – wydanie testowe
 
