@@ -194,6 +194,7 @@ Galeria wszystkich kafelków ze zdjęciami: [docs/kafelki.md](docs/kafelki.md).
 | Wykres | Wykres historii encji. | 180×100 px | 5×4 | 8×5 | 8×4 |
 | Szkoła | Plan lekcji, oceny i sprawdziany (eduVULCAN). | 240×150 px | 6×6 | 11×7 | 11×5 |
 | Paliwa | Ceny paliw z czujników (dziś i zmiana od wczoraj). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Kod QR *(od 2.2)* | Dowolny tekst jako kod QR (adres strony, Wi-Fi dla gości, numer telefonu) z opcjonalnym podpisem. Kod powstaje na urządzeniu – tekst nie jest nigdzie wysyłany. | 120×120 px | 4×6 | 6×5 | 5×5 |
 | Na teraz *(od 2.2)* | Sam dobiera zawartość: 1–4 kafelki wg pory dnia (poranek, dzień, wieczór, noc), obecności (nikogo w domu) i bieżących spraw (alarm, minutnik, mecz, muzyka, sprzątanie). Zestaw można przypiąć, a automat wyłączyć w kafelku albo na urządzeniu (Ustawienia → Wygląd). Opcje: co może się pojawiać, godziny, liczba kafelków. | 250×190 px | 8×12 | 24×10 | 24×8 |
 | Piłka nożna *(od 2.1)* | Mecze na żywo i najbliższe z lig wybranych w widoku Piłka nożna (wynik, minuta, herby); „Więcej” otwiera widok. Opcja: liczba meczów. | 240×150 px | 6×7 | 12×8 | 12×6 |
 | Koszykówka NBA *(od 2.1)* | Mecze NBA na żywo (kwarta i czas) i najbliższe, z bilansami drużyn; „Więcej” otwiera widok. Opcja: liczba meczów. | 240×150 px | 6×7 | 12×8 | 12×6 |

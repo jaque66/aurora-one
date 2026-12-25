@@ -8,6 +8,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - Automat można wyłączyć w kafelku (stały zestaw) albo na jednym urządzeniu (Ustawienia → Wygląd → „Na teraz – automatyczny dobór”), a bieżący zestaw przypiąć pinezką. W edytorze: co może się pojawiać, godziny pór dnia, liczba kafelków, kamera i lista zadań.
 - **„Dlaczego?”** – w oknie urządzenia (przytrzymanie światła, okna termostatu, rolety, wentylatora, przełącznika itd.) widać, co je ostatnio włączyło lub wyłączyło: automatyzacja (z nazwą i tym, co ją wyzwoliło), skrypt, osoba, asystent głosowy, inne urządzenie albo samo urządzenie (przycisk, pilot, aplikacja producenta). Pod spodem lista wcześniejszych zmian z 3 dni. Działa także dla multimediów (telewizory, głośniki, odtwarzacze). W widokach (np. Multimedia, Ogrzewanie, Bramy, pokój) okno otwiera dłuższe przytrzymanie urządzenia; przyciski sterujące działają jak dotąd. Dane pochodzą z dziennika Home Assistanta.
 - **Własne menu „Światła” z docka** – Ustawienia domu → Menu świateł (albo „Edytuj menu” na dole samego menu, dla administratora): wybór świateł, kolejność, nazwy i ikony, bez wpływu na pokoje i kafelki. Bez własnej listy menu układa się samo, jak dotąd.
+- **Kafelek „Kod QR”** – dowolny tekst jako kod QR: adres strony, Wi-Fi dla gości, numer telefonu; opcjonalny podpis. Kod powstaje na urządzeniu, tekst nie jest nigdzie wysyłany.
 
 ## 2.1.0-beta.4 (w przygotowaniu) – wydanie testowe
 
