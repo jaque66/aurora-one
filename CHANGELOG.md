@@ -5,6 +5,8 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 ## 2.2.0-beta.2 (w przygotowaniu)
 
 - Dock na telefonie: mniejsze okręgi zaznaczenia – zaznaczony ekran główny i otwarte menu Światła nie nachodzą już na siebie. Pole dotyku ikon zostało takie samo.
+- Multimedia: dekoder Android TV, który zamiast aplikacji zgłasza tylko usługę pilota, ma opis „włączony” (wcześniej „Service”). Telewizor TCL na wejściu HDMI lub antenie ma opis „TV / HDMI” (wcześniej zawsze „Telewizja”), a ekran startowy Google TV – „Ekran główny”.
+- Kafelek Media: gdy urządzenie nie podaje tytułu, widać jego nazwę, a pod nią stan lub aplikację (wcześniej w niskim kafelku był sam stan, bez nazwy). Telewizory i dekodery mają ikonę telewizora.
 
 ## 2.2.0-beta.1 (2026-12-25) – wydanie testowe
 
