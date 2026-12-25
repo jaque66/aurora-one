@@ -2,7 +2,12 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.1.0-beta.4 (w przygotowaniu) – wydanie testowe
+## 2.1.0 (2026-12-25)
+
+Stabilne wydanie 2.1. Najważniejsze nowości: **tło z grafiką** (gotowe zestawy dla każdego motywu albo własny obraz), **Piłka nożna i Koszykówka NBA** (widoki, kafelki i zakładki w Powiadomieniach) oraz **lista widoków** w Ustawieniach domu, w której włączasz i wyłączasz widoki. Szczegóły w opisach wydań testowych poniżej. Po aktualizacji uruchom ponownie Home Assistanta.
+
+Zmiany od 2.1.0-beta.3:
+
 
 - Okno powiadomień (dzwoneczek w nagłówku widoku): aktualna zakładka jest podkreślona równą linią, jak na kafelku Powiadomienia – wcześniej podkreślenie zawijało się na końcach.
 - Własne tło nie znika już po zapisaniu Ustawień domu (np. po włączeniu lub wyłączeniu widoku) i powrocie na ekran główny.

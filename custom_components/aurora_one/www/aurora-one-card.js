@@ -1,4 +1,4 @@
-/* Aurora One 2.1.0-beta.3 */
+/* Aurora One 2.1.0 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -3427,6 +3427,7 @@ ${aoStAccCss()}
 .vh .vhau { width: auto; padding: 0 10px 0 12px; gap: 8px; display: inline-flex; } .vh .vhau i { width: 30px; height: 18px; border-radius: 99px; background: color-mix(in srgb, currentColor 22%, transparent); position: relative; } .vh .vhau i::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: currentColor; opacity: .7; transition: transform .2s; } .vh .vhau.on { color: #3fbf6f; } .vh .vhau.on i { background: color-mix(in srgb, #3fbf6f 45%, transparent); } .vh .vhau.on i::after { transform: translateX(12px); background: #fff; opacity: 1; }
 #root.sto:not(.sto-d):not(.mo-pl) .vh .vhb { background: var(--s-card, #fff); box-shadow: 0 6px 18px rgba(16, 29, 43, .07); } #root.sto:not(.sto-d):not(.mo-pl) .vh .vhb.hot :is(ha-icon, ao-i) { color: #b25f12; } #root.sto:not(.sto-d):not(.mo-pl) .vh .vhau.on { color: #17804f; }
 @media (max-width: 560px) { .vh .vhb { width: 36px; height: 36px; border-radius: 12px; } .vh .vha { gap: 6px; } .vh .vhau { padding: 0 8px; } .vh .vhau i { display: none; } .vh .vha:not(:empty) + .ic { display: none; } }
+#root.sto .aont .so-tabs > button { border-radius: 0; display: block; }   /* okno powiadomien: rowne podkreslenie zakladki (okna zaokraglaja przyciski) */
 #root .aont .aontt .so-sh > h3, #root .aont .aontt .so-sh > .so-bell { display: none; }
 #root .aont .aolpw { width: min(520px, 100%); max-height: min(86vh, 860px); } #root .aont .aontb { min-height: 0; flex: 1; display: flex; flex-direction: column; overflow: hidden; } #root .aont .aontt { position: relative; flex: 1; min-height: min(58vh, 520px); max-height: 72vh; display: flex; flex-direction: column; overflow: auto; } #root .aont .aontt > .so-k { position: relative !important; inset: auto !important; height: auto !important; background: none !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; }
 
@@ -7284,7 +7285,8 @@ Object.assign(AuroraOneCard.prototype, {
     if (!url) { rt.style.removeProperty('--aobg-img'); this._aBgCss = ''; return; }
     let L = rt.querySelector(':scope > #aobg'); if (!L) { L = document.createElement('div'); L.id = 'aobg'; L.innerHTML = '<i></i>'; rt.insertBefore(L, rt.firstChild); }
     const dk = this._aMotif() === 'pulse' || this._aMotif() === 'winter' || this._aMotif() === 'xmas' || this._pStoDark(), css = 'url("' + url.replace(/"/g, '%22') + '")';
-    if (this._aBgCss !== css) { this._aBgCss = css; rt.style.setProperty('--aobg-img', css); const im = new Image(); im.onload = () => this._aBgNudge(rt); im.src = url; }   /* obraz gotowy -> przeliczenie rozmycia pod kafelkami */
+    if (this._aBgCss !== css || !rt.style.getPropertyValue('--aobg-img')) {   /* takze gdy #root powstal od nowa (zapis Ustawien domu) */
+      this._aBgCss = css; rt.style.setProperty('--aobg-img', css); const im = new Image(); im.onload = () => this._aBgNudge(rt); im.src = url; }   /* obraz gotowy -> przeliczenie rozmycia pod kafelkami */
     rt.style.setProperty('--aobg-b', B.blur + 'px'); rt.style.setProperty('--aobg-fit', B.fit); rt.style.setProperty('--aobg-pos', B.pos === 'top' ? 'center top' : B.pos === 'bottom' ? 'center bottom' : 'center');
     rt.style.setProperty('--aobg-dim', dk ? `rgba(0, 0, 0, ${B.dim / 100})` : `rgba(255, 255, 255, ${B.dim / 100})`); rt.style.setProperty('--aobg-op', (this._liteU && this._liteU() ? Math.max(B.op, 92) : B.op) + '%'); rt.style.setProperty('--aobg-pad', dk ? '#05080f' : '#e9eef5'); },
   _aBgNudge(rt) {   /* WebView liczy szklo (backdrop-filter) przed narysowaniem obrazu tla i nie odswieza go az do przewiniecia -> chwilowa zmiana promienia rozmycia wymusza przeliczenie */
