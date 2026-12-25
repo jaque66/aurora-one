@@ -64,7 +64,7 @@ const TILES = [
   ['rooms', {}], ['roomnav', {}], ['lights', {}], ['lightctl', {e: 'light.salon'}], ['lightgrid', {e: ['light.salon', 'light.lampa']}], ['climatectl', {e: 'climate.klima'}], ['climatectl', {e: 'climate.klima', lay: 'panel'}],
   ['scenes', {e: ['scene.wieczor', 'script.film']}], ['covers', {e: ['cover.roleta']}], ['thermo', {e: 'climate.termostat'}], ['vac', {}], ['air', {}], ['energy', {}], ['people', {}],
   ['entity', {e: 'sensor.temp'}], ['entity', {e: 'light.salon', mode: 'button'}], ['slider', {e: 'cover.roleta'}], ['alarm', {}], ['timers', {}], ['media', {e: 'media_player.tv', pw: true}], ['media', {e: 'media_player.glosnik'}],
-  ['camera', {e: 'camera.wejscie'}], ['notes', {}], ['now', {}], ['qr', {x: 'https://example.com', n: 'Strona'}], ['cal', {}], ['todo', {}], ['gauge', {e: 'sensor.pm25', min: 0, max: 75}], ['graph', {e: 'sensor.temp'}], ['school', {}], ['fuel', {}], ['guard', {}],
+  ['camera', {e: 'camera.wejscie'}], ['notes', {}], ['now', {}], ['week', {}], ['kid', {}], ['qr', {x: 'https://example.com', n: 'Strona'}], ['cal', {}], ['todo', {}], ['gauge', {e: 'sensor.pm25', min: 0, max: 75}], ['graph', {e: 'sensor.temp'}], ['school', {}], ['fuel', {}], ['guard', {}],
 ];
 const MISSING = (p) => JSON.parse(JSON.stringify(p).replace(/"(light|climate|media_player|cover|sensor|scene|script|camera|weather|binary_sensor)\.[a-z0-9_]+"/g, '"$1.nie_ma"'));   /* encje, ktorych nie ma */
 

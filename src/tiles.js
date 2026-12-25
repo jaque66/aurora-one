@@ -17,6 +17,8 @@ const AO_TS = {
   vac: [{k: 'e', t: 'ent', l: 'Odkurzacz', re: /^vacuum\./, e: 'pierwszy z konfiguracji'}, AO_TS_NAME],
   air: [{k: 'pm', t: 'ent', l: 'Czujnik PM2.5', re: /^sensor\./, f: (o) => /pm25|pm2_5|pm2\.5/i.test(o.entity_id + ' ' + (o.attributes.device_class || '') + ' ' + (o.attributes.friendly_name || '')), e: 'z konfiguracji'}, {k: 'pu', t: 'ent', l: 'Oczyszczacz', re: /^fan\./, e: 'z konfiguracji'}],
   thermo: [{k: 'e', t: 'ent', l: 'Termostat', re: /^climate\./, e: 'pierwszy z konfiguracji'}, AO_TS_NAME],
+  week: [AO_TS_NAME],
+  kid: [{k: 'e', t: 'ent', l: 'Lista zadań dziecka', re: /^todo\.zadania_/, e: 'pierwsze dziecko'}, AO_TS_NAME],
   qr: [{k: 'x', t: 'text', l: 'Tekst kodu QR', ph: 'adres strony, numer, wiadomość…', req: true}, {k: 'n', t: 'text', l: 'Podpis pod kodem', ph: 'bez podpisu'}, {t: 'note', sub: 'Wi-Fi dla gości: wpisz WIFI:T:WPA;S:nazwa sieci;P:hasło;; – telefon połączy się po zeskanowaniu. Tekst widzi każdy, kto ma dostęp do dashboardu. Im dłuższy tekst, tym większy kafelek jest potrzebny.'}],
   camera: [{k: 'e', t: 'ent', l: 'Kamera', re: /^camera\./, e: '— wybierz —', req: true}, AO_TS_NAME],
   alarm: [{k: 'e', t: 'ent', l: 'Centrala alarmu', re: /^alarm_control_panel\./, e: 'pierwsza z HA'}, AO_TS_NAME],

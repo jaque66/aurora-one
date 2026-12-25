@@ -18,6 +18,7 @@ from .config import async_setup_config
 from .schedule import async_setup_schedules
 from .bg import async_setup_bg
 from .sport import async_setup_sport
+from .kids import async_setup_kids
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -46,6 +47,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     await async_setup_schedules(hass)   # harmonogram blokad urzadzen (np. TV)
     await async_setup_bg(hass)   # obrazy tla (2.1)
     await async_setup_sport(hass)   # mecze pilki noznej i NBA (2.1)
+    await async_setup_kids(hass)   # punkty dzieci (2.2)
     return True
 
 
