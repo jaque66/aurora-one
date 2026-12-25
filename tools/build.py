@@ -28,7 +28,7 @@ FORBIDDEN = [x.strip() for x in open(_FL, encoding='utf-8').read().splitlines() 
 
 
 def build(ver):
-    s = ''.join(open(os.path.join(ROOT, 'src', f), encoding='utf-8').read() + '\n' for f in ('i18n.js', 'i18n-en-1.js', 'i18n-en-2.js', 'theme.js', 'aurora-one.js', 'tiles.js', 'editor.js', 'wizard.js', 'rooms.js', 'home.js', 'health.js', 'bg.js', 'sport.js', 'now.js', 'why.js', 'qr.js', 'week.js', 'kid.js', 'panel.js'))   # jezyk (slownik EN) + karta + edytor + kreator + panel integracji
+    s = ''.join(open(os.path.join(ROOT, 'src', f), encoding='utf-8').read() + '\n' for f in ('i18n.js', 'i18n-en-1.js', 'i18n-en-2.js', 'theme.js', 'aurora-one.js', 'tiles.js', 'editor.js', 'wizard.js', 'rooms.js', 'home.js', 'health.js', 'bg.js', 'sport.js', 'now.js', 'why.js', 'qr.js', 'week.js', 'kid.js', 'kidcard.js', 'panel.js'))   # jezyk (slownik EN) + karta + edytor + kreator + panel integracji
     bad = [p for p in FORBIDDEN if re.search(p, s)]
     if bad:
         raise SystemExit('dane prywatne w zrodle: ' + ', '.join(bad))

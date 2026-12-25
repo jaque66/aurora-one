@@ -1,12 +1,11 @@
-"""Punkty dzieci za obowiazki (ekran dziecka, 2.2).
+"""Punkty dzieci za obowiazki (2.2).
 
 Obowiazki sa zwyklymi listami zadan HA (todo.*); tu trzymane sa tylko punkty: magazyn `.storage/aurora_one.kids`.
 Punkty przyznaje wylacznie rodzic: administrator HA albo konto z listy `todo.editors` w ustawieniach dashboardu.
 
-  aurora_one/kids/subscribe                               -> {pts: {lista: {t, w}}, val: {lista: {uid: n}}, opts: {lista: {room}}, can}
+  aurora_one/kids/subscribe                               -> {pts: {lista: {t, w}}, val: {lista: {uid: n}}, can}
   aurora_one/kids/award  {entity_id, uid, undo?}  (rodzic) - to samo zadanie liczy sie raz dziennie; undo cofa dzisiejsze
   aurora_one/kids/value  {entity_id, uid, value}  (rodzic) - ile punktow za zadanie
-  aurora_one/kids/room   {entity_id, room}        (rodzic) - z ktorego pokoju sa przyciski
 """
 from __future__ import annotations
 
@@ -39,7 +38,7 @@ def _week() -> str:
 
 
 class KidsStore:
-    """Punkty: {lista: {total, week, wsum, val: {uid: n}, done: {uid: [dzien, pkt]}, room}}."""
+    """Punkty: {lista: {total, week, wsum, val: {uid: n}, done: {uid: [dzien, pkt]}}}."""
 
     def __init__(self, hass: HomeAssistant) -> None:
         self.hass = hass
@@ -61,7 +60,6 @@ class KidsStore:
         return {
             "pts": {e: {"t": k["total"], "w": k["wsum"] if k["week"] == w else 0} for e, k in self.data.items()},
             "val": {e: dict(k["val"]) for e, k in self.data.items()},
-            "opts": {e: {"room": k.get("room", "")} for e, k in self.data.items()},
         }
 
     @callback
@@ -92,11 +90,6 @@ class KidsStore:
         self._kid(entity)["val"][uid] = value
         self._changed()
 
-    @callback
-    def room(self, entity: str, room: str) -> None:
-        self._kid(entity)["room"] = room
-        self._changed()
-
 
 def _parent(hass: HomeAssistant, user) -> bool:
     """Administrator albo konto z listy edytorow zadan (nazwa lub id) w ktoryms dashboardzie."""
@@ -121,7 +114,7 @@ async def async_setup_kids(hass: HomeAssistant) -> None:
     ks = KidsStore(hass)
     await ks.async_load()
     data["kids"] = ks
-    for cmd in (ws_subscribe, ws_award, ws_value, ws_room):
+    for cmd in (ws_subscribe, ws_award, ws_value):
         websocket_api.async_register_command(hass, cmd)
 
 
@@ -160,12 +153,4 @@ def ws_award(hass: HomeAssistant, connection, msg) -> None:
 def ws_value(hass: HomeAssistant, connection, msg) -> None:
     if ks := _guard(hass, connection, msg):
         ks.value(msg["entity_id"], msg["uid"], msg["value"])
-        connection.send_result(msg["id"])
-
-
-@websocket_api.websocket_command({vol.Required("type"): "aurora_one/kids/room", vol.Required("entity_id"): TODO, vol.Required("room"): vol.All(str, vol.Length(max=64))})
-@callback
-def ws_room(hass: HomeAssistant, connection, msg) -> None:
-    if ks := _guard(hass, connection, msg):
-        ks.room(msg["entity_id"], msg["room"])
         connection.send_result(msg["id"])
