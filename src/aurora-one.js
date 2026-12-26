@@ -1231,18 +1231,37 @@ class AuroraBase extends HTMLElement {
     this._events = await this._fetchEv(a, b); this._sig = ''; if (this._hass && !this._formOpen) this.hass = this._hass;
   }
   _portable() { const u = this._hass && this._hass.user; return !!(u && String(u.name || '').toLowerCase() === 'active5'); }
-  _own(dom, suf, dflt) { const e = `${dom}.${this._sat().replace('assist_satellite.', '')}_${suf}`; return this._hass && this._hass.states[e] ? e : dflt; }
-  _mute() { return this._own('switch', 'mute', PC.mute); }
-  _pipe() { return this._own('select', 'pipeline_1', PC.pipeline); }
-  _sat() {
+  _own(dom, suf, dflt) { const e = `${dom}.${this._satB().replace('assist_satellite.', '')}_${suf}`; return this._hass && this._hass.states[e] ? e : dflt; }
+  _satK() {   /* asystent wbudowany w aplikacje Kiosk Satellite na tym urzadzeniu: {sat, mute, pipe, svc} albo null */
+    let k = null; try { k = window.kioskSatellite || (window.top && window.top.kioskSatellite) || null; } catch (e) { k = window.kioskSatellite || null; }
+    const H = this._hass; if (!k || k.platform !== 'kiosksatellite' || !H || !H.entities || !H.devices) return null;
+    if (this._ksNm == null) { if (!this._ksP && typeof k.getDeviceInfo === 'function') { this._ksP = 1; Promise.resolve().then(() => k.getDeviceInfo()).then((i) => { this._ksNm = String((i && i.name) || '').trim().toLowerCase(); this._ksC = null; if (this._hass) { this._sig = ''; this.hass = this._hass; } }).catch(() => { setTimeout(() => { this._ksP = 0; }, 30000); }); } return null; }
+    if (!this._ksNm) return null;
+    let c = this._ksC; if (!c || c.e !== H.entities || c.d !== H.devices) {
+      c = this._ksC = {e: H.entities, d: H.devices, v: null};
+      const D = Object.values(H.devices).filter((d) => /^kiosk[ _]satellite$/i.test(d.manufacturer || '') && String(d.name || '').trim().toLowerCase() === this._ksNm).map((d) => d.id);
+      const E = Object.values(H.entities).filter((x) => x.platform === 'esphome' && D.indexOf(x.device_id) >= 0), sat = E.find((x) => /^assist_satellite\./.test(x.entity_id));
+      if (sat) { const own = E.filter((x) => x.device_id === sat.device_id), id = (f) => { const x = own.find(f); return x ? x.entity_id : ''; };
+        c.v = {sat: sat.entity_id, mute: id((x) => /^switch\..*vs_mute$/.test(x.entity_id)), pipe: id((x) => /^select\./.test(x.entity_id) && x.translation_key === 'pipeline'), node: 'ks_' + this._ksNm.replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '')}; } }
+    if (!c.v) return null;
+    const up = (e) => { const o = H.states[e]; return !!o && o.state !== 'unavailable'; }; if (!up(c.v.sat) && up(this._satB())) return null;   /* asystent aplikacji wylaczony, dziala ten z przegladarki */
+    return c.v; }
+  _satKCall(what, data) {   /* akcja aplikacji (vs_wake, vs_cancel); true = wyslana */
+    const k = this._satK(); if (!k) return false; const S = (this._hass.services && this._hass.services.esphome) || {}, L = Object.keys(S).filter((x) => x.endsWith('_' + what)), n = L.indexOf(k.node + '_' + what) >= 0 ? k.node + '_' + what : L.length === 1 ? L[0] : '';
+    if (!n) return false; this._call('esphome', n, data || {}); return true; }
+  _mute() { const k = this._satK(); if (k && k.mute) return k.mute; return this._own('switch', 'mute', PC.mute); }
+  _pipe() { const k = this._satK(); if (k && k.pipe) return k.pipe; return this._own('select', 'pipeline_1', PC.pipeline); }
+  _sat() { const k = this._satK(); return k ? k.sat : this._satB(); }
+  _satB() {
     if (this._portable()) return 'assist_satellite.tablet_mobilny';
     const u = ((this._hass && this._hass.user && this._hass.user.name) || '').toLowerCase();
     if (window.innerWidth >= 900) return 'assist_satellite.tab10';
     return 'assist_satellite.telefon';
   }
   _chatLoad() { try { const a = JSON.parse(localStorage.getItem('pastel_chat') || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
-  _listen() { this._call('voice_satellite', 'wake', {entity_id: this._sat()}); }
+  _listen() { if (this._satKCall('vs_wake', {slot: 1})) return; this._call('voice_satellite', 'wake', {entity_id: this._sat()}); }
   _voiceStop() {
+    if (this._satKCall('vs_cancel')) return;
     // zatrzymanie rozmowy: bezposrednio przez silnik integracji voice_satellite (ukryty element voice-satellite-card). Zwykle anulowanie z integracji (podwojne dotkniecie) zostawialo potok na „odpowiada”, bo restart potoku czekal na zakonczenie odpowiedzi
     const v = document.querySelector('voice-satellite-card'), ok = (f) => { try { f(); } catch (e) { /* ignore */ } };
     if (!v || !v.pipeline || !v.tts) { const fire = () => document.dispatchEvent(new Event('touchstart', {cancelable: true})); fire(); setTimeout(fire, 80); return; }
