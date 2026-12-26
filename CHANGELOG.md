@@ -4,6 +4,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 
 ## 2.2.0-beta.2 (w przygotowaniu)
 
+- **Aurora Guard: harmonogram aplikacji** – w oknie „Limity czasu” każda aplikacja może mieć osobne ustawienie na każdy dzień tygodnia: liczba minut, brak limitu albo „niedostępna” (ikona kalendarza przy aplikacji). Przyciski kopiują poniedziałek na dni robocze lub cały tydzień. W „Blokady teraz” widać aplikacje, które dziś są niedostępne. Wymaga Aurora Guard 2.12 na telefonie i nowego szablonu w Home Assistancie.
 - **Zapisane stacje radia** – okno odtwarzacza radia z integracji Frontier Silicon ma listę stacji zapisanych w pamięci radia. Grająca stacja jest zaznaczona, a wybór stacji włącza wyłączone radio.
 - Asystent na tablecie z aplikacją Kiosk Satellite: widok Asystent, mikrofon, zatrzymanie rozmowy, wyciszenie i wybór potoku korzystają z asystenta wbudowanego w aplikację. Wcześniej widok pokazywał „Satelita niedostępny”, choć asystent działał.
 - Odkurzacz: przed uruchomieniem sprzątania pojawia się pytanie o potwierdzenie, jak przy zamkach i bramach. Wznowienie po pauzie i sprzątanie zaznaczonych pokoi działają bez pytania. Wyłącza się to w edytorze razem z potwierdzaniem zamków i bram.
