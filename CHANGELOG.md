@@ -6,6 +6,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 
 - **Zapisane stacje radia** – okno odtwarzacza radia z integracji Frontier Silicon ma listę stacji zapisanych w pamięci radia. Grająca stacja jest zaznaczona, a wybór stacji włącza wyłączone radio.
 - Asystent na tablecie z aplikacją Kiosk Satellite: widok Asystent, mikrofon, zatrzymanie rozmowy, wyciszenie i wybór potoku korzystają z asystenta wbudowanego w aplikację. Wcześniej widok pokazywał „Satelita niedostępny”, choć asystent działał.
+- Odkurzacz: przed uruchomieniem sprzątania pojawia się pytanie o potwierdzenie, jak przy zamkach i bramach. Wznowienie po pauzie i sprzątanie zaznaczonych pokoi działają bez pytania. Wyłącza się to w edytorze razem z potwierdzaniem zamków i bram.
 - Dock na telefonie: mniejsze okręgi zaznaczenia – zaznaczony ekran główny i otwarte menu Światła nie nachodzą już na siebie. Pole dotyku ikon zostało takie samo.
 - Multimedia: dekoder Android TV, który zamiast aplikacji zgłasza tylko usługę pilota, ma opis „włączony” (wcześniej „Service”). Telewizor TCL na wejściu HDMI lub antenie ma opis „TV / HDMI” (wcześniej zawsze „Telewizja”), a ekran startowy Google TV – „Ekran główny”.
 - Kafelek Media: gdy urządzenie nie podaje tytułu, widać jego nazwę, a pod nią stan lub aplikację (wcześniej w niskim kafelku był sam stan, bez nazwy). Telewizory i dekodery mają ikonę telewizora.
