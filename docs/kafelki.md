@@ -163,3 +163,19 @@ Każdy kafelek w przykładowym rozmiarze na tablecie (motyw Studio, ciemny, zmy�
 ### Aurora Guard
 
 <img src="tiles/guard.png" alt="Aurora Guard" width="364">
+
+### Na teraz
+
+<img src="tiles/now.png" alt="Na teraz" width="640">
+
+### Raport tygodnia
+
+<img src="tiles/week.png" alt="Raport tygodnia" width="312">
+
+### Punkty dziecka
+
+<img src="tiles/kid.png" alt="Punkty dziecka" width="234">
+
+### Kod QR
+
+<img src="tiles/qr.png" alt="Kod QR" width="182">

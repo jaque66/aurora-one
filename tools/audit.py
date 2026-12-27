@@ -39,7 +39,8 @@ TILES = [
 
 
 def run(dev):
-    lst = [[k, t, p, m] for (k, t, p) in TILES for m in (1, 1.5)]
+    only = [x for x in os.environ.get('AO_ONLY', '').split(',') if x]   # AO_ONLY=media,now: tylko wybrane kafelki
+    lst = [[k, t, p, m] for (k, t, p) in TILES if not only or k in only for m in (1, 1.5)]
     src = open(os.path.join(HERE, 'audit_page.js'), encoding='utf-8').read().strip()
     tag = 'AOAUD%d' % int(time.time())
     rep = ("(L)=>{const h=W.top.document.querySelector('home-assistant').hass;const C=[];let cur='';L.forEach((s)=>{if((cur+s).length>1500){C.push(cur);cur='';}cur+=s+' ## ';});C.push(cur);"

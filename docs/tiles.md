@@ -164,3 +164,19 @@ Every tile in a sample size on a tablet (Studio theme, dark, made-up data). Desc
 
 <img src="tiles-en/guard.png" alt="Aurora Guard" width="364">
 
+### Right now
+
+<img src="tiles-en/now.png" alt="Right now" width="640">
+
+### Weekly report
+
+<img src="tiles-en/week.png" alt="Weekly report" width="312">
+
+### Child points
+
+<img src="tiles-en/kid.png" alt="Child points" width="234">
+
+### QR code
+
+<img src="tiles-en/qr.png" alt="QR code" width="182">
+

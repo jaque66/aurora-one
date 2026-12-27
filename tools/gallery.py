@@ -44,6 +44,7 @@ TILES = [
     ('media', 'media', {'e': 'media_player.bh_tv_salon', 'pw': True}, 18, 4, 'Media'), ('notes', 'notes', {}, 16, 12, 'Powiadomienia'),
     ('cal', 'cal', {}, 16, 9, 'Kalendarz'), ('todo', 'todo', {}, 12, 8, 'Lista zadań'), ('gauge', 'gauge', {'e': 'sensor.bh_salon_t', 'min': 10, 'max': 35}, 8, 6, 'Wskaźnik'),
     ('graph', 'graph', {'e': 'sensor.bh_salon_t'}, 14, 6, 'Wykres'), ('school', 'school', {}, 16, 8, 'Szkoła'), ('fuel', 'fuel', {}, 12, 6, 'Paliwa'), ('guard', 'guard', {}, 14, 8, 'Aurora Guard'),
+    ('now', 'now', {}, 32, 13, 'Na teraz'), ('week', 'week', {}, 12, 10, 'Raport tygodnia'), ('kid', 'kid', {}, 9, 5, 'Punkty dziecka'), ('qr', 'qr', {'x': 'https://example.com', 'n': 'Nasza strona'}, 7, 8, 'Kod QR'),
 ]
 
 
@@ -52,13 +53,14 @@ if EN:
     sys.argv.remove('--en')
     OUT = os.path.join(ROOT, 'docs', 'tiles-en')
 EN_P = {'text': {'txt': 'Have a nice day! Living room [[sensor.bh_salon_t]]'}, 'lightctl': {'n': 'Living room ceiling'}, 'climatectl': {'n': 'Living room'}, 'climatectl-panel': {'n': 'Kuba’s room'},
-        'scenes': {'n': 'Home modes'}, 'slider': {'n': 'Terrace blind'}}   # wlasne nazwy w ustawieniach kafelkow po angielsku
+        'scenes': {'n': 'Home modes'}, 'slider': {'n': 'Terrace blind'}, 'qr': {'n': 'Our website'}}   # wlasne nazwy w ustawieniach kafelkow po angielsku
 EN_N = {'Baner': 'Banner', 'Puls domu': 'Home pulse', 'Wstęga domu': 'Home ribbon', 'Zegar': 'Clock', 'Zegar i żywy domek': 'Clock and living house', 'Pogoda': 'Weather', 'Żywy domek': 'Living house',
         'Alarmy': 'Alerts', 'Tekst': 'Text', 'Logo': 'Logo', 'Pokój – kafelkowy': 'Room – tile', 'Pokój – klasyczny': 'Room – classic', 'Pokój – nowoczesny': 'Room – modern', 'Pokój – stan': 'Room – status',
         'Pokój – własny': 'Room – custom', 'Pokoje (wszystkie)': 'Rooms (all)', 'Pasek pokoi': 'Room bar', 'Światła': 'Lights', 'Sterowanie światłem': 'Light control', 'Światła – siatka': 'Lights – grid',
         'Klimat i klimatyzacja': 'Climate and air conditioning', 'Klimat i klimatyzacja – panel': 'Climate and air conditioning – panel', 'Sceny i tryby': 'Scenes and modes', 'Zasłony i bramy': 'Covers and gates',
         'Termostat': 'Thermostat', 'Odkurzacz': 'Vacuum', 'Powietrze': 'Air', 'Energia': 'Energy', 'Encja': 'Entity', 'Przycisk': 'Button', 'Suwak': 'Slider', 'Media': 'Media', 'Powiadomienia': 'Notifications',
-        'Kalendarz': 'Calendar', 'Lista zadań': 'To-do list', 'Wskaźnik': 'Gauge', 'Wykres': 'Graph', 'Szkoła': 'School', 'Paliwa': 'Fuel prices', 'Aurora Guard': 'Aurora Guard'}
+        'Kalendarz': 'Calendar', 'Lista zadań': 'To-do list', 'Wskaźnik': 'Gauge', 'Wykres': 'Graph', 'Szkoła': 'School', 'Paliwa': 'Fuel prices', 'Aurora Guard': 'Aurora Guard',
+        'Na teraz': 'Right now', 'Raport tygodnia': 'Weekly report', 'Punkty dziecka': 'Child points', 'Kod QR': 'QR code'}
 
 
 def shot(url, out, wait=11):
