@@ -2,7 +2,7 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.2.0-beta.2 (w przygotowaniu)
+## 2.2.0-beta.2 (2026-12-27) – wydanie testowe
 
 - **Widok „Światła”** – wszystkie światła domu w sekcjach pomieszczeń: pokoje z Ustawień domu, dalej pozostałe obszary Home Assistanta. Dotknięcie włącza lub wyłącza, przytrzymanie otwiera jasność i kolor. Przycisk „Zgaś” działa dla pomieszczenia albo całego domu. Światła ukryte w Home Assistancie są pomijane, a gniazdko dodane jednocześnie jako przełącznik i światło pokazuje się raz. Przycisk „Edytuj widok” (administrator) pozwala ukryć światło, zmienić jego nazwę, ikonę, pomieszczenie i kolejność albo dodać przełącznik. Widok jest w menu „Więcej”, można go też dodać do docka albo ukryć w Ustawieniach domu.
 - **Aurora Guard: harmonogram aplikacji** – w oknie „Limity czasu” każda aplikacja może mieć osobne ustawienie na każdy dzień tygodnia: liczba minut, brak limitu albo „niedostępna” (ikona kalendarza przy aplikacji). Przyciski kopiują poniedziałek na dni robocze lub cały tydzień. W „Blokady teraz” widać aplikacje, które dziś są niedostępne. Wymaga Aurora Guard 2.12 na telefonie i nowego szablonu w Home Assistancie.
