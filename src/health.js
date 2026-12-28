@@ -11,14 +11,18 @@ function aoHlPl(n, a, b, c) { return n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 &
 Object.assign(AuroraOneCard.prototype, {
   _aHlOk() { return !!(this._hass && (this._hass.user || {}).is_admin); },
   _aHlLoad(force) {   /* dane z WebSocket: kopie, naprawy, integracje, dysk (Supervisor); bledy = brak danych w danej kategorii */
-    if (!this._aHlOk()) return; const H = this._aHlA = this._aHlA || {t: 0}; if (H.busy || (!force && Date.now() - H.t < 15 * 60000)) return; H.busy = 1;
+    if (!this._aHlOk()) return; const H = this._aHlA = this._aHlA || {t: 0}; if (H.busy || (!force && Date.now() - H.t < (H.OLD || H.UP === 'rst' ? 2 : 15) * 60000)) return; H.busy = 1;
     const ws = (m) => this._hass.callWS(m).then((r) => r, () => null);
-    Promise.all([ws({type: 'backup/info'}), ws({type: 'repairs/list_issues'}), ws({type: 'config_entries/get'}), ws({type: 'supervisor/api', endpoint: '/host/info', method: 'get'}), this._hass.callWS({type: 'aurora_one/sport/info'}).then(() => false, (e) => !!e && e.code === 'unknown_command')]).then(async (Q) => { let [B, R, CE, HI, OLD] = Q;   /* OLD: pliki karty nowsze niz uruchomiona integracja */
+    Promise.all([ws({type: 'backup/info'}), ws({type: 'repairs/list_issues'}), ws({type: 'config_entries/get'}), ws({type: 'supervisor/api', endpoint: '/host/info', method: 'get'}), this._hass.callWS({type: 'aurora_one/sport/info'}).then(() => false, (e) => !!e && e.code === 'unknown_command'), this._aHlUpd()]).then(async (Q) => { let [B, R, CE, HI, OLD, UP] = Q;   /* OLD: pliki karty nowsze niz uruchomiona integracja */
       B = B && typeof B === 'object' && ('backups' in B || 'last_completed_automatic_backup' in B) ? B : null; CE = Array.isArray(CE) ? CE : null; HI = HI && HI.disk_total ? HI : null;   /* nietypowa odpowiedz = brak danych */
       const I = !Array.isArray(R && R.issues) ? null : R.issues.filter((x) => !x.ignored && !x.dismissed_version), dm = [...new Set((I || []).map((x) => x.domain))];
       if (dm.length && this._hass.loadBackendTranslation) { try { await this._hass.loadBackendTranslation('issues', dm); } catch (e) { /* ignore */ } }
-      Object.assign(H, {B, I, CE, HI, OLD, t: Date.now(), busy: 0}); this._aHlRe();
+      Object.assign(H, {B, I, CE, HI, OLD, UP, t: Date.now(), busy: 0}); this._aHlRe();
     }).catch(() => { H.busy = 0; H.t = Date.now(); }); },
+  _aHlVf() { const F = this._aVf !== undefined ? this._aVf : AO_VF; return F ? fetch(F.u + '?_=' + Date.now(), {cache: 'no-store'}).then((r) => r.json()).then((j) => ({j, v: F.v})) : Promise.resolve(null); },
+  _aHlUpd() {   /* stan aktualizacji: 'rst' = kod integracji inny niz wczytany w HA, 'ref' = na stronie dziala starsza karta, 'ok', null = nie wiadomo */
+    return Promise.all([this._aHlVf().catch(() => null), this._hass.callWS({type: 'aurora_one/backend'}).then((r) => (r && r.hash) || null, (e) => (e && e.code === 'unknown_command' ? 'old' : null))]).then(([F, h]) => {
+      if (!F || !F.j) return null; if (F.j.b && h && h !== F.j.b) return 'rst'; if (F.j.v && F.j.v !== F.v) return 'ref'; return F.j.b && h ? 'ok' : null; }); },
   _aHlRe() { this._aHlM = null; this._aMzM = null; this._sig = ''; if (this._aCln && this._aCln.tab === 'hl') this._aClnDraw(); if (this._hass) this.hass = this._hass; },
   _aHlRepT(x) {   /* tytul naprawy HA (tlumaczenie integracji, gdy jest) */
     let t = ''; try { t = this._hass.localize(`component.${x.issue_domain || x.domain}.issues.${x.translation_key}.title`, x.translation_placeholders || {}); } catch (e) { t = ''; }
@@ -28,6 +32,9 @@ Object.assign(AuroraOneCard.prototype, {
     const M = this._aHlM, ht = (this._aHlA || {}).t || 0; if (M && M.ht === ht && Date.now() - M.t < 30000) return M.v.map((x) => Object.assign({}, x)); const v = this._aHlItems0(); this._aHlM = {v, t: Date.now(), ht}; return v.map((x) => Object.assign({}, x)); },
   _aHlItems0() {   /* kategorie: {k, ic, t, sub, sev (-1 = brak danych, 0 = ok / informacja, 1 = uwaga, 2 = wazne), L: [[nazwa, opis, adres]], go, act} */
     const H = this._aHlA || {}, st = this._aStReal || this._hass.states,   /* stany bez sledzenia (przeglad wszystkich encji nie moze wymuszac przerysowan ekranu glownego) */ ER = this._hass.entities || {}, DV = this._hass.devices || {}, IG = new Set(PC.ignore || []), out = [], now = Date.now();
+    if (H.UP === 'ref') out.push({k: 'ref', ic: 'mdi:refresh', t: 'Nowa wersja Aurora One', sub: 'wystarczy odświeżyć stronę – bez restartu Home Assistanta', sev: 1, L: [], go: '', act: ['Odśwież', 'ref']});
+    else if (H.UP === 'ok') out.push({k: 'ref', ic: 'mdi:check-decagram-outline', t: 'Aurora One ' + PVER, sub: 'aktualna – restart nie jest potrzebny', sev: 0, L: [], go: ''});
+    if (H.UP === 'rst' && !H.OLD) out.push({k: 'rst', ic: 'mdi:restart-alert', t: 'Dokończ aktualizację Aurora One', sub: 'uruchom ponownie Home Assistanta – ta wersja zmienia też część działającą w HA', sev: 1, L: [], go: '/config/system'});
     if (H.OLD) out.push({k: 'rst', ic: 'mdi:restart-alert', t: 'Dokończ aktualizację Aurora One', sub: 'uruchom ponownie Home Assistanta – do tego czasu nie działają mecze i własne tła', sev: 1, L: [], go: '/config/system'});
     { const B = H.B; if (!B) out.push({k: 'bak', ic: 'mdi:backup-restore', t: 'Kopia zapasowa', sub: H.t ? 'brak danych' : 'sprawdzam…', sev: -1, L: [], go: '/config/backup'});
       else { const ds = (Array.isArray(B.backups) ? B.backups : []).map((x) => Date.parse(x.date)).filter((x) => !isNaN(x)), last = Math.max(Date.parse(B.last_completed_automatic_backup || '') || 0, ds.length ? Math.max(...ds) : 0), att = Date.parse(B.last_attempted_automatic_backup || '') || 0, fail = att && att > last + 3600000, d = last ? (now - last) / 86400000 : 999;
@@ -60,6 +67,7 @@ Object.assign(AuroraOneCard.prototype, {
     if (a === 'hlre') { C.hlMsg = ''; this._aHlLoad(true); this._aClnDraw(); return true; }
     if (a === 'nav') { try { history.pushState(null, '', v); window.dispatchEvent(new CustomEvent('location-changed', {detail: {replace: false}})); } catch (e) { /* ignore */ } return true; }
     if (a === 'more') { this.dispatchEvent(new CustomEvent('hass-more-info', {detail: {entityId: v}, bubbles: true, composed: true})); return true; }
+    if (a === 'hlact' && v === 'ref') { window.location.reload(); return true; }
     if (a === 'hlact' && v === 'bak') { C.hlMsg = 'tworzę kopię…'; this._aClnDraw(); this._hass.callWS({type: 'backup/generate_with_automatic_settings'}).then(() => { C.hlMsg = 'kopia w trakcie – może to potrwać kilka minut'; this._aClnDraw(); setTimeout(() => this._aHlLoad(true), 120000); }, (e) => { C.hlMsg = 'nie udało się: ' + ((e && e.message) || e); this._aClnDraw(); }); return true; }
     return false; },
 });

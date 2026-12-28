@@ -31,6 +31,7 @@ const hudSvCss = () => { const P = hudPal(true), M = {sunny: 'sunny', partlyclou
 .sv.n .ai { background: rgba(8,20,50,.6) !important; border-color: rgba(255,255,255,.28) !important; color: #fff !important; box-shadow: none !important; } .sv.n .ai.s1 { background: rgba(150,115,0,.92) !important; border-color: #ffd23f !important; color: #fff3c0 !important; } .sv.n .ai.s2 { background: rgba(80,8,28,.84) !important; border-color: #ff5a78 !important; color: #ffc2cd !important; }
 .ai b, .ai span, .ai small, .ai ha-icon { color: inherit !important; opacity: 1 !important; } .tp { background: rgba(255,255,255,.2) !important; }
 `; };
+const AO_VF = (() => { try { const u = new URL(import.meta.url), v = u.searchParams.get('v') || ''; return v ? {v, u: new URL('version.json', u).href} : null; } catch (e) { return null; } })();   /* pelna wersja wczytanej karty i adres pliku z wersja zainstalowana */
 const PVER = (() => { try { return (new URL(import.meta.url).searchParams.get('v') || '—').replace(/-[0-9a-f]{8}$/, ''); } catch (e) { return '—'; } })();
 const WX = {'clear-night': ['mdi:weather-night', 'Pogodna noc'], cloudy: ['mdi:weather-cloudy', 'Pochmurno'], exceptional: ['mdi:alert-circle-outline', 'Wyjątkowo'],
   fog: ['mdi:weather-fog', 'Mgła'], hail: ['mdi:weather-hail', 'Grad'], lightning: ['mdi:weather-lightning', 'Burza'], 'lightning-rainy': ['mdi:weather-lightning-rainy', 'Burza z deszczem'],

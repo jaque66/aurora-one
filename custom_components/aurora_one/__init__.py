@@ -13,6 +13,7 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.loader import async_get_integration
 
+from .backend import async_setup_backend
 from .const import DOMAIN, LOADER, PANEL_ELEMENT, PANEL_URL, URL_BASE
 from .config import async_setup_config
 from .schedule import async_setup_schedules
@@ -43,6 +44,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         require_admin=True,
         config={},
     )
+    async_setup_backend(hass)   # skrot wczytanego kodu: czy po aktualizacji potrzebny jest restart (2.2)
     await async_setup_config(hass)   # konfiguracja dashboardow (2.0) + API WebSocket
     await async_setup_schedules(hass)   # harmonogram blokad urzadzen (np. TV)
     await async_setup_bg(hass)   # obrazy tla (2.1)

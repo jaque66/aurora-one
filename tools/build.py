@@ -46,7 +46,10 @@ def build(ver):
         g.write(f.read())
     import hashlib
     hh = hashlib.sha256(open(DIST, 'rb').read()).hexdigest()[:8]   # skrot zawartosci w adresie karty: ten sam numer wersji z inna zawartoscia nie trafi na stara kopie w pamieci przegladarki
-    json.dump({'v': ver + '-' + hh}, open(os.path.join(COMP, 'www', 'version.json'), 'w'))
+    bh = hashlib.sha256()   # skrot kodu integracji - tak samo liczy go backend.py; inny niz wczytany w HA = potrzebny restart
+    for f in sorted(x for x in os.listdir(COMP) if x.endswith('.py')):
+        bh.update(f.encode() + b'\0' + open(os.path.join(COMP, f), 'rb').read().replace(b'\r\n', b'\n') + b'\0')
+    json.dump({'v': ver + '-' + hh, 'b': bh.hexdigest()[:12]}, open(os.path.join(COMP, 'www', 'version.json'), 'w'))
     mf = os.path.join(COMP, 'manifest.json'); m = json.load(open(mf)); m['version'] = re.sub(r'^(\d+(?:\.\d+){2,3}).*', r'\1', ver); open(mf, 'w').write(json.dumps(m, indent=2) + '\n')
 
 
