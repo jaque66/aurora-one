@@ -5,7 +5,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 ## 2.2.1 (w przygotowaniu)
 
 - Asystent głosowy: tło satelity Voice Satellite nie zostaje już na ekranie po wybraniu asystenta ani po przerwaniu rozmowy.
-- Telefon: w trakcie rozmowy z asystentem nad dolnym menu pojawia się pasek ze stanem (słucham, myślę, odpowiadam) i przyciskiem **„Przerwij”**; w widoku „Asystent” rozmowę przerywa przycisk mikrofonu.
+- Telefon: w trakcie rozmowy z asystentem nad dolnym menu pojawia się pasek ze stanem (słucham, myślę, odpowiadam) i przyciskiem **„Przerwij”**; w widoku „Asystent” rozmowę przerywa przycisk mikrofonu. Pole wiadomości nie chowa się już pod dolnym menu.
 - Asystent głosowy korzysta z satelity wybranej w danej przeglądarce, więc każdy telefon steruje swoją.
 - Zdrowie systemu: komunikat „Dokończ aktualizację Aurora One” nie pojawia się już bez powodu, gdy Home Assistant dopiero się uruchamia, a po restarcie znika sam także na wygaszaczu.
 
