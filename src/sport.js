@@ -148,7 +148,7 @@ Object.assign(AuroraOneCard.prototype, {
       }
     }
     this._spOn().forEach((x) => { if (x !== k) this._spLoad(x); }); const h = `<div class="aosp">${this._spKTabs(k)}<div class="xsch">${chips}</div>${this._spCfg && !nba ? '' : this._spOldH(s)}${body}</div>`;
-    if (this._spH !== h || !vb.querySelector('.aosp')) { const y = vb.scrollTop; this._spH = h; vb.innerHTML = h; vb.scrollTop = y; } },
+    if (this._spH !== h || !vb.querySelector('.aosp')) { const y = vb.querySelector('.aosp') ? vb.scrollTop : 0; this._spH = h; vb.innerHTML = h; if (y) vb.scrollTop = y; } },
   _spAct(a, b) {
     if (a === 'aospk') { this._spK = b.dataset.v; try { localStorage.setItem('aone_sport', this._spK); } catch (e) { /* ignore */ } this._spCfg = false; this._spH = ''; this._pVRender(true); return; }
     const k = this._spCur(), P = this._spP(k);

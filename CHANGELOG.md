@@ -12,6 +12,7 @@ Zmiany od 2.2.0-beta.2:
 
 - **Widok „Osoby”** – osoby z Home Assistanta na mapie, a obok karta każdej osoby: gdzie jest i od kiedy, odległość od domu, dokładność pozycji oraz jej urządzenia z poziomem baterii, ładowaniem i pozostałymi danymi, które udostępniają. Listę osób wybierzesz w Ustawieniach domu → Inne.
 - **Widok „Sport”** – Piłka nożna i Koszykówka NBA są teraz w jednym widoku z przełącznikiem dyscypliny. Kafelki i dawne skróty otwierają od razu właściwą dyscyplinę, a dyscypliny włącza się jak dotąd w Ustawieniach domu → Widoki.
+- **Szybsze działanie na słabszych tabletach**: zmiana jednego czujnika wymienia tylko jego kafelek (wcześniej często wszystkie), rysowanie ekranu głównego zajmuje ok. 4 razy mniej czasu, a otwarty widok i ekran główny pod nim nie są rysowane bez potrzeby.
 - „Na teraz” i kafelek **Domownicy**: osoba jest „w domu” także wtedy, gdy wewnątrz strefy domowej jest dodatkowa, mniejsza strefa.
 - Kafelek Media: na wąskim i niskim kafelku długa nazwa urządzenia nie wchodzi już pod przyciski.
 - „Na teraz”: w wąskiej komórce przyciski rolet i bram są pod nazwą, dzięki czemu nazwa jest czytelna.
