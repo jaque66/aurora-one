@@ -2,12 +2,13 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.2.1 (w przygotowaniu)
+## 2.2.1 (2026-12-28)
 
 - Asystent głosowy: tło satelity Voice Satellite nie zostaje już na ekranie po wybraniu asystenta ani po przerwaniu rozmowy.
 - Telefon: w trakcie rozmowy z asystentem nad dolnym menu pojawia się pasek ze stanem (słucham, myślę, odpowiadam) i przyciskiem **„Przerwij”**; w widoku „Asystent” rozmowę przerywa przycisk mikrofonu. Pole wiadomości nie chowa się już pod dolnym menu.
 - Asystent głosowy korzysta z satelity wybranej w danej przeglądarce, więc każdy telefon steruje swoją.
 - Zdrowie systemu: komunikat „Dokończ aktualizację Aurora One” nie pojawia się już bez powodu, gdy Home Assistant dopiero się uruchamia, a po restarcie znika sam także na wygaszaczu.
+- Powiadomienia: najbliższe wydarzenie z kalendarza pojawia się dopiero na 7 dni przed terminem. Wcześniej mogło dotyczyć odległej daty (nawet za 3 miesiące), a podpis z samym dniem tygodnia sugerował najbliższy tydzień. Dalsze wydarzenia są w widoku „Kalendarz”.
 
 ## 2.2.0 (2026-12-28)
 

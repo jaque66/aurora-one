@@ -215,6 +215,9 @@ if (process.env.AO_CFG_FILE) await round(JSON.parse(readFileSync(process.env.AO_
   c._pOpen('asystent'); await wait(150); c._askLiveUpdate(); const t = c.shadowRoot.getElementById('chst'); check('asystent: widok pokazuje „Gotowy”', !!t && /Gotowy/.test(t.textContent), t && t.textContent);
   o.h.states[sat].state = 'unavailable'; o.h.states[old].state = 'idle'; check('asystent: powrót do satelity przeglądarki', c._sat() === old, c._sat());
   o = await open(M.CFG, prep('')); check('asystent: bez aplikacji bez zmian', o.card._sat() === old, o.card._sat());
+  { const k = await open(M.CFG, (h) => { h.states['calendar.x'] = {entity_id: 'calendar.x', state: 'off', attributes: {}, last_changed: new Date().toISOString(), last_updated: new Date().toISOString()}; }), q = k.card, day = (n) => { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() + n); return x; };
+    const has = async (n) => { q._aCals = () => ['calendar.x']; q._events = [{cal: 'calendar.x', t: 'Wydarzenie testowe', s: day(n), e: day(n), ad: true}]; q._pg = {}; q._aDep = null; q._pRender(); await wait(60); return (q._aLastP || q._stoPXo[0]).mkNotes().includes('Wydarzenie testowe'); };
+    const r = [await has(0), await has(6), await has(7), await has(33)]; check('powiadomienia: wydarzenia tylko z najbliższych 7 dni', r.join() === 'true,true,false,false', r.join()); }
   /* 2.2.1: nakladka satelity, satelita przegladarki, przerwanie rozmowy na telefonie */
   c = o.card; const w = o.win, d = w.document, hid = () => !!d.getElementById('pastel-vs-hide') && !!d.getElementById('pulse-vs-btn');
   check('satelita: nakładka ukryta', hid()); const c2 = d.createElement('aurora-one-card'); c2.setConfig(c._config); c2.hass = o.h; d.body.appendChild(c2); await wait(50); c2.remove(); await wait(50);
