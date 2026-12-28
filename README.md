@@ -126,7 +126,9 @@ Kreator tworzy widok `/wygaszacz` (adres: `/<dashboard>/wygaszacz`). Ustaw go ja
 
 ## 🔄 Aktualizacja
 
-Marketplace pokaże nową wersję (także w **Ustawienia → Aktualizacje**) – zainstaluj ją i odśwież stronę dashboardu (restart HA jest potrzebny tylko wtedy, gdy zmienia się sama integracja; Home Assistant o tym poinformuje). Wersja jest widoczna w edytorze i w panelu Aurora One.
+Marketplace pokaże nową wersję (także w **Ustawienia → Aktualizacje**) – zainstaluj ją i odśwież stronę dashboardu. Wersja jest widoczna w edytorze i w panelu Aurora One. Lista zmian: [CHANGELOG.md](CHANGELOG.md).
+
+**Czy trzeba zrestartować Home Assistanta?** Marketplace prosi o restart po każdej aktualizacji integracji, także wtedy, gdy zmieniła się tylko karta. Restart jest naprawdę potrzebny tylko wtedy, gdy zmieniła się część działająca w HA: informuje o tym opis wydania, a od wersji 2.2.0 także widok **Zdrowie systemu → Przegląd** (administrator). Gdy widać tam „wystarczy odświeżyć stronę” albo „restart nie jest potrzebny”, komunikat Marketplace można pominąć – zniknie przy następnym restarcie.
 
 **Wersje testowe (beta)** – większe zmiany najpierw trafiają do wydań testowych (np. `1.0.4-beta.1`). Żeby je dostawać: Marketplace → **Aurora One** → **⋮ → Uwzględnij wersje testowe**. Powrót do wersji stabilnej: **⋮ → Pomiń wersje testowe**, a potem **⋮ → Zainstaluj inną wersję** i najnowsza wersja bez „beta” / „rc”.
 

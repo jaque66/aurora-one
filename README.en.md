@@ -127,7 +127,9 @@ The wizard creates a `/wygaszacz` view (URL: `/<dashboard>/wygaszacz`). Set it a
 
 ## 🔄 Updating
 
-The Marketplace shows the new version (also in **Settings → Updates**) – install it and refresh the dashboard page (an HA restart is only needed when the integration itself changes; Home Assistant tells you). The version is shown in the editor and in the Aurora One panel.
+The Marketplace shows the new version (also in **Settings → Updates**) – install it and refresh the dashboard page. The version is shown in the editor and in the Aurora One panel. List of changes: [CHANGELOG.en.md](CHANGELOG.en.md).
+
+**Do you need to restart Home Assistant?** The Marketplace asks for a restart after every integration update, even when only the card has changed. A restart is really needed only when the part running in HA has changed: the release notes say so, and since 2.2.0 so does **System health → Overview** (administrator). When it says “just refresh the page” or “no restart needed”, you can ignore the Marketplace message – it disappears with the next restart.
 
 **Test versions (beta)** – bigger changes first go to test releases (e.g. `1.0.4-beta.1`). To get them: Marketplace → **Aurora One** → **⋮ → Include pre-releases**. To go back to the stable version: **⋮ → Exclude pre-releases**, then **⋮ → Install another version** and pick the newest version without “beta” / “rc”.
 
