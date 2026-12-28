@@ -1,5 +1,5 @@
 /* ===== Aurora One 2.1: pilka nozna i NBA =====
-   Widoki "Piłka nożna" (pilka) i "Koszykówka NBA" (nba) - wlaczane w Ustawieniach domu (PC.sport.fb / PC.sport.nba).
+   Widok "Sport": piłka nożna (pilka), koszykówka NBA (nba) i Formuła 1 (f1, _vw_f1 w aurora-one.js) - wlaczane w Ustawieniach domu (PC.sport.fb / PC.sport.nba).
    Dane z integracji (aurora_one/sport/get - ESPN bez klucza; polskie ligi z API-Football po wpisaniu klucza przez administratora).
    Wybor lig i zakladki - na urzadzeniu (localStorage aone_fb / aone_nba). */
 const AO_SP_LG = [
@@ -61,10 +61,12 @@ const AO_SP_CSS = `.aosp .xsch { display: flex; gap: 8px; overflow-x: auto; scro
 @media (max-width: 520px) { .aosp .xsm { grid-template-columns: 50px minmax(0, 1fr) 58px minmax(0, 1fr); gap: 6px; } .aosp .xsn { font-size: 13.5px; gap: 6px; } .aosp .xsn img { width: 22px; height: 22px; } .aosp .xss { font-size: 16px; } }`;
 
 Object.assign(AuroraOneCard.prototype, {
-  _spOn() { const s = PC.sport || {}; return [].concat(s.fb ? ['pilka'] : [], s.nba ? ['nba'] : []); },   /* wlaczone dyscypliny */
+  _spOn() { const s = PC.sport || {}; return [].concat(s.fb ? ['pilka'] : [], s.nba ? ['nba'] : [], PC.f1 && PC.f1.on ? ['f1'] : []); },   /* wlaczone dyscypliny */
+  _spF1Own() { if (!this._pStudio || !this._pStudio()) return false; const vid = this._aVwVid('f1'); return !!((this._pStoCfg().views || {})[vid] || (this._stEd && this._stEd.vid === vid)); },   /* widok F1 ulozony przez uzytkownika z kafelkow: otwierany w tym ukladzie */
+  _spF1H() { const t = this._spKTabs('f1'); return (t ? `<div class="aosp" data-blk="sptabs" style="grid-column:1/-1">${t}</div>` : '') + this._vw_f1(); },
   _spCur() {   /* dyscyplina pokazana w widoku Sport: wybrana skrotem lub zakladka, ostatnia na tym urzadzeniu, pierwsza wlaczona */
     if (this._spK) return this._spK; const L = this._spOn(); let v = ''; try { v = localStorage.getItem('aone_sport') || ''; } catch (e) { v = ''; } return this._spK = L.indexOf(v) >= 0 ? v : L[0] || 'pilka'; },
-  _spKTabs(k) { const L = this._spOn(); if (L.indexOf(k) < 0) L.push(k); return L.length < 2 ? '' : `<div class="xsch xsk0">${['pilka', 'nba'].map((x) => `<button class="${x === k ? 'on' : ''}" data-a="aospk" data-v="${x}"><ha-icon icon="${PULSE_VIEWS[x][1]}"></ha-icon>${aoT(PULSE_VIEWS[x][0])}${this._spLive(x) ? `<i title="${aoT('Na żywo')}"></i>` : ''}</button>`).join('')}</div>`; },
+  _spKTabs(k) { const L = this._spOn(); if (L.indexOf(k) < 0) L.push(k); return L.length < 2 ? '' : `<div class="xsch xsk0">${['pilka', 'nba', 'f1'].filter((x) => L.indexOf(x) >= 0).map((x) => `<button class="${x === k ? 'on' : ''}" data-a="aospk" data-v="${x}"><ha-icon icon="${PULSE_VIEWS[x][1]}"></ha-icon>${aoT(PULSE_VIEWS[x][0])}${(x === 'f1' ? this._f1Active() : this._spLive(x)) ? `<i title="${aoT('Na żywo')}"></i>` : ''}</button>`).join('')}</div>`; },
   _spP(k) { const D = k === 'nba' ? {tab: 'mecze', conf: 0} : {lg: ['uefa.champions', 'eng.1'], f: 'all', tab: 'mecze'}; let v = null; try { v = JSON.parse(localStorage.getItem(k === 'nba' ? 'aone_nba' : 'aone_fb') || 'null'); } catch (e) { v = null; } const o = Object.assign({}, D, v && typeof v === 'object' ? v : {}); if (k !== 'nba') { o.lg = (Array.isArray(o.lg) ? o.lg : D.lg).filter((x) => AO_SP_LG.some((y) => y[0] === x)); if (o.f !== 'all' && o.lg.indexOf(o.f) < 0) o.f = 'all'; } return o; },   /* ustawienia widoku na urzadzeniu */
   _spSet(k, o) { try { localStorage.setItem(k === 'nba' ? 'aone_nba' : 'aone_fb', JSON.stringify(o)); } catch (e) { /* ignore */ } this._spH = ''; this._pVRender(true); },
   _spLgN(id) { const x = AO_SP_LG.find((y) => y[0] === id); return x ? aoT(x[1]) : id; },
@@ -147,10 +149,10 @@ Object.assign(AuroraOneCard.prototype, {
           : `${live.length ? `<div class="vc gl"><h4>${aoT('Na żywo')}</h4>${live.map((m) => this._spRow(m, nba, tag)).join('')}</div>` : ''}<div class="vc gl">${eh}${up.length ? this._spList(up, nba, tag) : `<div class="empty">${aoT('Brak meczów w najbliższych dniach')}</div>`}</div>`;
       }
     }
-    this._spOn().forEach((x) => { if (x !== k) this._spLoad(x); }); const h = `<div class="aosp">${this._spKTabs(k)}<div class="xsch">${chips}</div>${this._spCfg && !nba ? '' : this._spOldH(s)}${body}</div>`;
+    this._spOn().forEach((x) => { if (x !== k && x !== 'f1') this._spLoad(x); }); const h = `<div class="aosp">${this._spKTabs(k)}<div class="xsch">${chips}</div>${this._spCfg && !nba ? '' : this._spOldH(s)}${body}</div>`;
     if (this._spH !== h || !vb.querySelector('.aosp')) { const y = vb.querySelector('.aosp') ? vb.scrollTop : 0; this._spH = h; vb.innerHTML = h; if (y) vb.scrollTop = y; } },
   _spAct(a, b) {
-    if (a === 'aospk') { this._spK = b.dataset.v; try { localStorage.setItem('aone_sport', this._spK); } catch (e) { /* ignore */ } this._spCfg = false; this._spH = ''; this._pVRender(true); return; }
+    if (a === 'aospk') { if (b.dataset.v === 'f1' && this._spF1Own()) { this._pOpen('f1'); return; } this._spK = b.dataset.v; try { localStorage.setItem('aone_sport', this._spK); } catch (e) { /* ignore */ } this._spCfg = false; this._spH = ''; this._pVRender(true); return; }
     const k = this._spCur(), P = this._spP(k);
     if (a === 'aosptab') { P.tab = b.dataset.v; this._spCfg = false; this._spSet(k, P); return; }
     if (a === 'aospf') { P.f = b.dataset.v; this._spCfg = false; this._spSet(k, P); return; }
