@@ -2,11 +2,11 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.2.0 (w przygotowaniu)
+## 2.2.0 (2026-12-28)
 
-Stabilne wydanie 2.2. Najważniejsze nowości: kafelek **„Na teraz”**, który sam dobiera zawartość do pory dnia i sytuacji, widok **„Światła”** z podziałem na pomieszczenia i edycją, **„Dlaczego?”** (co ostatnio włączyło lub wyłączyło urządzenie), **raport tygodnia**, **dashboard dla dziecka** i **punkty za obowiązki**, widok **„Osoby”** z mapą i danymi urządzeń, wspólny widok **„Sport”**, kafelek **„Kod QR”**, własne menu świateł w docku, zapisane stacje radia, asystent wbudowany w aplikację Kiosk Satellite, potwierdzenie startu odkurzacza oraz **harmonogram aplikacji w Aurora Guard** (wymaga Aurora Guard 2.12 na telefonie i nowego szablonu w Home Assistancie). Szczegóły są w opisach wersji beta poniżej.
+Stabilne wydanie 2.2. Najważniejsze nowości: kafelek **„Na teraz”**, który sam dobiera zawartość do pory dnia i sytuacji, widok **„Światła”** z podziałem na pomieszczenia i edycją, **„Dlaczego?”** (co ostatnio włączyło lub wyłączyło urządzenie), **raport tygodnia**, **dashboard dla dziecka** i **punkty za obowiązki**, widok **„Osoby”** z mapą i danymi urządzeń, wspólny widok **„Sport”** (piłka nożna, NBA i Formuła 1), szybsze działanie na słabszych tabletach, kafelek **„Kod QR”**, własne menu świateł w docku, zapisane stacje radia, asystent wbudowany w aplikację Kiosk Satellite, potwierdzenie startu odkurzacza oraz **harmonogram aplikacji w Aurora Guard** (wymaga Aurora Guard 2.12 na telefonie i nowego szablonu w Home Assistancie). Szczegóły są w opisach wersji beta poniżej.
 
-Po aktualizacji uruchom ponownie Home Assistanta – bez tego punkty za obowiązki nie będą działać.
+**Po aktualizacji uruchom ponownie Home Assistanta** (także przy przejściu z 2.2.0-beta.2) – ta wersja zmienia część działającą w HA. Od kolejnych wydań Aurora One sama pokaże, czy restart jest potrzebny.
 
 Zmiany od 2.2.0-beta.2:
 
