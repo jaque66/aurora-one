@@ -4,12 +4,15 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 
 ## 2.2.0 (w przygotowaniu)
 
-Stabilne wydanie 2.2. Najważniejsze nowości: kafelek **„Na teraz”**, który sam dobiera zawartość do pory dnia i sytuacji, widok **„Światła”** z podziałem na pomieszczenia i edycją, **„Dlaczego?”** (co ostatnio włączyło lub wyłączyło urządzenie), **raport tygodnia**, **dashboard dla dziecka** i **punkty za obowiązki**, kafelek **„Kod QR”**, własne menu świateł w docku, zapisane stacje radia, asystent wbudowany w aplikację Kiosk Satellite, potwierdzenie startu odkurzacza oraz **harmonogram aplikacji w Aurora Guard** (wymaga Aurora Guard 2.12 na telefonie i nowego szablonu w Home Assistancie). Szczegóły są w opisach wersji beta poniżej.
+Stabilne wydanie 2.2. Najważniejsze nowości: kafelek **„Na teraz”**, który sam dobiera zawartość do pory dnia i sytuacji, widok **„Światła”** z podziałem na pomieszczenia i edycją, **„Dlaczego?”** (co ostatnio włączyło lub wyłączyło urządzenie), **raport tygodnia**, **dashboard dla dziecka** i **punkty za obowiązki**, widok **„Osoby”** z mapą i danymi urządzeń, wspólny widok **„Sport”**, kafelek **„Kod QR”**, własne menu świateł w docku, zapisane stacje radia, asystent wbudowany w aplikację Kiosk Satellite, potwierdzenie startu odkurzacza oraz **harmonogram aplikacji w Aurora Guard** (wymaga Aurora Guard 2.12 na telefonie i nowego szablonu w Home Assistancie). Szczegóły są w opisach wersji beta poniżej.
 
 Po aktualizacji uruchom ponownie Home Assistanta – bez tego punkty za obowiązki nie będą działać.
 
 Zmiany od 2.2.0-beta.2:
 
+- **Widok „Osoby”** – osoby z Home Assistanta na mapie, a obok karta każdej osoby: gdzie jest i od kiedy, odległość od domu, dokładność pozycji oraz jej urządzenia z poziomem baterii, ładowaniem i pozostałymi danymi, które udostępniają. Listę osób wybierzesz w Ustawieniach domu → Inne.
+- **Widok „Sport”** – Piłka nożna i Koszykówka NBA są teraz w jednym widoku z przełącznikiem dyscypliny. Kafelki i dawne skróty otwierają od razu właściwą dyscyplinę, a dyscypliny włącza się jak dotąd w Ustawieniach domu → Widoki.
+- „Na teraz” i kafelek **Domownicy**: osoba jest „w domu” także wtedy, gdy wewnątrz strefy domowej jest dodatkowa, mniejsza strefa.
 - Kafelek Media: na wąskim i niskim kafelku długa nazwa urządzenia nie wchodzi już pod przyciski.
 - „Na teraz”: w wąskiej komórce przyciski rolet i bram są pod nazwą, dzięki czemu nazwa jest czytelna.
 - Galeria kafelków: zdjęcia nowych kafelków „Na teraz”, „Raport tygodnia”, „Punkty dziecka” i „Kod QR”.

@@ -22,7 +22,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aNowS(o) { try { localStorage.setItem('aone_now', JSON.stringify(o)); } catch (e) { /* ignore */ } this._nowC = {}; if (this._pg) this._pg.bento = null; this._pRender(); if (this._vw) this._pVRender(true); },
   _aNowHas() { try { const C = this._pStoCfg() || {}, h = (T) => Object.values(T || {}).some((x) => x && x.t === 'now'); return h(C.tiles) || Object.values(C.views || {}).some((v) => v && h(v.tiles)); } catch (e) { return false; } },
   _aNowMom(p) {   /* biezaca pora */
-    const st = this._hass.states; if (p.away !== false) { const L = Object.keys(st).filter((e) => e.startsWith('person.') && this._aVis(e)); if (L.length && L.every((e) => ['home', 'unknown', 'unavailable'].indexOf(st[e].state) < 0)) return 'away'; }
+    const st = this._hass.states; if (p.away !== false) { const L = Object.keys(st).filter((e) => e.startsWith('person.') && this._aVis(e)); if (L.length && L.every((e) => !this._aAtHome(st[e]) && ['unknown', 'unavailable'].indexOf(st[e].state) < 0)) return 'away'; }
     const d = this._aNowD(), h = d.getHours() + d.getMinutes() / 60, g = (k, v) => { const x = parseFloat(p[k]); return isNaN(x) ? v : x; }, S = [['morning', g('hm', 6)], ['day', g('hd', 9)], ['evening', g('he', 16)], ['night', g('hn', 22)]].sort((a, b) => a[1] - b[1]);
     let m = S[S.length - 1][0]; S.forEach((x) => { if (h >= x[1]) m = x[0]; }); return m; },
   _aNowAv(p, P) {   /* dostepne kafelki: typ -> wlasciwosci (null = brak danych w tym domu) i sprawy biezace */

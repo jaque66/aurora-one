@@ -12,6 +12,7 @@ const AO_SP_CSS = `.aosp .xsch { display: flex; gap: 8px; overflow-x: auto; scro
 .aosp .xsch button { flex: none; border: 1px solid var(--s-bd, rgba(255,255,255,.14)); background: var(--s-soft, rgba(255,255,255,.06)); color: var(--s-ink, inherit); font: inherit; font-size: 13px; font-weight: 500; padding: 8px 14px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 .aosp .xsch button.on, #root #vw .aosp .xsch button.on { background: var(--s-grn, var(--a, #3b82f6)); border-color: transparent; color: #fff; }
 .aosp .xsch button :is(ha-icon, ao-i) { --mdc-icon-size: 17px; }
+.aosp .xsk0 button { font-size: 14.5px; font-weight: 600; padding: 10px 18px; } .aosp .xsk0 button i { width: 8px; height: 8px; border-radius: 50%; background: var(--s-red, #ff5a5a); }
 .aosp .xsch .xs-sep { flex: none; width: 1px; background: var(--s-bd, rgba(255,255,255,.14)); margin: 6px 2px; }
 .aosp .vc { margin-bottom: 14px; }
 .aosp .xsd { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--s-mut, rgba(255,255,255,.6)); margin-top: 14px; margin-bottom: 4px; }
@@ -60,16 +61,20 @@ const AO_SP_CSS = `.aosp .xsch { display: flex; gap: 8px; overflow-x: auto; scro
 @media (max-width: 520px) { .aosp .xsm { grid-template-columns: 50px minmax(0, 1fr) 58px minmax(0, 1fr); gap: 6px; } .aosp .xsn { font-size: 13.5px; gap: 6px; } .aosp .xsn img { width: 22px; height: 22px; } .aosp .xss { font-size: 16px; } }`;
 
 Object.assign(AuroraOneCard.prototype, {
+  _spOn() { const s = PC.sport || {}; return [].concat(s.fb ? ['pilka'] : [], s.nba ? ['nba'] : []); },   /* wlaczone dyscypliny */
+  _spCur() {   /* dyscyplina pokazana w widoku Sport: wybrana skrotem lub zakladka, ostatnia na tym urzadzeniu, pierwsza wlaczona */
+    if (this._spK) return this._spK; const L = this._spOn(); let v = ''; try { v = localStorage.getItem('aone_sport') || ''; } catch (e) { v = ''; } return this._spK = L.indexOf(v) >= 0 ? v : L[0] || 'pilka'; },
+  _spKTabs(k) { const L = this._spOn(); if (L.indexOf(k) < 0) L.push(k); return L.length < 2 ? '' : `<div class="xsch xsk0">${['pilka', 'nba'].map((x) => `<button class="${x === k ? 'on' : ''}" data-a="aospk" data-v="${x}"><ha-icon icon="${PULSE_VIEWS[x][1]}"></ha-icon>${aoT(PULSE_VIEWS[x][0])}${this._spLive(x) ? `<i title="${aoT('Na żywo')}"></i>` : ''}</button>`).join('')}</div>`; },
   _spP(k) { const D = k === 'nba' ? {tab: 'mecze', conf: 0} : {lg: ['uefa.champions', 'eng.1'], f: 'all', tab: 'mecze'}; let v = null; try { v = JSON.parse(localStorage.getItem(k === 'nba' ? 'aone_nba' : 'aone_fb') || 'null'); } catch (e) { v = null; } const o = Object.assign({}, D, v && typeof v === 'object' ? v : {}); if (k !== 'nba') { o.lg = (Array.isArray(o.lg) ? o.lg : D.lg).filter((x) => AO_SP_LG.some((y) => y[0] === x)); if (o.f !== 'all' && o.lg.indexOf(o.f) < 0) o.f = 'all'; } return o; },   /* ustawienia widoku na urzadzeniu */
   _spSet(k, o) { try { localStorage.setItem(k === 'nba' ? 'aone_nba' : 'aone_fb', JSON.stringify(o)); } catch (e) { /* ignore */ } this._spH = ''; this._pVRender(true); },
   _spLgN(id) { const x = AO_SP_LG.find((y) => y[0] === id); return x ? aoT(x[1]) : id; },
   _spLoad(k, force) {   /* pobranie z integracji (bufor w integracji; tu: co 5 min, co 1 min gdy trwa mecz) */
     if (!this._hass) return; const S = this._sp = this._sp || {}, s = S[k] = S[k] || {}, P = this._spP(k), sig = k === 'nba' ? 'nba' : P.lg.join(','), live = !!(s.d && Array.isArray(s.d.matches) && s.d.matches.some((m) => m.st === 'in'));
-    if (!this._spInfo && !this._spInfoP) { this._spInfoP = 1; this._hass.callWS({type: 'aurora_one/sport/info'}).then((r) => { this._spInfo = r; this._spH = ''; if (this._vw && (this._vw.k === 'pilka' || this._vw.k === 'nba')) this._pVRender(true); }).catch((e) => { this._spInfo = {key: false, quota: null, off: !!e && e.code === 'unknown_command'}; }).then(() => { this._spInfoP = 0; }); }
+    if (!this._spInfo && !this._spInfoP) { this._spInfoP = 1; this._hass.callWS({type: 'aurora_one/sport/info'}).then((r) => { this._spInfo = r; this._spH = ''; if (this._vw && this._vw.k === 'sport') this._pVRender(true); }).catch((e) => { this._spInfo = {key: false, quota: null, off: !!e && e.code === 'unknown_command'}; }).then(() => { this._spInfoP = 0; }); }
     if (!s.d && !s.c) { s.c = 1; const c = this._spCacheGet(k, sig); if (c) { s.d = c.d; s.ok = c.at; s.old = 1; } }   /* ostatnie znane wyniki z tego urzadzenia */
     if (s.busy || (!force && s.sig === sig && s.at && Date.now() - s.at < (live ? 60000 : 300000))) return; s.busy = 1;
     this._hass.callWS({type: 'aurora_one/sport/get', sport: k === 'nba' ? 'nba' : 'soccer', leagues: k === 'nba' ? [] : P.lg}).then((r) => { if (!r || !Array.isArray(r.matches)) throw new Error('bad'); this._spKeep(r, s.d); s.d = r; s.err = ''; s.old = 0; s.ok = r.stale ? Date.parse(r.stale) || Date.now() : Date.now(); s.st = !!r.stale; if (!Object.keys(r.errors || {}).some((x) => r.errors[x] !== 'no_key') && !r.stale) this._spCacheSet(k, sig, r); if (r && r.quota !== undefined && this._spInfo) this._spInfo.quota = r.quota; })
-      .catch((e) => { s.err = (e && (e.code === 'unknown_command' ? 'old' : e.message)) || String(e); }).then(() => { s.busy = 0; s.at = Date.now(); s.sig = sig; this._spH = ''; if (this._vw && this._vw.k === k) this._pVRender(true); else if (this._pg && !this._vw) { this._pg.bento = null; this._pRender(); } }); },
+      .catch((e) => { s.err = (e && (e.code === 'unknown_command' ? 'old' : e.message)) || String(e); }).then(() => { s.busy = 0; s.at = Date.now(); s.sig = sig; this._spH = ''; if (this._vw && this._vw.k === 'sport') { if (this._spCur() === k) this._pVRender(true); } else if (this._pg && !this._vw) { this._pg.bento = null; this._pRender(); } }); },
   _spKeep(r, o) {   /* liga, ktorej nie udalo sie pobrac: zostaja jej ostatnie znane mecze i tabela */
     if (!o || !Array.isArray(o.matches)) return; Object.keys(r.errors || {}).forEach((lg) => { if (r.errors[lg] === 'no_key') return; const M = o.matches.filter((m) => m.lg === lg); if (M.length && !r.matches.some((m) => m.lg === lg)) { r.matches = r.matches.concat(M).sort((a, b) => (Date.parse(a.t) || 0) - (Date.parse(b.t) || 0)); } if (o.tables && o.tables[lg] && !(r.tables || {})[lg]) { r.tables = r.tables || {}; r.tables[lg] = o.tables[lg]; } }); },
   _spCacheSet(k, sig, d) { try { const v = JSON.stringify({sig, at: Date.now(), d}); if (v.length < 400000) localStorage.setItem('aone_spc_' + k, v); } catch (e) { /* ignore */ } },
@@ -142,10 +147,11 @@ Object.assign(AuroraOneCard.prototype, {
           : `${live.length ? `<div class="vc gl"><h4>${aoT('Na żywo')}</h4>${live.map((m) => this._spRow(m, nba, tag)).join('')}</div>` : ''}<div class="vc gl">${eh}${up.length ? this._spList(up, nba, tag) : `<div class="empty">${aoT('Brak meczów w najbliższych dniach')}</div>`}</div>`;
       }
     }
-    const h = `<div class="aosp"><div class="xsch">${chips}</div>${this._spCfg && !nba ? '' : this._spOldH(s)}${body}</div>`;
+    this._spOn().forEach((x) => { if (x !== k) this._spLoad(x); }); const h = `<div class="aosp">${this._spKTabs(k)}<div class="xsch">${chips}</div>${this._spCfg && !nba ? '' : this._spOldH(s)}${body}</div>`;
     if (this._spH !== h || !vb.querySelector('.aosp')) { const y = vb.scrollTop; this._spH = h; vb.innerHTML = h; vb.scrollTop = y; } },
   _spAct(a, b) {
-    const k = this._vw && this._vw.k === 'nba' ? 'nba' : 'pilka', P = this._spP(k);
+    if (a === 'aospk') { this._spK = b.dataset.v; try { localStorage.setItem('aone_sport', this._spK); } catch (e) { /* ignore */ } this._spCfg = false; this._spH = ''; this._pVRender(true); return; }
+    const k = this._spCur(), P = this._spP(k);
     if (a === 'aosptab') { P.tab = b.dataset.v; this._spCfg = false; this._spSet(k, P); return; }
     if (a === 'aospf') { P.f = b.dataset.v; this._spCfg = false; this._spSet(k, P); return; }
     if (a === 'aospconf') { P.conf = +b.dataset.v || 0; this._spSet(k, P); return; }
