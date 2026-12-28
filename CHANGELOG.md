@@ -2,6 +2,13 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.2.1 (w przygotowaniu)
+
+- Asystent głosowy: tło satelity Voice Satellite nie zostaje już na ekranie po wybraniu asystenta ani po przerwaniu rozmowy.
+- Telefon: w trakcie rozmowy z asystentem nad dolnym menu pojawia się pasek ze stanem (słucham, myślę, odpowiadam) i przyciskiem **„Przerwij”**; w widoku „Asystent” rozmowę przerywa przycisk mikrofonu.
+- Asystent głosowy korzysta z satelity wybranej w danej przeglądarce, więc każdy telefon steruje swoją.
+- Zdrowie systemu: komunikat „Dokończ aktualizację Aurora One” nie pojawia się już bez powodu, gdy Home Assistant dopiero się uruchamia, a po restarcie znika sam także na wygaszaczu.
+
 ## 2.2.0 (2026-12-28)
 
 Stabilne wydanie 2.2. Najważniejsze nowości: kafelek **„Na teraz”**, który sam dobiera zawartość do pory dnia i sytuacji, widok **„Światła”** z podziałem na pomieszczenia i edycją, **„Dlaczego?”** (co ostatnio włączyło lub wyłączyło urządzenie), **raport tygodnia**, **dashboard dla dziecka** i **punkty za obowiązki**, widok **„Osoby”** z mapą i danymi urządzeń, wspólny widok **„Sport”** (piłka nożna, NBA i Formuła 1), szybsze działanie na słabszych tabletach, kafelek **„Kod QR”**, własne menu świateł w docku, zapisane stacje radia, asystent wbudowany w aplikację Kiosk Satellite, potwierdzenie startu odkurzacza oraz **harmonogram aplikacji w Aurora Guard** (wymaga Aurora Guard 2.12 na telefonie i nowego szablonu w Home Assistancie). Szczegóły są w opisach wersji beta poniżej.

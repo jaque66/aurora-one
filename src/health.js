@@ -11,7 +11,7 @@ function aoHlPl(n, a, b, c) { return n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 &
 Object.assign(AuroraOneCard.prototype, {
   _aHlOk() { return !!(this._hass && (this._hass.user || {}).is_admin); },
   _aHlLoad(force) {   /* dane z WebSocket: kopie, naprawy, integracje, dysk (Supervisor); bledy = brak danych w danej kategorii */
-    if (!this._aHlOk()) return; const H = this._aHlA = this._aHlA || {t: 0}; if (H.busy || (!force && Date.now() - H.t < (H.OLD || H.UP === 'rst' ? 2 : 15) * 60000)) return; H.busy = 1;
+    if (!this._aHlOk()) return; const H = this._aHlA = this._aHlA || {t: 0}; const RUN = !this._hass.config || !this._hass.config.state || this._hass.config.state === 'RUNNING'; if (!RUN) return;   /* HA sie uruchamia: integracje jeszcze nie odpowiadaja (falszywy komunikat o restarcie) */ if (H.busy || (!force && Date.now() - H.t < (H.OLD || H.UP === 'rst' ? 2 : 15) * 60000)) return; H.busy = 1;
     const ws = (m) => this._hass.callWS(m).then((r) => r, () => null);
     Promise.all([ws({type: 'backup/info'}), ws({type: 'repairs/list_issues'}), ws({type: 'config_entries/get'}), ws({type: 'supervisor/api', endpoint: '/host/info', method: 'get'}), this._hass.callWS({type: 'aurora_one/sport/info'}).then(() => false, (e) => !!e && e.code === 'unknown_command'), this._aHlUpd()]).then(async (Q) => { let [B, R, CE, HI, OLD, UP] = Q;   /* OLD: pliki karty nowsze niz uruchomiona integracja */
       B = B && typeof B === 'object' && ('backups' in B || 'last_completed_automatic_backup' in B) ? B : null; CE = Array.isArray(CE) ? CE : null; HI = HI && HI.disk_total ? HI : null;   /* nietypowa odpowiedz = brak danych */

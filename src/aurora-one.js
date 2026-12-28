@@ -1261,6 +1261,7 @@ class AuroraBase extends HTMLElement {
   _pipe() { const k = this._satK(); if (k && k.pipe) return k.pipe; return this._own('select', 'pipeline_1', PC.pipeline); }
   _sat() { const k = this._satK(); return k ? k.sat : this._satB(); }
   _satB() {
+    { let e = ''; try { const S = window.__vsSession; e = (S && S.config && S.config.satellite_entity) || ''; } catch (x) { e = ''; } if (e && this._hass && this._hass.states[e]) return e; }   /* satelita wybrana w tej przegladarce (kazdy telefon ma swoja) */
     if (this._portable()) return 'assist_satellite.tablet_mobilny';
     const u = ((this._hass && this._hass.user && this._hass.user.name) || '').toLowerCase();
     if (window.innerWidth >= 900) return 'assist_satellite.tab10';
@@ -1273,16 +1274,21 @@ class AuroraBase extends HTMLElement {
     // zatrzymanie rozmowy: bezposrednio przez silnik integracji voice_satellite (ukryty element voice-satellite-card). Zwykle anulowanie z integracji (podwojne dotkniecie) zostawialo potok na „odpowiada”, bo restart potoku czekal na zakonczenie odpowiedzi
     const v = document.querySelector('voice-satellite-card'), ok = (f) => { try { f(); } catch (e) { /* ignore */ } };
     if (!v || !v.pipeline || !v.tts) { const fire = () => document.dispatchEvent(new Event('touchstart', {cancelable: true})); fire(); setTimeout(fire, 80); return; }
-    const reset = () => { ok(() => v.tts.stop()); ok(() => v.askQuestion && v.askQuestion.cancel()); ok(() => v.pipeline.clearContinueState()); ok(() => v.chat && v.chat.clear()); ok(() => v.pipeline.resetForResume()); ok(() => v.setState('IDLE')); ok(() => v.pipeline.restart(0)); const sat = this._sat(); if (sat && this._hass) ok(() => this._hass.callWS({type: 'voice_satellite/update_state', entity_id: sat, state: 'IDLE'}).catch(() => {})); };   /* ostatnie zabezpieczenie: wymuszenie stanu IDLE encji satelity (potok bywal „zawieszony” na odpowiada) */
+    const reset = () => { ok(() => v.tts.stop()); ok(() => v.askQuestion && v.askQuestion.cancel()); ok(() => v.pipeline.clearContinueState()); ok(() => v.chat && v.chat.clear()); ok(() => v.pipeline.resetForResume()); ok(() => v.setState('IDLE')); this._vsUiOff(); ok(() => v.pipeline.restart(0)); const sat = this._sat(); if (sat && this._hass) ok(() => this._hass.callWS({type: 'voice_satellite/update_state', entity_id: sat, state: 'IDLE'}).catch(() => {})); };   /* ostatnie zabezpieczenie: wymuszenie stanu IDLE encji satelity (potok bywal „zawieszony” na odpowiada) */
     reset();
     // zabezpieczenie: gdy po 2,5 s encja satelity nadal jest „zajeta”, powtarzamy reset (restart potoku moze czekac na zakonczenie poprzedniego przebiegu)
     clearTimeout(this._vsWd); const wd = (n) => { this._vsWd = setTimeout(() => { const st = this._s(this._sat()); if (['listening', 'processing', 'responding'].includes(st)) { reset(); if (n < 3) wd(n + 1); } }, n === 0 ? 2500 : 4000); }; wd(0);
   }
-  _vsHide(on) {
-    let st = document.getElementById('pastel-vs-hide');
-    if (on) { if (!st) { st = document.createElement('style'); st.id = 'pastel-vs-hide'; st.textContent = '#voice-satellite-ui > *:not(.vs-start-btn):not([class*="toast"]), #voice-satellite-ui canvas { display: none !important; pointer-events: none !important; }'; document.head.appendChild(st); } }
-    else if (st) st.remove();
-  }
+  _vsHide(on) { aoVsHide(this, on); }
+  _vsUiOff() {   /* tlo i pasek satelity po przerwaniu rozmowy (powody „timer” i „announcement” zostaja - to nie rozmowa) */
+    const ok = (f) => { try { f(); } catch (e) { /* ignore */ } }, v = window.__vsSession || document.querySelector('voice-satellite-card'); if (!v || !v.ui) return;
+    ok(() => v.ui.hideBlurOverlay('pipeline')); ok(() => v.ui.updateForState('IDLE', !!(v.pipeline && v.pipeline.serviceUnavailable), false)); ok(() => v.mediaPlayer && v.mediaPlayer.resumeAfterInterrupt()); }
+  _vsBusy() { const st = this._s(this._sat()); return ['listening', 'processing', 'responding'].includes(st) ? st : ''; }
+  _vsBar() {   /* telefon: pasek trwajacej rozmowy z przyciskiem przerwania; w widoku Asystenta te role ma przycisk mikrofonu */
+    const R = this.shadowRoot, el = R && R.getElementById('vsbar'); if (!el) return; const mob = this._root.classList.contains('sto-m'), st = mob ? this._vsBusy() : ''; if (!st) this._vsBrk = 0;
+    const ask = !!(this._vw && this._vw.k === 'asystent'), k = st && !ask && !(this._vsBrk && Date.now() - this._vsBrk < 6000) ? st : '';
+    if (el.dataset.k !== k) { el.dataset.k = k; el.className = k ? 'on ' + k : ''; if (k) { const L = {listening: ['Słucham…', 'mdi:microphone'], processing: ['Myślę…', 'mdi:brain'], responding: ['Odpowiadam…', 'mdi:volume-high']}[k]; el.innerHTML = `<ha-icon icon="${L[1]}"></ha-icon><b>${L[0]}</b><button data-a="vsstop"><ha-icon icon="mdi:stop"></ha-icon><span>Przerwij</span></button>`; } }
+    const mc = mob && ask && R.querySelector('#askf .mic'); if (mc && mc.dataset.st !== (st ? '1' : '')) { mc.dataset.st = st ? '1' : ''; mc.dataset.a = st ? 'vsstop' : 'listen'; mc.setAttribute('aria-label', st ? 'Przerwij' : 'Mów'); mc.innerHTML = `<ha-icon icon="mdi:${st ? 'stop' : 'microphone-message'}"></ha-icon>`; } }
   _hist(ids, hours) {
     const key = ids.join(',') + '|' + hours; const c = (this._hc = this._hc || {}); const e = c[key];
     if (e && (e.d || e.p) && Date.now() - e.t < 300000) return e.d;
@@ -1365,7 +1371,7 @@ class AuroraBase extends HTMLElement {
     root.querySelectorAll('.trp').forEach((b) => { b.onclick = () => { const src = b.dataset.src; if (this._radId === src) { this._rad.pause(); this._radId = null; sync(); return; }
       this._radId = src; this._rad.src = src; const pr = this._rad.play(); if (pr && pr.catch) pr.catch(() => { this._radId = null; sync(); }); sync(); }; });
   }
-  _askLiveUpdate() {   // stan satelity na zywo, bez przebudowy widoku (przebudowe blokuje fokus w formularzu, a mikrofon lezy w formularzu)
+  _askLiveUpdate() { this._vsBar();   // stan satelity na zywo, bez przebudowy widoku (przebudowe blokuje fokus w formularzu, a mikrofon lezy w formularzu)
     const R = this.shadowRoot, cs = R.getElementById('chst'); if (!cs) return;
     const st = this._s(this._sat()); const busy = st === 'listening' || st === 'processing' || st === 'responding';
     const tx = {listening: 'Słucham…', processing: 'Myślę…', responding: 'Odpowiadam…'}[st] || (!st || st === 'unavailable' ? 'Satelita niedostępny' : 'Gotowy');
@@ -1468,7 +1474,7 @@ const SV_CSS = `
 `;
 class AuroraSaverBase extends AuroraBase {
   _svStyles() { return `<style id="cst">${CSS}</style><style>${SV_CSS}</style>${hudOn(this._config) ? `<style>${hudSvCss()}</style>` : ''}`; }
-  disconnectedCallback() { if (this._tk) { clearInterval(this._tk); this._tk = null; } }
+  disconnectedCallback() { aoVsHide(this, false); if (this._tk) { clearInterval(this._tk); this._tk = null; } }
   connectedCallback() { if (this._built && !this._phone && !this._tk) this._tk = setInterval(() => this._svClock(), 5000); if (this._svVis) this._svVis(); }
   _svClock() {
     const d = new Date(); const p = (n) => String(n).padStart(2, '0'); const t = p(d.getHours()) + ':' + p(d.getMinutes());
@@ -1748,6 +1754,10 @@ button { font: inherit; color: inherit; border: 0; background: none; padding: 0;
 #alm button { margin-top: 12px; padding: 18px 34px; border-radius: 40px; font-size: 18px; font-weight: 800; letter-spacing: .08em; background: #fff; color: #b0102c; box-shadow: 0 0 40px rgba(255,255,255,.5); text-align: center; }
 #toast { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%) translateY(20px); padding: 10px 18px; border-radius: 99px; font-size: 13px; opacity: 0; z-index: 40; pointer-events: none; transition: all .35s; background: rgba(20,28,48,.9); border: 1px solid rgba(255,255,255,.2); white-space: nowrap; }
 #toast.on { opacity: 1; transform: translateX(-50%); }
+#vsbar { display: none; }
+#root.sto.sto-m #vsbar.on { display: flex; align-items: center; gap: 10px; position: absolute; left: 10px; right: 10px; bottom: calc(env(safe-area-inset-bottom, 0px) + 82px); z-index: 61; min-height: 56px; box-sizing: border-box; padding: 6px 6px 6px 18px; border-radius: 28px; background: var(--s-card); color: var(--s-ink); border: 1px solid color-mix(in srgb, var(--s-ink) 14%, transparent); box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+#root.sto.mo-pl.sto-m #vsbar.on { background: #14203a; } #vsbar > :is(ha-icon, ao-i) { --mdc-icon-size: 22px; flex: none; } #vsbar b { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; }
+#vsbar button { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #b3372f; color: #fff; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; } #vsbar button :is(ha-icon, ao-i) { --mdc-icon-size: 20px; }
 #vw { position: absolute; inset: 0; z-index: 9; display: none; flex-direction: column; background: linear-gradient(180deg, rgba(5,9,18,.55), rgba(5,9,18,.82)); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 #vw.on { display: flex; animation: vwin .42s cubic-bezier(.2,.9,.3,1) both; }
 @keyframes vwin { from { opacity: 0; transform: translateX(34px) scale(.98); } }
@@ -3231,7 +3241,7 @@ class AuroraPulseCard extends AuroraBase {
       <nav id="dock" class="gl"><div id="orbw"><button id="orb" data-a="orb" aria-label="Asystent"><i class="rp"></i><i class="rp r2"></i><ha-icon icon="mdi:creation"></ha-icon><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></button></div>
       </nav>
       <nav id="bnav"></nav>
-      <div id="ov"><div class="bd" data-a="closeov"></div><div id="menu" style="display:none"></div><div id="rmn" class="gl" style="display:none"></div><div id="sh" class="gl" style="display:none"></div></div><div id="alm"></div><div id="toast"></div></div>`;
+      <div id="ov"><div class="bd" data-a="closeov"></div><div id="menu" style="display:none"></div><div id="rmn" class="gl" style="display:none"></div><div id="sh" class="gl" style="display:none"></div></div><div id="alm"></div><div id="toast"></div><div id="vsbar"></div></div>`;
     this._built = true; this._pg = {}; this._fxK = ''; this._pDk = null;
     this._pTb(); if (!this._pRz) { this._pRz = () => this._pTb(); window.addEventListener('resize', this._pRz); }
     const r = this.shadowRoot; this._root = r.getElementById('root'); this._scr = r.getElementById('scroll'); if (this._scr) { this._pScL = () => { if (!this._pScOn) { this._pScOn = true; this._root.classList.add('scr'); } clearTimeout(this._pScT); this._pScT = setTimeout(() => { this._pScOn = false; this._root.classList.remove('scr'); }, 160); }; this._root.addEventListener('scroll', this._pScL, {passive: true, capture: true});   /* capture: przewijanie dowolnej listy (tablet: kolumny) */ }   /* telefon: na czas przewijania wstrzymaj animacje (glicze kafelkow i pulsu) */
@@ -3289,7 +3299,6 @@ class AuroraPulseCard extends AuroraBase {
   _pStart() {
     if (!this._tk) this._tk = setInterval(() => { this._pClock(); if (this._vw && ['klimat', 'pokoj', 'powietrze'].indexOf(this._vw.k) >= 0) this._pVRender(); }, 15000);
     this._vsHide(true);
-    if (!document.getElementById('pulse-vs-btn')) { const st = document.createElement('style'); st.id = 'pulse-vs-btn'; st.textContent = '#voice-satellite-ui .vs-start-btn { bottom: 112px !important; right: 16px !important; width: 44px !important; height: 44px !important; opacity: .9; }'; document.head.appendChild(st); }   /* przycisk startu sesji glosowej nie moze zaslaniac doku */
   }
   _pRoomsAuto() {   /* telefon: karuzela pokoi sama sie przewija z lewej do prawej (i z powrotem); dotyk wstrzymuje na 8 s */
     if (this._tb || this._vw || this._ovK || this._svOn) return; const el = this.shadowRoot && this.shadowRoot.getElementById('rooms'); if (!el || el.scrollWidth <= el.clientWidth + 4) return;
@@ -3509,13 +3518,13 @@ class AuroraPulseCard extends AuroraBase {
   }
   _pTb() { const L = this._pLay(), F = L && typeof L === 'object' ? L.force : L, tb = F === 'tablet' || (F !== 'phone' && aoVw() >= 900); const r = this.shadowRoot && this.shadowRoot.getElementById('root'); if (r) { r.classList.toggle('tb', !!tb); r.classList.toggle('vside', !!tb && this._pVwm() === 'side'); r.classList.toggle('rm2', !!tb && this._pRm2()); r.classList.toggle('bn', (!!tb || this._pStudio()) && this._pStyle() === 'bento'); r.classList.toggle('sto', this._pStudio()); r.classList.toggle('sto-m', !tb && this._pStudio()); r.classList.toggle('sto-d', this._pStudio() && (this._pStoSv() ? !!(this._hass && this._s('sun.sun') === 'below_horizon') : this._pStoDark())); r.classList.toggle('sto-sv', this._pStudio() && this._pStoSv()); r.classList.toggle('svbg', this._pStudio() && this._pStoSv() && this._pStoCfg().bg !== false); { const ac = this._pStudio() ? this._pStoAcc() : ''; [...r.classList].filter((c) => /^sto-c-/.test(c)).forEach((c) => r.classList.remove(c)); if (ac && ac !== 'blue' && this._aMotif() === 'studio') r.classList.add('sto-c-' + ac); } r.style.setProperty('--zf', String(tb ? this._pZf() : 1)); r.classList.toggle('zs', !!tb && this._pZf() < 1); let lt = false; try { lt = localStorage.getItem('pulse_lite') === '1' || localStorage.getItem('pastel_lite') === '1'; } catch (x) { /* ignore */ } r.classList.toggle('lt', !!(tb && (lt || (this._config && this._config.lite)))); } this._tb = !!tb; this._pDockBuild(); this._pApplyLayout(); }
   connectedCallback() { if (this._built) this._pStart(); }
-  disconnectedCallback() { if (this._lyUn) { try { this._lyUn(); } catch (e) { /* ignore */ } this._lyUn = null; } this._lySub = 0; this._pClay(false); this._pRib(false); if (this._aRbRaf) { cancelAnimationFrame(this._aRbRaf); this._aRbRaf = 0; } if (this._tdSub) { Object.keys(this._tdSub).forEach((k) => { const u = this._tdSub[k]; if (typeof u === 'function') { try { u(); } catch (e) { /* ignore */ } } }); this._tdSub = null; } if (this._tk) { clearInterval(this._tk); this._tk = null; } if (this._rsT) { clearInterval(this._rsT); this._rsT = null; } this._vsHide(false); const pb = document.getElementById('pulse-vs-btn'); if (pb) pb.remove(); }
+  disconnectedCallback() { if (this._lyUn) { try { this._lyUn(); } catch (e) { /* ignore */ } this._lyUn = null; } this._lySub = 0; this._pClay(false); this._pRib(false); if (this._aRbRaf) { cancelAnimationFrame(this._aRbRaf); this._aRbRaf = 0; } if (this._tdSub) { Object.keys(this._tdSub).forEach((k) => { const u = this._tdSub[k]; if (typeof u === 'function') { try { u(); } catch (e) { /* ignore */ } } }); this._tdSub = null; } if (this._tk) { clearInterval(this._tk); this._tk = null; } if (this._rsT) { clearInterval(this._rsT); this._rsT = null; } this._vsHide(false); }
   set hass(h) {
     aoLangSet(h);   /* jezyk interfejsu (profil HA albo wybor na urzadzeniu) */
     if (h === this._hass) this._aDep = null;   /* ponowne ustawienie tego samego stanu = nowe dane pobrane przez karte */
     this._hass = h; if (!this._stEd) { try { this._aAlmChk(); } catch (e) { /* alarm */ } }   /* pelnoekranowy alarm */
     if (this._aLp) { try { this._aLpDraw(); } catch (e) { /* ignore */ } } if (this._aOp) { try { this._aOpDraw(); } catch (e) { /* ignore */ } } if (this._vw) { try { this._aVhDraw(); } catch (e) { /* ignore */ } } if (this._aNt) { try { this._aNtDraw(); } catch (e) { /* ignore */ } } if (this._aCp) { try { this._aCpDraw(); } catch (e) { /* ignore */ } } if (this._aRs) { try { this._aRsDraw(); } catch (e) { /* ignore */ } } if (!this._aLookL && h && h.callWS) { this._aLookL = 1; this._aLookLoad(); } if (!this._aHashL && h) { this._aHashL = 1; const hf = () => { const m = /^#pokoj-([A-Za-z0-9_-]+)$/.exec(location.hash || ''); if (!m || this._stEd) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (x) { /* ignore */ } setTimeout(() => this._aRsOpen(m[1]), 50); }; window.addEventListener('hashchange', hf); setTimeout(hf, 900); }   /* adres #pokoj-<id> otwiera okno pokoju (przycisk HA, NFC, Browser Mod) */ if (h && h.states && (!PC.out.weather || !h.states[PC.out.weather])) { const fw = Object.keys(h.states).find((e) => /^weather\./.test(e) && !['unavailable', 'unknown'].includes(h.states[e].state) && !(h.entities && h.entities[e] && h.entities[e].hidden)); if (fw && fw !== PC.out.weather) { PC.out.weather = fw; this._fcAt = 0; } }   /* bez encji pogody w konfiguracji: pierwsza dzialajaca */
-    if (!this._built) return; this._pLySub(); aoCfgSub(this); if (aoPcLive(h)) { this._pg = {}; this._aDep = null; this._stDefC = null; this._stDefSv = null; }   /* 2.0: zmiana obszarow / urzadzen w HA */ if (this._aCfgPend && !this._vw && !this._stEd && !this._ed && !this._aoe) { this._aCfgUpd(); return; }
+    if (!this._built) return; this._vsBar(); if (this._aHlA && this._aHlA.t) this._aHlLoad();   /* takze gdy ekran sie nie przerysowuje (wygaszacz): komunikat o restarcie ma sam zniknac */ this._pLySub(); aoCfgSub(this); if (aoPcLive(h)) { this._pg = {}; this._aDep = null; this._stDefC = null; this._stDefSv = null; }   /* 2.0: zmiana obszarow / urzadzen w HA */ if (this._aCfgPend && !this._vw && !this._stEd && !this._ed && !this._aoe) { this._aCfgUpd(); return; }
     if (this._gdMapEl) { try { this._gdMapEl.hass = h; this._pGdMapAcc(); } catch (e) { /* ignore */ } }
     if (this._rq) return; this._rq = setTimeout(() => { this._rq = null; try { if (this._aDepSkip()) return; this._pRender(); } catch (e) { console.error('aurora-pulse', e); } }, 120);
   }
@@ -5707,6 +5716,7 @@ class AuroraPulseCard extends AuroraBase {
     if (a === 'orb') { const st = this._s(this._sat()), bz = ['listening', 'processing', 'responding'].includes(st); if (this._pAlOn()) return;
       if (this._pStudio()) { if (!st || st === 'unavailable' || st === 'unknown') { this._pOpen('asystent'); return; } if (bz) this._voiceStop(); else { this._listen(); this._pToast('Asystent słucha…'); } return; }   /* Studio: dotkniecie = rozmowa, przytrzymanie = widok Asystenta */   /* Studio: widok Asystenta (stan, rozmowa, pole tekstowe) + nasluchiwanie */ if (!st || st === 'unavailable' || st === 'unknown') this._pOpen('asystent'); else if (bz) this._voiceStop(); else this._listen(); return; }
     if (a === 'listen') { this._listen(); return; }
+    if (a === 'vsstop') { this._vsBrk = Date.now(); this._voiceStop(); this._vsBar(); clearTimeout(this._vsBrT); this._vsBrT = setTimeout(() => this._vsBar(), 6100); return; }   /* nadal zajeta po 6 s: pasek wraca */
     if (a === 'events') { this._pOv(null); this._pRepl = !!(this._tb && this._pVwm() === 'side'); this._pOpen('kalendarz'); return; }
     if (a === 'status') { if (b.dataset.k) this._pExp.add(b.dataset.k); (this._pM || []).forEach((m, i) => { if (m.warn) this._pExp.add('M|' + i); }); this._pSheet('status'); return; }
     if (a === 'menu') { if (this._ovK === 'more') this._pOv(null); else this._pMenu(true); return; }
@@ -5825,6 +5835,13 @@ class AuroraPulseCard extends AuroraBase {
     if (a === 'reload') { location.reload(); }
   }
   getCardSize() { return 12; }
+}
+const AO_VSC = new Set();   /* karty Aurory (dashboard, wygaszacz) bedace na stronie */
+function aoVsHide(el, on) {   /* nakladka satelity glosowej (tlo, okno rozmowy) ukryta, dopoki na stronie jest choc jedna karta Aurory - HA podmienia karte, dodajac nowa przed usunieciem starej */
+  if (on) AO_VSC.add(el); else AO_VSC.delete(el); AO_VSC.forEach((x) => { if (x !== el && !x.isConnected) AO_VSC.delete(x); });
+  const put = (id, css) => { const st = document.getElementById(id); if (!AO_VSC.size) { if (st) st.remove(); return; } if (!st) { const n = document.createElement('style'); n.id = id; n.textContent = css; document.head.appendChild(n); } };
+  put('pastel-vs-hide', '#voice-satellite-ui > *:not(.vs-start-btn):not([class*="toast"]), #voice-satellite-ui canvas { display: none !important; pointer-events: none !important; }');
+  put('pulse-vs-btn', '#voice-satellite-ui .vs-start-btn { bottom: 112px !important; right: 16px !important; width: 44px !important; height: 44px !important; opacity: .9; }');   /* przycisk startu sesji glosowej nie moze zaslaniac doku */
 }
 class AuroraOneCard extends AuroraPulseCard { setConfig(c) { super.setConfig(Object.assign({}, c || {}, {style: 'studio'})); } }
 if (!customElements.get('aurora-one-card')) customElements.define('aurora-one-card', AuroraOneCard);
@@ -5949,7 +5966,7 @@ class AuroraPulseSaver extends AuroraSaverBase {
     aoLangSet(h);   /* jezyk interfejsu (profil HA albo wybor na urzadzeniu) */
     this._hass = h; try { this._aAlmChk(); } catch (e) { /* alarm */ }   /* pelnoekranowy alarm takze na wygaszaczu */
     if (!this._built || this._phone) return; aoCfgSub(this); if (aoPcLive(h)) this._sg = ''; auroraLySub(this, () => { this._sg = ''; if (this._hass && !this._sed) this.hass = this._hass; }); if (!this._svVis()) return;
-    if (!document.getElementById('pastel-vs-hide')) { const vh = document.createElement('style'); vh.id = 'pastel-vs-hide'; vh.textContent = '#voice-satellite-ui > *:not(.vs-start-btn):not([class*="toast"]), #voice-satellite-ui canvas { display: none !important; pointer-events: none !important; }'; document.head.appendChild(vh); }   /* wygaszacz: bez nakladki asystenta (rozmyte tlo) - karta ekranu glownego usuwa ten styl przy odlaczeniu */ const c0 = this._config && this._config.cfg; if (c0 && typeof c0 === 'object') { if (!this._pcSv) this._pcSv = Object.assign({}, this._config.empty ? PC_EMPTY : PC0, c0); PC = this._pcSv; } else PC = PC0;    /* wlasne ustawienia wygaszacza, niezalezne od innych dashboardow */
+    if (this.isConnected) aoVsHide(this, true);   /* wygaszacz: bez nakladki asystenta */ const c0 = this._config && this._config.cfg; if (c0 && typeof c0 === 'object') { if (!this._pcSv) this._pcSv = Object.assign({}, this._config.empty ? PC_EMPTY : PC0, c0); PC = this._pcSv; } else PC = PC0;    /* wlasne ustawienia wygaszacza, niezalezne od innych dashboardow */
     let st = this._s(PC.out.weather) || ''; const night = st === 'clear-night' || this._s('sun.sun') === 'below_horizon'; if (night && st === 'sunny') st = 'clear-night';
     const ot = this._n(PC.out.t), oh = this._n(PC.out.h), wx = this._aWxI(st) || ['mdi:weather-cloudy', st], hs = this._pHs(), th = pulseThemeId(this._config), mdv = th === 'material' ? mdVId(this._config) : '', thc = th ? (th === 'material' ? MD_V.find((x) => x.id === mdv) : (PTH_HS[th] || PTHEMES[th].hs)) : null;
     const alOn = ['normal', 'unavailable', 'unknown', undefined].indexOf(this._s(PC.alarm)) < 0 || !!(PC.alarmSw && this._s(PC.alarmSw) === 'on'), al = this._issues().filter((i) => i.sev >= 1), shown = al.slice(0, 12), more = al.length - shown.length;   /* wszystkie alarmy; gdy nie mieszcza sie w jednej linii, lista sama sie przewija (_svMq) */
