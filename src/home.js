@@ -148,3 +148,10 @@ Object.assign(AuroraOneCard.prototype, {
   _aHsFoot() { const H = this._aHs, f = H && H.el.querySelector('.aohsft'); if (!f) return; f.innerHTML = `<span>${esc(H.msg || (H.dirty ? 'Niezapisane zmiany' : 'Bez zmian'))}</span><button class="aohsb" data-hs="undo"${H.dirty && !H.busy ? '' : ' disabled'}>Odrzuć zmiany</button><button class="aohsb aohsp" data-hs="save"${H.dirty && !H.busy ? '' : ' disabled'}>Zapisz</button>`; },
 });
 const AOHS_COLN = {lav: 'Lawendowy', peach: 'Brzoskwiniowy', butter: 'Maślany', rose: 'Różowy', sky: 'Błękitny', aqua: 'Morski', mint: 'Miętowy', sand: 'Piaskowy'};
+
+/* Ustawienia w kategoriach: kolumny niezalezne od siebie, wiec niska karta nie zostawia dziury obok wysokiej */
+const AO_US_CSS = `.usw { container-type: inline-size; width: 100%; } .usg { display: grid; gap: 22px 16px; grid-template-columns: minmax(0, 1fr); align-items: start; } .usg section { min-width: 0; } .usg h3 { display: flex; align-items: center; gap: 8px; margin: 0 4px 10px; font-size: 17px; font-weight: 600; } .usg h3 :is(ha-icon, ao-i) { --mdc-icon-size: 20px; opacity: .75; } .usc > * { margin: 0 0 12px !important; width: 100%; box-sizing: border-box; break-inside: avoid; } .usc > :last-child { margin-bottom: 0 !important; } .usc > .vc > :last-child { margin-bottom: 0 !important; }
+.us-a { grid-area: a; } .us-b { grid-area: b; } .us-d { grid-area: d; } .us-i { grid-area: i; } .usg { grid-template-areas: "d" "a" "b" "i"; }
+@container (min-width: 760px) { .usg { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "a d" "a b" "a i"; grid-template-rows: auto auto 1fr; } }
+@container (min-width: 1300px) { .usg { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "a b d" "a b i"; grid-template-rows: auto 1fr; } }
+@container (min-width: 1750px) { .usg { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "a a b d" "a a b i"; } .us-a .usc { columns: 2; column-gap: 16px; } }`;
