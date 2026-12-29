@@ -4,7 +4,9 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.3.0 (w przygotowaniu)
+## 2.3.0 (2026-12-29)
+
+**Restart Home Assistanta:** niepotrzebny przy przejściu z 2.2.0 lub nowszej – wystarczy odświeżyć stronę, a komunikat Marketplace o restarcie można pominąć. Potrzebny przy przejściu ze starszej wersji.
 
 - **Nowe: wyszukiwarka.** Wpisz „lampa kuchnia”, „rolety” albo „pogoda” i od razu otwórz urządzenie, pokój, widok lub scenę. Szuka po nazwie, pokoju i rodzaju, bez polskich znaków, z odmianą i drobnymi literówkami. Otwiera się z menu „Więcej”, lupą w nagłówku widoku i klawiszem „/” na komputerze.
 - **Nowy kafelek „Szukaj”** oraz ikona „Szukaj” do docka. Ikona jest domyślnie wyłączona; włączysz ją w edytorze, w ustawieniach docka, osobno dla telefonu i tabletu / komputera.

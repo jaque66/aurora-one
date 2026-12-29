@@ -6,6 +6,19 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 
 **About restarts:** after every update the Marketplace says that a Home Assistant restart is required, even when only the card has changed. Each entry below says whether a restart is really needed. Since 2.2.0 Aurora One also shows it to administrators in **System health → Overview**.
 
+## 2.3.0 (2026-12-29)
+
+**Home Assistant restart:** not needed when updating from 2.2.0 or newer – refresh the page; you can ignore the Marketplace message. Needed when updating from an older version.
+
+- **New: search.** Type “lamp kitchen”, “blinds” or “weather” and open the device, room, view or scene right away. It searches by name, room and type and tolerates small typos. Open it from the “More” menu, with the magnifier in a view's header, or with the “/” key on a computer.
+- **New “Search” tile** and a “Search” icon for the dock. The icon is off by default; turn it on in the editor, in the dock settings, separately for the phone and for the tablet / computer.
+- Lights, sockets and fans can be switched straight from the results, and scenes can be run. Locks, gates and covers work only from their own windows.
+- **Energy shows devices.** The Energy view and tile take the list from Home Assistant's Energy settings (individual devices): use today, over 7 days and this month, plus the current power. It also works without a whole-home meter; the view is then under “More”, and its dock icon can be turned on in the editor.
+- **Electricity cost.** Once you enter the price of 1 kWh (Home settings → Energy), the Energy view and tile also show the cost, in total and per device, in the Home Assistant currency.
+- **Animated energy flow.** Homes with solar panels, a battery or a power meter get a new diagram in the Energy view: moving dots show the direction, and their speed shows the power between the panels, grid, battery, home and the four devices with the highest use. The ring around the home shows where the electricity comes from. On a tablet and computer the diagram runs horizontally, on a phone vertically. Power sensors come from Home Assistant's Energy settings or from the new Home settings → Energy tab.
+- **Settings in categories.** Cards are grouped into Home, Appearance, This device and Information, and on a tablet and computer they stand in columns without empty gaps. If you saved your own layout of this view, it stays unchanged.
+- Administrators also find scripts, automations and Home settings tabs in the search. Accounts without editing rights do not see device locks (such as a TV lock) or Aurora Guard entities.
+
 ## 2.2.1 (2026-12-28)
 
 **Home Assistant restart:** not needed when updating from 2.2.0 – refresh the page; you can ignore the Marketplace message. Needed when updating from an older version.
