@@ -5684,6 +5684,7 @@ class AuroraPulseCard extends AuroraBase {
     if (a === 'aocln') { this._pOpen('porzadki'); return; }
     if (a === 'lmed') { const H = this._aHs; if (this._vw && this._vw.k === 'dom' && H && H.el && H.el.isConnected) { this._pOv(null); this._aHsAct('tab', {v: 'lmenu'}); return; } this._aHs = Object.assign(H || {}, {tab: 'lmenu'}); this._pOv(null); this._pOpen('dom'); return; }
     if (a === 'aohs') { this._pOpen('dom'); return; }
+    if (a === 'enset') { this._aHs = Object.assign(this._aHs || {}, {tab: 'other'}); this._pOpen('dom'); return; }
     if (a === 'enper') { this._enPer = b.dataset.v; this._pVRender(true); return; }
     if (a === 'aosq') { e.stopPropagation(); this._aSqOpen(); return; }
     if (a === 'aont') { e.stopPropagation(); this._aNtOpen(); return; }
