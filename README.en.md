@@ -182,7 +182,7 @@ Gallery of all tiles with pictures: [docs/tiles.md](docs/tiles.md).
 | Thermostat | Target and current temperature with +/− buttons. | 170×150 px | 4×6 | 8×7 | 8×5 |
 | Vacuum | Robot vacuum state, battery and start / return to dock. | 220×76 px | 5×4 | 10×4 | 10×3 |
 | Air | Air quality (PM2.5) and purifier control. | 200×110 px | 5×5 | 9×5 | 9×4 |
-| Energy | Energy flow: PV production, home consumption, grid and battery. | 200×120 px | 5×5 | 9×6 | 9×5 |
+| Energy | Energy flow: PV production, home consumption, grid and battery; without those sensors – today's use of the devices from Home Assistant's Energy settings. | 200×120 px | 5×5 | 9×6 | 9×5 |
 | People | Household members with presence (home / away). | 200×110 px | 5×5 | 9×5 | 9×4 |
 | Entity | Any entity with its state; toggleable ones switch on tap. | 130×56 px | 4×3 | 6×3 | 6×3 |
 | Button | Entity as a button (toggle, run a script or scene). | 130×56 px | 4×3 | 6×3 | 6×3 |

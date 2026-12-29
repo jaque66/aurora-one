@@ -181,7 +181,7 @@ Galeria wszystkich kafelków ze zdjęciami: [docs/kafelki.md](docs/kafelki.md).
 | Termostat | Temperatura zadana i bieżąca z przyciskami +/−. | 170×150 px | 4×6 | 8×7 | 8×5 |
 | Odkurzacz | Stan robota sprzątającego, bateria i start / powrót do bazy. | 220×76 px | 5×4 | 10×4 | 10×3 |
 | Powietrze | Jakość powietrza (PM2.5) i sterowanie oczyszczaczem. | 200×110 px | 5×5 | 9×5 | 9×4 |
-| Energia | Przepływ energii: produkcja PV, zużycie domu, sieć i bateria. | 200×120 px | 5×5 | 9×6 | 9×5 |
+| Energia | Przepływ energii: produkcja PV, zużycie domu, sieć i bateria; bez tych czujników – dzisiejsze zużycie urządzeń z ustawień Energii w Home Assistancie. | 200×120 px | 5×5 | 9×6 | 9×5 |
 | Domownicy | Domownicy z obecnością (w domu / poza domem). | 200×110 px | 5×5 | 9×5 | 9×4 |
 | Encja | Dowolna encja ze stanem; przełączalne włącza się dotknięciem. | 130×56 px | 4×3 | 6×3 | 6×3 |
 | Przycisk | Encja jako przycisk (przełącz, uruchom skrypt lub scenę). | 130×56 px | 4×3 | 6×3 | 6×3 |

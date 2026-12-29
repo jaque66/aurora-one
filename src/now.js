@@ -34,7 +34,7 @@ Object.assign(AuroraOneCard.prototype, {
     { const V = t(() => this._pVacs()) || []; if (V.length) A.vac = {}; if (V.some((e) => ['cleaning', 'returning', 'error'].indexOf(this._s(e)) >= 0)) now.push('vac'); }
     if (ex(PC.out && PC.out.weather)) A.weather = {fc: 'h'}; if (P && P.sk) { const wd = this._aNowD().getDay(); if (wd > 0 && wd < 6) A.school = {}; } if (has(PC.cal)) A.cal = {};
     if (has(PC.lightsOff) || has(this._pLP)) A.lights = {}; { const e = p.td || f('todo')[0]; if (ex(e)) A.todo = {e}; } { const e = f('alarm_control_panel')[0]; if (e) A.alarm = {e}; } { const e = p.cam || f('camera')[0]; if (ex(e)) A.camera = {e}; }
-    if (has(t(() => this._pCovers()))) A.covers = {}; { const c = t(() => this._pClimates()) || []; if (c.length) A.thermo = {e: c[0]}; } if (t(() => this._pEnOn())) A.energy = {}; if (ex(PC.pm)) A.air = {}; if (has(PC.fuel)) A.fuel = {}; if (f('person').length) A.people = {};
+    if (has(t(() => this._pCovers()))) A.covers = {}; { const c = t(() => this._pClimates()) || []; if (c.length) A.thermo = {e: c[0]}; } if (t(() => this._pEnCfg())) A.energy = {}; if (ex(PC.pm)) A.air = {}; if (has(PC.fuel)) A.fuel = {}; if (f('person').length) A.people = {};
     (Array.isArray(p.hide) ? p.hide : []).forEach((k) => { delete A[k]; }); return {A, now: now.filter((k) => A[k])}; },
   _aNowN(id, p, al) {   /* ile kafelkow sie zmiesci: [liczba, kolumny] */
     const cnt = Math.max(1, Math.min(4, +p.cnt || 3)), dk = this._pStoKey(), C = this._pStoCfg() || {}, all = [C].concat(Object.values(C.views || {})), V = all.find((x) => x && x.tiles && x.tiles[id] && x[dk] && x[dk].pos && x[dk].pos[id]); if (!V) return [cnt, cnt];

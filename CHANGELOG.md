@@ -9,6 +9,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Nowe: wyszukiwarka.** Wpisz „lampa kuchnia”, „rolety” albo „pogoda” i od razu otwórz urządzenie, pokój, widok lub scenę. Szuka po nazwie, pokoju i rodzaju, bez polskich znaków, z odmianą i drobnymi literówkami. Otwiera się z menu „Więcej”, lupą w nagłówku widoku i klawiszem „/” na komputerze.
 - **Nowy kafelek „Szukaj”** oraz ikona „Szukaj” do docka. Ikona jest domyślnie wyłączona; włączysz ją w edytorze, w ustawieniach docka, osobno dla telefonu i tabletu / komputera.
 - Światła, gniazdka i wentylatory można przełączyć prosto z listy, a sceny uruchomić. Zamki, bramy i rolety działają tylko ze swoich okien.
+- **Energia pokazuje urządzenia.** Widok i kafelek „Energia” biorą listę z ustawień Energii w Home Assistancie (Ustawienia → Panele → Energia, „Poszczególne urządzenia”): zużycie dziś, z 7 dni i z miesiąca oraz moc w tej chwili. Działa także bez licznika całego domu; widok jest wtedy w „Więcej”, a jego ikonę w docku włączysz w edytorze.
 - Administrator znajdzie też skrypty, automatyzacje i zakładki Ustawień domu. Konta bez prawa edycji nie widzą blokad ani encji Aurora Guard.
 
 ## 2.2.1 (2026-12-28)
