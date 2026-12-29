@@ -28,7 +28,7 @@ TILES = [
     ('room', 'room', {'r': 'salon', 'show': ['t', 'h', 'occ', 'light', 'clim', 'media', 'art']}), ('room:c', 'room', {'r': 'salon', 'sty': 'c'}),
     ('room:m', 'room', {'r': 'salon', 'sty': 'm'}), ('room:s', 'room', {'r': 'salon', 'sty': 's'}),
     ('room:w', 'room', {'r': 'salon', 'sty': 'w', 'wic': True, 'ex': [OCC, TMP, HUM, RGB, CT], 'exs': {OCC: 'tr', TMP: 'big', HUM: 'sub'}}),
-    ('rooms', 'rooms', {}), ('roomnav', 'roomnav', {}), ('lights', 'lights', {}), ('lightctl', 'lightctl', {'e': RGB}),
+    ('rooms', 'rooms', {}), ('roomnav', 'roomnav', {}), ('search', 'search', {}), ('lights', 'lights', {}), ('lightctl', 'lightctl', {'e': RGB}),
     ('lightgrid', 'lightgrid', {'e': [RGB, CT, DIM, SW]}), ('climatectl', 'climatectl', {'e': AC}), ('climatectl:panel', 'climatectl', {'e': AC, 'lay': 'panel'}),
     ('scenes', 'scenes', {'e': SCN}), ('covers', 'covers', {'e': [BLIND]}), ('thermo', 'thermo', {'e': HEAT}), ('vac', 'vac', {}), ('air', 'air', {}),
     ('energy', 'energy', {}), ('people', 'people', {}), ('entity', 'entity', {'e': TMP}), ('btn', 'entity', {'e': RGB, 'mode': 'button'}),

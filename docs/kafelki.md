@@ -72,6 +72,10 @@ Każdy kafelek w przykładowym rozmiarze na tablecie (motyw Studio, ciemny, zmy�
 
 <img src="tiles/roomnav.png" alt="Pasek pokoi" width="640">
 
+### Szukaj
+
+<img src="tiles/search.png" alt="Szukaj" width="364">
+
 ### Światła
 
 <img src="tiles/lights.png" alt="Światła" width="520">

@@ -32,7 +32,7 @@ TILES = [
     ('room', 'room', {'r': 'salon', 'show': ['t', 'h', 'occ', 'light', 'clim', 'media', 'art']}, 15, 8, 'Pokój – kafelkowy'), ('room-c', 'room', {'r': 'kuchnia', 'sty': 'c'}, 12, 4, 'Pokój – klasyczny'),
     ('room-m', 'room', {'r': 'ola', 'sty': 'm'}, 9, 7, 'Pokój – nowoczesny'), ('room-s', 'room', {'r': 'salon', 'sty': 's'}, 9, 5, 'Pokój – stan'),
     ('room-w', 'room', {'r': 'kuchnia', 'sty': 'w', 'wic': True, 'ex': ['binary_sensor.bh_kuchnia_occ', 'sensor.bh_kuchnia_t', 'sensor.bh_kuchnia_h', 'light.bh_kuchnia_blat', 'light.bh_kuchnia_wyspa']}, 12, 7, 'Pokój – własny'),
-    ('rooms', 'rooms', {}, 30, 8, 'Pokoje (wszystkie)'), ('roomnav', 'roomnav', {}, 30, 3, 'Pasek pokoi'), ('lights', 'lights', {}, 20, 9, 'Światła'),
+    ('rooms', 'rooms', {}, 30, 8, 'Pokoje (wszystkie)'), ('roomnav', 'roomnav', {}, 30, 3, 'Pasek pokoi'), ('search', 'search', {}, 14, 3, 'Szukaj'), ('lights', 'lights', {}, 20, 9, 'Światła'),
     ('lightctl', 'lightctl', {'e': 'light.bh_salon_sufit', 'n': 'Sufit salon'}, 12, 4, 'Sterowanie światłem'),
     ('lightgrid', 'lightgrid', {'e': ['light.bh_salon_sufit', 'light.bh_salon_led', 'light.bh_salon_lampa', 'light.bh_kuchnia_blat']}, 24, 6, 'Światła – siatka'),
     ('climatectl', 'climatectl', {'e': 'climate.bh_termostat_salon', 'n': 'Salon'}, 14, 4, 'Klimat i klimatyzacja'),

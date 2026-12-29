@@ -198,6 +198,7 @@ Gallery of all tiles with pictures: [docs/tiles.md](docs/tiles.md).
 | Graph | History graph of an entity. | 180×100 px | 5×4 | 8×5 | 8×4 |
 | School | Timetable, grades and tests (eduVULCAN, Poland). | 240×150 px | 6×6 | 11×7 | 11×5 |
 | Fuel prices | Fuel prices from sensors (today and change since yesterday). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Search *(since 2.3)* | Opens the search for devices, rooms, views and scenes. A narrow tile shows only the magnifier; option: your own label. | 48×44 px | 2×2 | 3×3 | 3×3 |
 | QR code | Any text as a QR code (web address, guest Wi-Fi, phone number) with an optional caption. The code is made on the device – the text is not sent anywhere. | 120×120 px | 4×6 | 6×5 | 5×5 |
 | Weekly report | Key figures of the week with the change from the previous one: average temperature, energy, lights, laundry, PM2.5, low batteries. “More” opens the full report. | 220×240 px | 6×10 | 10×11 | 8×10 |
 | Child points | The child’s points, number of chores and next lesson; tap opens the list in the Tasks view. A child = the HA to-do list `todo.zadania_<name>`. | 170×100 px | 4×5 | 8×5 | 6×4 |

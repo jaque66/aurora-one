@@ -72,6 +72,10 @@ Every tile in a sample size on a tablet (Studio theme, dark, made-up data). Desc
 
 <img src="tiles-en/roomnav.png" alt="Room bar" width="640">
 
+### Szukaj
+
+<img src="tiles-en/search.png" alt="Szukaj" width="364">
+
 ### Lights
 
 <img src="tiles-en/lights.png" alt="Lights" width="520">

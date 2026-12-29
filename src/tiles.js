@@ -19,6 +19,7 @@ const AO_TS = {
   thermo: [{k: 'e', t: 'ent', l: 'Termostat', re: /^climate\./, e: 'pierwszy z konfiguracji'}, AO_TS_NAME],
   week: [AO_TS_NAME],
   kid: [{k: 'e', t: 'ent', l: 'Lista zadań dziecka', re: /^todo\.zadania_/, e: 'pierwsze dziecko'}, AO_TS_NAME],
+  search: [{k: 'n', t: 'text', l: 'Napis', ph: 'Szukaj w domu…'}, {t: 'note', sub: 'Dotknięcie otwiera wyszukiwarkę urządzeń, pokoi, widoków i scen. W wąskim kafelku widać samą lupę.'}],
   qr: [{k: 'x', t: 'text', l: 'Tekst kodu QR', ph: 'adres strony, numer, wiadomość…', req: true}, {k: 'n', t: 'text', l: 'Podpis pod kodem', ph: 'bez podpisu'}, {t: 'note', sub: 'Wi-Fi dla gości: wpisz WIFI:T:WPA;S:nazwa sieci;P:hasło;; – telefon połączy się po zeskanowaniu. Tekst widzi każdy, kto ma dostęp do dashboardu. Im dłuższy tekst, tym większy kafelek jest potrzebny.'}],
   camera: [{k: 'e', t: 'ent', l: 'Kamera', re: /^camera\./, e: '— wybierz —', req: true}, AO_TS_NAME],
   alarm: [{k: 'e', t: 'ent', l: 'Centrala alarmu', re: /^alarm_control_panel\./, e: 'pierwsza z HA'}, AO_TS_NAME],

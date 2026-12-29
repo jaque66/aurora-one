@@ -197,6 +197,7 @@ Galeria wszystkich kafelków ze zdjęciami: [docs/kafelki.md](docs/kafelki.md).
 | Wykres | Wykres historii encji. | 180×100 px | 5×4 | 8×5 | 8×4 |
 | Szkoła | Plan lekcji, oceny i sprawdziany (eduVULCAN). | 240×150 px | 6×6 | 11×7 | 11×5 |
 | Paliwa | Ceny paliw z czujników (dziś i zmiana od wczoraj). | 220×76 px | 5×4 | 10×4 | 10×3 |
+| Szukaj *(od 2.3)* | Otwiera wyszukiwarkę urządzeń, pokoi, widoków i scen. W wąskim kafelku sama lupa; opcja: własny napis. | 48×44 px | 2×2 | 3×3 | 3×3 |
 | Kod QR | Dowolny tekst jako kod QR (adres strony, Wi-Fi dla gości, numer telefonu) z opcjonalnym podpisem. Kod powstaje na urządzeniu – tekst nie jest nigdzie wysyłany. | 120×120 px | 4×6 | 6×5 | 5×5 |
 | Raport tygodnia | Najważniejsze liczby tygodnia ze zmianą względem poprzedniego: średnia temperatura, energia, światła, prania, PM2.5, słabe baterie. Dotknięcie „Więcej” otwiera pełny raport. | 220×240 px | 6×10 | 10×11 | 8×10 |
 | Punkty dziecka | Punkty dziecka, liczba obowiązków i najbliższa lekcja; dotknięcie otwiera jego listę w widoku Zadania. Dziecko = lista zadań HA `todo.zadania_<imię>`. | 170×100 px | 4×5 | 8×5 | 6×4 |
