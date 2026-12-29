@@ -2878,12 +2878,6 @@ ${aoStAccCss()}
 /* termostaty i przeplyw energii */
 .cl .clic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex: none; }
 .cl .cls { display: flex; align-items: center; gap: 6px; } .cl .cls b { min-width: 58px; text-align: center; font-size: 24px; font-weight: 300; } .cl .cls button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.14); } .cl .cls button:disabled { opacity: .35; }
-.enw { position: relative; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 1 / .66; } .enw svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.enw .enf { stroke-dasharray: 7 9; animation: enflow 1.1s linear infinite; } .enw .enf.enr { animation-direction: reverse; } @keyframes enflow { to { stroke-dashoffset: -16; } }
-.enw .end { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; width: 30%; }
-.enw .end .eni { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: var(--ec); background: color-mix(in srgb, var(--ec) 16%, rgba(255,255,255,.04)); border: 1.5px solid color-mix(in srgb, var(--ec) 60%, transparent); box-shadow: 0 0 18px color-mix(in srgb, var(--ec) 30%, transparent); }
-.enw .end b { font-size: 16px; font-weight: 600; } .enw .end small { font-size: 11px; opacity: .7; line-height: 1.2; } .enw .end em { font-style: normal; font-size: 11px; opacity: .8; } .enw .ensoc { display: block; width: 46px; height: 5px; border-radius: 3px; background: rgba(255,255,255,.15); overflow: hidden; margin-top: 2px; } .enw .ensoc i { display: block; height: 100%; background: var(--ec); }
-@media (prefers-reduced-motion: reduce) { .enw .enf { animation: none; } }
 /* kontur pokoju w kafelku (ikona cienka kreska, 0,5 px, 120%, widocznosc 30%) i znacznik obecnosci w miejscu dawnej ikony */
 .rm .art { position: absolute; top: -17px; right: -17px; width: 115px; height: 115px; color: var(--rc); fill: none; stroke: currentColor; stroke-width: .5px; stroke-linecap: round; stroke-linejoin: round; opacity: .3; transform: rotate(-8deg); pointer-events: none; z-index: -1; transition: opacity .4s, filter .4s; }
 .rm .art * { vector-effect: non-scaling-stroke; }
@@ -5516,26 +5510,16 @@ class AuroraPulseCard extends AuroraBase {
   }
   /* ----- przeplyw energii (siec, PV, bateria, dom) ----- */
   _pEnCfg() { const E = PC.energy; return !!(E && (E.grid || E.solar || E.battery || E.home)); }   /* czujniki przeplywu (siec, PV, bateria, dom) */
-  _pEnOn() { return this._pEnCfg() || !!(this._aEnDev && this._aEnDev().length); }   /* albo urzadzenia z ustawien Energii HA (energy.js) */
+  _pEnOn() { return this._pEnCfg() || !!(this._aEnAny && this._aEnAny()); }   /* albo urzadzenia z ustawien Energii HA (energy.js) */
   _pW(e) { const o = e && this._hass.states[e]; if (!o) return null; const v = parseFloat(o.state); if (isNaN(v)) return null; const u = String((o.attributes || {}).unit_of_measurement || '').toLowerCase(); return u === 'kw' ? v * 1000 : u === 'mw' ? v * 1e6 : v; }
   _pKwh(e) { const o = e && this._hass.states[e]; if (!o) return null; const v = parseFloat(o.state); if (isNaN(v)) return null; const u = String((o.attributes || {}).unit_of_measurement || '').toLowerCase(); return u === 'wh' ? v / 1000 : u === 'mwh' ? v * 1000 : v; }
   _vw_energia(room) {
-    if (!this._pEnCfg()) return this._aEnH() || '<div class="vc gl"><div class="empty">Brak czujników energii. Dodaj urządzenia w Home Assistancie: Ustawienia → Panele → Energia</div></div>';
-    const E = PC.energy || {}, fw = (w) => w === null ? '—' : (Math.abs(w) >= 1000 ? (w / 1000).toFixed(2).replace('.', ',') + ' kW' : Math.round(Math.abs(w)) + ' W');
-    const sol = this._pW(E.solar), soc = E.soc ? this._pW(E.soc) : null; let grid = this._pW(E.grid), bat = this._pW(E.battery);
-    if (grid !== null && E.gridSign === 'export') grid = -grid; if (bat !== null && E.batSign === 'discharge') bat = -bat;   /* grid: + pobor z sieci, bat: + ladowanie */
-    let home = this._pW(E.home); if (home === null && (sol !== null || grid !== null)) home = Math.max(0, (sol || 0) + (grid || 0) - (bat || 0));
-    const COL = {sol: 'var(--tc-ffc933, #ffc933)', gi: '#7aa2ff', go: 'var(--tc-3fe0a5, #3fe0a5)', bc: 'var(--tc-3fe0a5, #3fe0a5)', bd: '#ff9a6c', home: 'var(--tc-c4b5fd, #c4b5fd)'}, on = (w) => w !== null && Math.abs(w) >= 20;
-    const line = (x1, y1, x2, y2, col, w, rev) => `<path style="stroke:${on(w) ? col : 'rgba(255,255,255,.14)'}" d="M${x1} ${y1}L${x2} ${y2}" class="${on(w) ? 'enf' + (rev ? ' enr' : '') : ''}" fill="none" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`;
-    const node = (x, y, ic, col, val, lab, extra) => `<div class="end" style="left:${x}%;top:${y}%;--ec:${col}"><span class="eni"><ha-icon icon="${ic}"></ha-icon></span><b>${val}</b><small>${lab}</small>${extra || ''}</div>`;
-    const gLab = grid === null ? 'sieć' : grid > 20 ? 'pobór z sieci' : grid < -20 ? 'oddawanie do sieci' : 'sieć', bLab = bat === null ? 'bateria' : bat > 20 ? 'ładowanie' : bat < -20 ? 'rozładowanie' : 'bateria';
-    const svg = `<svg viewBox="0 0 100 100" preserveAspectRatio="none">${E.solar ? line(50, 30, 50, 52, COL.sol, sol, false) : ''}${E.grid ? (grid !== null && grid < 0 ? line(40, 68, 24, 68, COL.go, grid, false) : line(24, 68, 40, 68, COL.gi, grid, false)) : ''}${E.battery ? (bat !== null && bat < 0 ? line(76, 68, 60, 68, COL.bd, bat, false) : line(60, 68, 76, 68, COL.bc, bat, false)) : ''}</svg>`;
-    const dayRow = [['solarDay', 'Produkcja PV'], ['homeDay', 'Zużycie domu'], ['gridInDay', 'Pobór z sieci'], ['gridOutDay', 'Oddanie do sieci']].filter((x) => E[x[0]] && this._pKwh(E[x[0]]) !== null).map((x) => `<div><b>${this._pKwh(E[x[0]]).toFixed(1).replace('.', ',')}</b><small>${x[1]} kWh</small></div>`).join('');
-    const aut = home && home > 20 ? Math.max(0, Math.min(100, Math.round((home - Math.max(0, grid || 0)) / home * 100))) : null;
-    const sp = (e, col, lab, d) => { const pts = e ? this._pHistPts(e) : null; return pts ? `<div class="vc gl"><h4>${lab} · 24 h</h4>${this._pSpark(pts, col, d, '')}</div>` : ''; };
-    return `<div class="vc gl"><div class="enw">${svg}${E.solar ? node(50, 17, 'mdi:white-balance-sunny', COL.sol, fw(sol), 'produkcja PV') : ''}${E.grid ? node(14, 68, 'mdi:transmission-tower', grid !== null && grid < 0 ? COL.go : COL.gi, fw(grid), gLab) : ''}${node(50, 68, 'mdi:home-lightning-bolt-outline', COL.home, fw(home), 'zużycie domu')}${E.battery ? node(86, 68, bat !== null && bat < 0 ? 'mdi:battery-arrow-down-outline' : 'mdi:battery-charging-outline', bat !== null && bat < 0 ? COL.bd : COL.bc, fw(bat), bLab, soc !== null ? `<i class="ensoc"><i style="width:${Math.max(0, Math.min(100, soc))}%"></i></i><em>${Math.round(soc)}%</em>` : '') : ''}</div>
-      ${aut !== null ? `<div class="kv" style="grid-template-columns:repeat(${dayRow ? 1 : 1},1fr);margin-top:6px"><div><b style="color:${aut >= 70 ? 'var(--tc-3fe0a5, #3fe0a5)' : aut >= 30 ? 'var(--tc-ffc24b, #ffc24b)' : 'inherit'}">${aut}%</b><small>zużycia pokrywa własna energia</small></div></div>` : ''}</div>
-      ${dayRow ? `<div class="vc gl"><h4>Dziś</h4><div class="kv" style="margin-top:0;grid-template-columns:repeat(2,1fr)">${dayRow}</div></div>` : ''}${sp(E.solar, COL.sol, 'Produkcja PV', 0)}${sp(E.home || E.grid, COL.home, E.home ? 'Zużycie domu' : 'Moc z sieci', 0)}${room === 'room' ? '' : this._aEnH()}`;
+    const S = this._aEnS(); if (!S) return this._aEnH() || '<div class="vc gl"><div class="empty">Brak czujników energii. Dodaj urządzenia w Home Assistancie: Ustawienia → Panele → Energia</div></div>';
+    const E = this._pEnCfg() ? PC.energy : {}, F = this._aEnFlow(S), home = F.home, aut = (S.has.sol || S.has.bat) && home > 20 ? Math.max(0, Math.min(100, Math.round((home - Math.max(0, S.grid || 0)) / home * 100))) : null;
+    const dayRow = [['solarDay', 'Produkcja PV'], ['homeDay', 'Zużycie domu'], ['gridInDay', 'Pobór z sieci'], ['gridOutDay', 'Oddanie do sieci']].filter((x) => E[x[0]] && this._pKwh(E[x[0]]) !== null).map((x) => `<div><b>${this._pKwh(E[x[0]]).toFixed(1).replace('.', AO_LNG === 'en' ? '.' : ',')}</b><small>${x[1]} kWh</small></div>`).join('');
+    const sp = (e, col, lab) => { const pts = e ? this._pHistPts(e) : null; return pts ? `<div class="vc gl"><h4>${lab} · 24 h</h4>${this._pSpark(pts, col, 0, '')}</div>` : ''; };
+    return `<div class="vc gl"><h4>Przepływ energii</h4>${F.h}${aut !== null ? `<div class="kv" style="grid-template-columns:1fr;margin-top:10px"><div><b style="color:${aut >= 70 ? 'var(--tc-3fe0a5, #3fe0a5)' : aut >= 30 ? 'var(--tc-ffc24b, #ffc24b)' : 'inherit'}">${aut}%</b><small>zużycia pokrywa własna energia</small></div></div>` : ''}</div>
+      ${dayRow ? `<div class="vc gl"><h4>Dziś</h4><div class="kv" style="margin-top:0;grid-template-columns:repeat(2,1fr)">${dayRow}</div></div>` : ''}${room === 'room' ? '' : this._aEnH()}${sp(E.solar, 'var(--tc-ffc933, #ffc933)', 'Produkcja PV')}${sp(E.home || E.grid, 'var(--tc-c4b5fd, #c4b5fd)', E.home ? 'Zużycie domu' : 'Moc z sieci')}`;
   }
   _vw_historia() {
     const ev = window.__jarvisEvents; if (window.__jarvisEventsRefresh && (!this._logT || Date.now() - this._logT > 60000)) { this._logT = Date.now(); window.__jarvisEventsRefresh().then(() => { if (this._aIsV('historia')) this._pVRender(); }).catch(() => { /* ignore */ }); }
@@ -5684,7 +5668,7 @@ class AuroraPulseCard extends AuroraBase {
     if (a === 'aocln') { this._pOpen('porzadki'); return; }
     if (a === 'lmed') { const H = this._aHs; if (this._vw && this._vw.k === 'dom' && H && H.el && H.el.isConnected) { this._pOv(null); this._aHsAct('tab', {v: 'lmenu'}); return; } this._aHs = Object.assign(H || {}, {tab: 'lmenu'}); this._pOv(null); this._pOpen('dom'); return; }
     if (a === 'aohs') { this._pOpen('dom'); return; }
-    if (a === 'enset') { this._aHs = Object.assign(this._aHs || {}, {tab: 'other'}); this._pOpen('dom'); return; }
+    if (a === 'enset') { this._aHs = Object.assign(this._aHs || {}, {tab: 'en'}); this._pOpen('dom'); return; }
     if (a === 'enper') { this._enPer = b.dataset.v; this._pVRender(true); return; }
     if (a === 'aosq') { e.stopPropagation(); this._aSqOpen(); return; }
     if (a === 'aont') { e.stopPropagation(); this._aNtOpen(); return; }

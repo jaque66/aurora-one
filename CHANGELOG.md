@@ -10,7 +10,8 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Nowy kafelek „Szukaj”** oraz ikona „Szukaj” do docka. Ikona jest domyślnie wyłączona; włączysz ją w edytorze, w ustawieniach docka, osobno dla telefonu i tabletu / komputera.
 - Światła, gniazdka i wentylatory można przełączyć prosto z listy, a sceny uruchomić. Zamki, bramy i rolety działają tylko ze swoich okien.
 - **Energia pokazuje urządzenia.** Widok i kafelek „Energia” biorą listę z ustawień Energii w Home Assistancie (Ustawienia → Panele → Energia, „Poszczególne urządzenia”): zużycie dziś, z 7 dni i z miesiąca oraz moc w tej chwili. Działa także bez licznika całego domu; widok jest wtedy w „Więcej”, a jego ikonę w docku włączysz w edytorze.
-- **Koszt prądu.** Po wpisaniu ceny 1 kWh (Ustawienia domu → Inne) widok i kafelek „Energia” pokazują też koszt, łączny i każdego urządzenia, w walucie z Home Assistanta.
+- **Koszt prądu.** Po wpisaniu ceny 1 kWh (Ustawienia domu → Energia) widok i kafelek „Energia” pokazują też koszt, łączny i każdego urządzenia, w walucie z Home Assistanta.
+- **Animowany przepływ prądu.** Domy z fotowoltaiką, baterią lub licznikiem mocy mają w widoku „Energia” nowy schemat: płynące kropki pokazują kierunek, a ich szybkość moc między panelami, siecią, baterią, domem i czterema urządzeniami o największym poborze. Obwód domu pokazuje, skąd pochodzi prąd. Czujniki mocy są brane z ustawień Energii w Home Assistancie albo z nowej zakładki Ustawienia domu → Energia.
 - Administrator znajdzie też skrypty, automatyzacje i zakładki Ustawień domu. Konta bez prawa edycji nie widzą blokad ani encji Aurora Guard.
 
 ## 2.2.1 (2026-12-28)

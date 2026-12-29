@@ -237,7 +237,7 @@ Section tiles measure their content live: the minimum is the narrowest width wit
 | Multimedia | Other | 220×260 | 10×12 | 10×9 | 5×10 |
 | Multimedia | Home on TV | 220×260 | 10×12 | 10×9 | 5×10 |
 | Multimedia | Radio | 220×56 | 10×3 | 10×3 | 5×3 |
-| Energy | Energy flow | 220×177 | 10×8 | 10×6 | 5×7 |
+| Energy | Animated energy flow, use and cost of devices | 220×177 | 10×8 | 10×6 | 5×7 |
 | Heating | Thermostats | 220×84 | 10×4 | 10×3 | 5×4 |
 | Batteries | Battery summary | 220×77 | 10×4 | 10×3 | 5×4 |
 | Batteries | Battery list | 220×260 | 10×12 | 10×9 | 5×10 |

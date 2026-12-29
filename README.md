@@ -236,7 +236,7 @@ Kafelki sekcji mierzą treść na bieżąco: minimum to najwęższa szerokość 
 | Multimedia | Pozostałe | 220×260 | 10×12 | 10×9 | 5×10 |
 | Multimedia | Dom na TV | 220×260 | 10×12 | 10×9 | 5×10 |
 | Multimedia | Radio | 220×56 | 10×3 | 10×3 | 5×3 |
-| Energia | Przepływ energii | 220×177 | 10×8 | 10×6 | 5×7 |
+| Energia | Animowany przepływ energii, zużycie i koszt urządzeń | 220×177 | 10×8 | 10×6 | 5×7 |
 | Ogrzewanie | Termostaty | 220×84 | 10×4 | 10×3 | 5×4 |
 | Baterie | Podsumowanie baterii | 220×77 | 10×4 | 10×3 | 5×4 |
 | Baterie | Lista baterii | 220×260 | 10×12 | 10×9 | 5×10 |
