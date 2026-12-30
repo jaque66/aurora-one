@@ -68,7 +68,7 @@ Object.assign(AuroraOneCard.prototype, {
     const H = this._aHs, T = this._aHsTgt(), p = ds.p, L = () => JSON.parse(JSON.stringify((T && this._aHsGet(T, p)) || []));
     if (a === 'tab') { if (H.tab === 'json' && H.json != null && !this._aHsJson()) return; H.tab = ds.v; H.room = null; this._aHsDraw(); if (ds.v === 'bak') this._aHsBak(); return; }
     if (this._aRbAct(a, ds)) return;   /* zdjecie pokoju (roompic.js) */
-    if (a === 'room') { H.imgG = 0; H.room = +ds.v; this._aHsDraw(); this._aHsTop(); return; }
+    if (a === 'room') { H.imgG = ''; H.room = +ds.v; this._aHsDraw(); this._aHsTop(); return; }
     if (a === 'rooms') { H.room = null; this._aHsDraw(); return; }
     if (a === 'radd') { const R = H.d.rooms || (H.d.rooms = []); let n = R.length + 1, id = 'pokoj_' + n; while (R.some((r) => r.id === id)) id = 'pokoj_' + (++n); R.push({id, name: 'Nowy pokój', icon: 'mdi:door', c: Object.keys(PAL)[R.length % Object.keys(PAL).length], dev: []}); H.room = R.length - 1; H.dirty = true; this._aHsDraw(); return; }
     if (a === 'rmv') { const R = H.d.rooms, i = +ds.v, j = i + +ds.d; if (!R || j < 0 || j >= R.length) return; [R[i], R[j]] = [R[j], R[i]]; H.dirty = true; this._aHsDraw(); return; }
