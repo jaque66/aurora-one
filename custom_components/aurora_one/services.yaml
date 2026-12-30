@@ -1,0 +1,15 @@
+kids_award:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: todo
+    uid:
+      required: true
+      selector:
+        text:
+    undo:
+      default: false
+      selector:
+        boolean:

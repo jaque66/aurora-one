@@ -59,5 +59,25 @@
     "error": {
       "invalid": "Nieprawidłowe ustawienia – oczekiwany obiekt (słownik) z listą „rooms”."
     }
+  },
+  "services": {
+    "kids_award": {
+      "name": "Przyznaj punkty za zadanie",
+      "description": "Przyznaje punkty za wykonane zadanie. To samo zadanie liczy się raz dziennie.",
+      "fields": {
+        "entity_id": {
+          "name": "Lista",
+          "description": "Lista zadań dziecka."
+        },
+        "uid": {
+          "name": "Identyfikator zadania",
+          "description": "Pole uid zadania na liście."
+        },
+        "undo": {
+          "name": "Cofnij",
+          "description": "Odbiera punkty przyznane dzisiaj."
+        }
+      }
+    }
   }
 }

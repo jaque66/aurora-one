@@ -59,5 +59,25 @@
     "error": {
       "invalid": "Invalid settings – expected an object (dictionary) with a “rooms” list."
     }
+  },
+  "services": {
+    "kids_award": {
+      "name": "Award chore points",
+      "description": "Awards the points for a completed chore. The same chore counts once a day.",
+      "fields": {
+        "entity_id": {
+          "name": "List",
+          "description": "The child's to-do list."
+        },
+        "uid": {
+          "name": "Task ID",
+          "description": "The uid of the task on the list."
+        },
+        "undo": {
+          "name": "Undo",
+          "description": "Takes back the points awarded today."
+        }
+      }
+    }
   }
 }

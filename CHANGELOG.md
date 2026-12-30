@@ -12,6 +12,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Kreator automatyzacji.** Widok Automatyzacje → „Nowa” (administrator): „Gdy…”, „Tylko jeśli…” i „Zrób…” z listy urządzeń, domowników, godzin, wschodu i zachodu słońca oraz powiadomień na telefon. Na dole widać całe zdanie, a przed zapisem Home Assistant sprawdza treść. Kreator zmienia i usuwa tylko automatyzacje utworzone w Aurorze; pozostałe otwiera w edytorze Home Assistanta.
 - Okno automatyzacji (dotknięcie jej nazwy) pokazuje opis i ostatnie uruchomienia z wynikiem, np. „warunki niespełnione”.
 - **Widok „Urządzenia”** (administrator): lista według pokojów z wyszukiwaniem i filtrami „Bez pokoju” oraz „Nie odpowiadają”; zmiana nazwy i pokoju urządzenia, nazw i ikon jego elementów oraz ich ukrywanie.
+- Nowa akcja Home Assistanta `aurora_one.kids_award`: automatyzacja może przyznać punkty za zadanie, np. po naciśnięciu przycisku w powiadomieniu. Wymaga restartu Home Assistanta.
 - Napis „Ruch: wykryto / brak” w kafelku czujników pokoju otwiera okno czujnika ruchu.
 - Rozbrojenie alarmu bez kodu, otwarcie zaworu, start kosiarki i instalacja aktualizacji wymagają potwierdzenia.
 - Okno przycisku lub sceny, których nikt jeszcze nie użył, ma przycisk „Uruchom” (wcześniej go brakowało). Hasła w polach tekstowych nie są pokazywane.

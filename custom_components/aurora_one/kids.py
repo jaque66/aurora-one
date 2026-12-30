@@ -6,6 +6,8 @@ Punkty przyznaje wylacznie rodzic: administrator HA albo konto z listy `todo.edi
   aurora_one/kids/subscribe                               -> {pts: {lista: {t, w}}, val: {lista: {uid: n}}, can}
   aurora_one/kids/award  {entity_id, uid, undo?}  (rodzic) - to samo zadanie liczy sie raz dziennie; undo cofa dzisiejsze
   aurora_one/kids/value  {entity_id, uid, value}  (rodzic) - ile punktow za zadanie
+
+Akcja HA `aurora_one.kids_award` {entity_id, uid, undo?} (2.4) - to samo co kids/award, dla automatyzacji (np. przycisk w powiadomieniu).
 """
 from __future__ import annotations
 
@@ -15,7 +17,8 @@ from typing import Any
 import voluptuous as vol
 
 from homeassistant.components import websocket_api
-from homeassistant.core import HomeAssistant, callback
+from homeassistant.core import HomeAssistant, ServiceCall, callback
+from homeassistant.exceptions import ServiceValidationError, Unauthorized
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers.storage import Store
@@ -116,6 +119,16 @@ async def async_setup_kids(hass: HomeAssistant) -> None:
     data["kids"] = ks
     for cmd in (ws_subscribe, ws_award, ws_value):
         websocket_api.async_register_command(hass, cmd)
+
+    async def _award(call: ServiceCall) -> None:
+        """Automatyzacja (bez uzytkownika) albo rodzic; dziecko nie przyzna sobie punktow."""
+        if call.context.user_id and not _parent(hass, await hass.auth.async_get_user(call.context.user_id)):
+            raise Unauthorized(context=call.context)
+        if hass.states.get(call.data["entity_id"]) is None:
+            raise ServiceValidationError(f"{call.data['entity_id']} not found")
+        ks.award(call.data["entity_id"], call.data["uid"], call.data["undo"])
+
+    hass.services.async_register(DOMAIN, "kids_award", _award, vol.Schema({vol.Required("entity_id"): TODO, vol.Required("uid"): UID, vol.Optional("undo", default=False): cv.boolean}))
 
 
 def _guard(hass: HomeAssistant, connection, msg) -> KidsStore | None:
