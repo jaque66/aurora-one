@@ -9,20 +9,20 @@ const AO_PK_CSS = `#root.bn #vw .aopk.aopk { display: grid !important; grid-temp
 .chrow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; } #root .chrow > .chst { margin: 0; } #root .chrow > .chpp[hidden] { display: none; } #root .chpp { min-width: 0; } #root .chpp :is(ha-icon, ao-i) { --mdc-icon-size: 18px; flex: none; opacity: .7; }
 #root.noan #vw, #root.noan #vw.vin #vb > *, #root.noan #vw.vin .st-g > .st, #root.noan.vback #bento, #root.noan #sh, #root.noan #rmn, #root.noan #menu, #root.noan #ov .bd, #root.noan #stopop, #root.noan #stopop > *, #root.noan .aolp, #root.noan .aolpw { animation: none !important; transition: none !important; }
 #root.noan #vw.on.out, #root.noan #sh.out, #root.noan #rmn.out, #root.noan #menu.out, #root.noan #ov.out .bd { visibility: hidden !important; }`;
-const AO_PK_3 = {klimat: 330};   /* widoki, w ktorych trzy karty obok siebie sa czytelne (najmniejsza szerokosc karty) */
-/* czyste liczenie: C = [{full, h}], n = liczba kolumn; wynik [{c, s, y, h}] (kolumna 0-5, szerokosc 1-6, gora i wysokosc w px); mes(i, s) = wysokosc karty przy innej szerokosci */
-function aoPack(C, n, mes) {
+const AO_PK_EQ = {klimat: 2};   /* widoki z kartami jednakowego rozmiaru: stala liczba kolumn, bez poszerzania i dociagania ostatniej karty */
+/* czyste liczenie: C = [{full, h}], n = liczba kolumn; wynik [{c, s, y, h}] (kolumna 0-5, szerokosc 1-6, gora i wysokosc w px); mes(i, s) = wysokosc karty przy innej szerokosci; same = bez poszerzania i dociagania */
+function aoPack(C, n, mes, same) {
   const out = [], G = 16, w = 6 / n; let y = 0, i = 0;
   while (i < C.length) {
     if (C[i].full) { out[i] = {c: 0, s: 6, y, h: C[i].h}; y += C[i].h + G; i++; continue; }
     let j = i; while (j < C.length && !C[j].full) j++;
     const k = j - i, hs = C.slice(i, j).map((x) => x.h), eq = Math.max(...hs) - Math.min(...hs) <= 12, r = k % n;
-    if (k < n || (eq && r)) {   /* malo kart albo rowne karty: wiersze, ostatni na cala szerokosc */
+    if (!same && (k < n || (eq && r))) {   /* malo kart albo rowne karty: wiersze, ostatni na cala szerokosc */
       for (let a = i; a < j; a += n) { const m = Math.min(n, j - a), s = 6 / m, H = []; for (let b = 0; b < m; b++) H.push(m === n ? C[a + b].h : mes(a + b, s)); const mx = Math.max(...H), mn = Math.min(...H), fit = mx - mn <= 180; for (let b = 0; b < m; b++) out[a + b] = {c: b * s, s, y, h: fit ? mx : H[b]}; y += mx + G; }
     } else {
       const B = Array(n).fill(y), last = Array(n).fill(-1);
       for (let a = i; a < j; a++) { let c = 0; for (let b = 1; b < n; b++) if (B[b] < B[c] - 8) c = b; out[a] = {c: c * w, s: w, y: B[c], h: C[a].h}; B[c] += C[a].h + G; last[c] = a; }
-      const mx = Math.max(...B); for (let b = 0; b < n; b++) { const d = mx - B[b]; if (last[b] >= 0 && d > 0 && d <= 180) out[last[b]].h += d; } y = mx;
+      const mx = Math.max(...B); for (let b = 0; b < n; b++) { const d = mx - B[b]; if (!same && last[b] >= 0 && d > 0 && d <= 180) out[last[b]].h += d; } y = mx;
     }
     i = j;
   }
@@ -42,10 +42,10 @@ Object.assign(AuroraOneCard.prototype, {
     const on = !!box && W >= 760 && rt.classList.contains('bn') && !rt.classList.contains('sto-m') && !this._ved && !box.classList.contains('vfree') && kids.some((e) => e.classList.contains('vc'));
     if (this._pkOn && (this._pkOn !== box || !on)) { const o = this._pkOn; o.classList.remove('aopk'); if (!o.classList.contains('vfree')) (this._pkK || []).forEach((e) => { e.style.gridColumn = e.style.gridRow = e.style.minHeight = ''; }); this._pkOn = null; this._pkK = null; if (this._pkRo) this._pkRo.disconnect(); }
     if (box && !W && typeof ResizeObserver === 'function') { this._pkRO().observe(box); this._pkS = null; }   /* widok jeszcze ukryty (przejscie miedzy widokami): ulozenie zaraz po pokazaniu */
-    if (!on) return; const st = vb.scrollTop, k = this._vw.k, n = AO_PK_3[k] ? Math.max(2, Math.min(3, Math.floor(W / AO_PK_3[k]))) : W >= 1500 ? 3 : 2;
+    if (!on) return; const st = vb.scrollTop, k = this._vw.k, n = AO_PK_EQ[k] ? AO_PK_EQ[k] : W >= 1500 ? 3 : 2;
     box.classList.add('aopk'); this._pkOn = box; this._pkK = kids; const full = (e) => !e.classList.contains('vc') || e.id === 'vcw' || e.classList.contains('wxbg') || e.classList.contains('aowd');
     kids.forEach((e) => { e.style.minHeight = ''; e.style.gridRow = ''; e.style.gridColumn = full(e) ? '1 / -1' : 'span ' + 6 / n; });
-    const C = kids.map((e) => ({full: full(e), h: e.offsetHeight})), P = aoPack(C, n, (i, s) => { kids[i].style.gridColumn = 'span ' + s; return kids[i].offsetHeight; });
+    const C = kids.map((e) => ({full: full(e), h: e.offsetHeight})), P = aoPack(C, n, (i, s) => { kids[i].style.gridColumn = 'span ' + s; return kids[i].offsetHeight; }, !!AO_PK_EQ[k]);
     P.forEach((p, i) => { const e = kids[i], r = Math.round(p.y / 4) + 1; e.style.gridColumn = (p.c + 1) + ' / span ' + p.s; e.style.gridRow = r + ' / span ' + Math.max(1, Math.ceil(p.h / 4)); if (p.h > e.offsetHeight + 1) e.style.minHeight = p.h + 'px'; });
     if (vb.scrollTop !== st) vb.scrollTop = st;
     if (typeof ResizeObserver === 'function') { const ro = this._pkRO(); ro.disconnect(); ro.observe(vb); kids.forEach((e) => ro.observe(e)); }
