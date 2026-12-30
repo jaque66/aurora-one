@@ -1,4 +1,4 @@
-/* Aurora One 2.4.0-dev.14 */
+/* Aurora One 2.4.0-dev.15 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -7508,16 +7508,15 @@ Object.assign(AuroraOneCard.prototype, {
 });
 
 /* ===== Aurora One 2.4: zdjecie pokoju =====
-   Baner u gory widoku pokoju: wlasne zdjecie (pola pokoju `img` = dzien, `imgN` = noc, wgrywane w Ustawieniach domu -> Pokoje), na nim nazwa, obecnosc,
-   swiatla, temperatura i wilgotnosc. Pokoj bez zdjecia (albo ze zdjeciem usunietym z galerii) wyglada jak dotad.
+   Baner u gory widoku pokoju: wlasne zdjecie (pola pokoju `img` = dzien, `imgN` = noc, wgrywane w Ustawieniach domu -> Pokoje), u dolu przechodzi w tlo; na nim maly napis: obecnosc i swiatla
+   (temperatura i wilgotnosc tylko wtedy, gdy nie ma ich w tresci widoku). Pokoj bez zdjecia (albo ze zdjeciem usunietym z galerii) wyglada jak dotad.
    Baner lezy nad przewijana trescia (#vb) i przesuwa sie razem z nia - tresc widoku jest rysowana niezaleznie. */
 const AO_RB_RX = /^\/aurora_one_bg\/[0-9a-f]{16}\.(webp|jpeg|png)$/;
-const AO_RB_CSS = `#vw.rmbon { --rmbh: clamp(120px, 24vh, 220px); } #root #vw.rmbon.rmbon.rmbon.rmbon .vb { padding-top: calc(var(--rmbh) + 14px) !important; }
-#rmb { position: absolute; z-index: 1; height: var(--rmbh); overflow: hidden; pointer-events: none; } #rmb .rbc { position: absolute; inset: 0; border-radius: 22px; overflow: hidden; will-change: transform; }
-#rmb .rbi { position: absolute; inset: 0; background: center / cover no-repeat; } #rmb .rbi::after { content: ''; position: absolute; inset: 0; background: rgba(5, 9, 22, var(--rbd, 0)); }
-#rmb .rbb { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 16px; background: rgba(14, 18, 28, .68); border: 1px solid rgba(255, 255, 255, .2); color: #fff; }
-#rmb .rbt { flex: 1; min-width: 0; } #rmb .rbt b { display: block; font-size: 18px; font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } #rmb small { display: flex; align-items: center; gap: 6px; font-size: 13px; line-height: 1.35; color: #d9e0ea; white-space: nowrap; } #rmb small i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #9aa5b0; } #rmb small i.on { background: #5fd6a0; } #rmb small span + span::before { content: '· '; }
-#rmb .rbv { flex: none; text-align: right; } #rmb .rbv b { display: block; font-size: 22px; font-weight: 500; line-height: 1.15; } #rmb .rbv small { justify-content: flex-end; }`;
+const AO_RB_CSS = `#vw.rmbon { --rmbh: clamp(130px, 26vh, 240px); } #root #vw.rmbon.rmbon.rmbon.rmbon .vb { padding-top: calc(var(--rmbh) - 4px) !important; }
+#rmb { position: absolute; z-index: 1; height: var(--rmbh); overflow: hidden; pointer-events: none; } #rmb .rbc { position: absolute; inset: 0; will-change: transform; }
+#rmb .rbi { position: absolute; inset: 0; border-radius: 22px 22px 0 0; background: center / cover no-repeat; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); } #rmb.full .rbi { border-radius: 0; }
+#rmb .rbi::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 35%, rgba(5, 9, 22, .62) 78%), rgba(5, 9, 22, var(--rbd, 0)); }
+#rmb .rbt { position: absolute; left: 18px; right: 18px; bottom: 20%; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 500; line-height: 1.3; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 10px rgba(0, 0, 0, .5); white-space: nowrap; } #rmb .rbt i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #b4bdc8; } #rmb .rbt i.on { background: #5fd6a0; } #rmb .rbt span + span::before { content: '· '; }`;
 const AO_RB_BAD = new Set();   /* zdjecia, ktorych nie dalo sie wczytac */
 
 Object.assign(AuroraOneCard.prototype, {
@@ -7526,19 +7525,21 @@ Object.assign(AuroraOneCard.prototype, {
     const v = this._vw; if (!v) return null; let id = ''; if (v.k === 'pokoj') id = v.a; else if (v.k === 'studiov') { const a = String(v.a || ''); if (a.indexOf('rtpl:') === 0) id = a.slice(5); else { const V = (((this._pStoCfg && this._pStoCfg()) || {}).views || {})[a]; id = (V && V.room) || ''; } } return (id && this._roomsL().find((x) => x.id === id)) || null; },
   _aRbImg(r) {   /* [adres, przyciemnic?]: w nocy zdjecie nocne, a gdy go brak - dzienne przyciemnione */
     const ok = (u) => AO_RB_RX.test(u || '') && !AO_RB_BAD.has(u), d = ok(r.img) ? r.img : '', n = ok(r.imgN) ? r.imgN : '', nt = this._aRbNight(); return nt ? (n ? [n, false] : [d, true]) : [d || n, false]; },
-  _aRbH(r) {
+  _aRbH(r, tm) {
     const [u, dm] = this._aRbImg(r);
     const v = (e) => (e ? this._n(e) : null), t = v(r.t), h = v(r.h), st = this._hass.states, LL = (r.dev || []).filter((x) => /^(light|switch)\./.test(x[0]) && !/hdmi/i.test(x[1] + ' ' + x[0]) && st[x[0]]), lo = LL.filter((x) => this._s(x[0]) === 'on').length, occ = r.occ && this._s(r.occ) === 'on';
     const sub = (r.occ ? `<i class="${occ ? 'on' : ''}"></i><span>${occ ? 'ktoś jest' : 'pusto'}</span>` : '') + (LL.length ? `<span>${lo ? lo + ' ' + aoHlPl(lo, 'światło', 'światła', 'świateł') : 'światła zgaszone'}</span>` : '');
-    return `<div class="rbi" style="background-image:url('${u}');--rbd:${dm ? (lo ? .12 : .42) : 0}"></div><div class="rbb"><div class="rbt"><b>${esc(r.name)}</b>${sub ? `<small>${sub}</small>` : ''}</div>${t !== null || h !== null ? `<div class="rbv">${t !== null ? `<b>${t.toFixed(1).replace('.', AO_LNG === 'en' ? '.' : ',')}°</b>` : ''}${h !== null ? `<small>${Math.round(h)}%</small>` : ''}</div>` : ''}</div>`; },
+    const tx = tm ? [t !== null ? t.toFixed(1).replace('.', AO_LNG === 'en' ? '.' : ',') + '°' : '', h !== null ? Math.round(h) + '%' : ''].filter(Boolean).map((x) => `<span>${x}</span>`).join('') : '';
+    return `<div class="rbi" style="background-image:url('${u}');--rbd:${dm ? (lo ? .12 : .42) : 0}"></div>${sub || tx ? `<div class="rbt">${sub}${tx}</div>` : ''}`; },
+  _aRbTm(r, vb) { const t = r.t ? this._n(r.t) : null; if (vb.querySelector('.rp-hero')) return false; return t === null || !new RegExp('(^|[^\\d])' + t.toFixed(1).replace('.', '[.,]') + '\\s*°').test(vb.textContent || ''); },   /* czy dopisac temperature na zdjeciu */
   _aRbDraw() {   /* wolane razem z naglowkiem widoku */
     const vw = this.shadowRoot && this.shadowRoot.getElementById('vw'), vb = vw && vw.querySelector('#vb'); if (!vb || !this._hass) return; const r = this._aRbRoom(); let el = vw.querySelector('#rmb');
     const src = r ? this._aRbImg(r)[0] : ''; if (!src) { if (el) el.remove(); vw.classList.remove('rmbon'); return; }
     if (!el) { this._aCssOnce('aorbcss', AO_RB_CSS); el = document.createElement('div'); el.id = 'rmb'; el.innerHTML = '<div class="rbc"></div>'; vw.appendChild(el); vw.classList.add('rmbon');
-      if (!vb.__rb) { vb.__rb = 1; vb.addEventListener('scroll', () => this._aRbMove(), {passive: true}); if (window.ResizeObserver) new ResizeObserver(() => this._aRbPos()).observe(vb); } this._aRbPos(); }
-    const c = el.firstElementChild, h = this._aRbH(r); if (c.__h !== h) { c.__h = h; c.innerHTML = h; }
+      if (!vb.__rb) { vb.__rb = 1; vb.addEventListener('scroll', () => this._aRbMove(), {passive: true}); if (window.ResizeObserver) new ResizeObserver(() => this._aRbPos()).observe(vb); } this._aRbPos(); setTimeout(() => { try { this._aRbDraw(); } catch (e) { /* ignore */ } }, 80); }   /* tresc widoku rysuje sie po naglowku */
+    const c = el.firstElementChild, h = this._aRbH(r, this._aRbTm(r, vb)); if (c.__h !== h) { c.__h = h; c.innerHTML = h; }
     if (this._aRbU !== src) { const u = this._aRbU = src, im = new Image(); im.onerror = () => { AO_RB_BAD.add(u); this._aRbDraw(); }; im.src = u; } this._aRbMove(); },
-  _aRbPos() { const vw = this.shadowRoot.getElementById('vw'), vb = vw && vw.querySelector('#vb'), el = vw && vw.querySelector('#rmb'); if (!el) return; const s = getComputedStyle(vb), a = parseFloat(s.paddingLeft) || 0, b = parseFloat(s.paddingRight) || 0; el.style.top = vb.offsetTop + 'px'; el.style.left = vb.offsetLeft + a + 'px'; el.style.width = Math.max(0, vb.clientWidth - a - b) + 'px'; this._aRbMove(); },
+  _aRbPos() { const vw = this.shadowRoot.getElementById('vw'), vb = vw && vw.querySelector('#vb'), el = vw && vw.querySelector('#rmb'); if (!el) return; const s = getComputedStyle(vb), full = !this._tb, a = full ? 0 : parseFloat(s.paddingLeft) || 0, b = full ? 0 : parseFloat(s.paddingRight) || 0; el.classList.toggle('full', full); el.style.top = vb.offsetTop + 'px'; el.style.left = vb.offsetLeft + a + 'px'; el.style.width = Math.max(0, vb.clientWidth - a - b) + 'px'; this._aRbMove(); },
   _aRbMove() { const vw = this.shadowRoot.getElementById('vw'), el = vw && vw.querySelector('#rmb'); if (el) el.firstElementChild.style.transform = `translateY(${-vw.querySelector('#vb').scrollTop}px)`; },
   _aRbFld(r) {   /* Ustawienia domu -> Pokoje: pola "Zdjecie - dzien" i "Zdjecie - noc" */
     const H = this._aHs, G = (this._aBgL || []).filter((x) => AO_RB_RX.test(x.url));
