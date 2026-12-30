@@ -15,7 +15,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - Nowa akcja Home Assistanta `aurora_one.kids_award`: automatyzacja może przyznać punkty za zadanie, np. po naciśnięciu przycisku w powiadomieniu. Wymaga restartu Home Assistanta.
 - **Powiadomienia → zakładka „System”** (administrator): wymagany restart lub odświeżenie, naprawy Home Assistanta i integracje z błędem, każda sprawa osobno, z przejściem do właściwej strony ustawień. Zakładkę można wyłączyć w ustawieniach kafelka.
 - **Szkoła (eduVULCAN 0.7):** dni wolne w planie są osobnymi wpisami z zakresem dat, a nie całodziennymi lekcjami; lekcje odwołane, przeniesione, dodatkowe i zmienione mają kolorowe etykiety; Frekwencja pokazuje treść uwag; gdy dziennik nie udostępnia skrzynki, widać powód zamiast „0 nieprzeczytanych”.
-- Poprawka: menu „Więcej” w docku otwiera się także nad otwartym widokiem (np. Światła, Osoby, Sport, Energia).
+- Poprawka: menu „Więcej” w docku otwiera się także nad otwartym widokiem (np. Światła, Osoby, Sport, Energia). Na tablecie i komputerze ma trzy kolumny i nie wychodzi już poza górną krawędź ekranu.
 - Napis „Ruch: wykryto / brak” w kafelku czujników pokoju otwiera okno czujnika ruchu.
 - Rozbrojenie alarmu bez kodu, otwarcie zaworu, start kosiarki i instalacja aktualizacji wymagają potwierdzenia.
 - Okno przycisku lub sceny, których nikt jeszcze nie użył, ma przycisk „Uruchom” (wcześniej go brakowało). Hasła w polach tekstowych nie są pokazywane.

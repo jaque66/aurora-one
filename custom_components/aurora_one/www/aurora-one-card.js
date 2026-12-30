@@ -1,4 +1,4 @@
-/* Aurora One 2.4.0-dev.9 */
+/* Aurora One 2.4.0-dev.10 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -3140,7 +3140,7 @@ ${aoStAccCss()}
 #root.sto .so-ni.lit { background: color-mix(in srgb, var(--cc) 26%, var(--s-card)); box-shadow: 0 0 16px color-mix(in srgb, var(--cc) 45%, transparent); } #root.sto .so-ni.lit :is(ha-icon, ao-i) { filter: drop-shadow(0 0 5px color-mix(in srgb, var(--cc) 70%, transparent)); }
 #root.sto #bnav .bi.bo.st-l, #root.sto #bnav .bi.bo.st-p, #root.sto #bnav .bi.bo.st-r { background: var(--s-or); color: #2b1606; animation: sohl 1.2s ease-in-out infinite; opacity: 1; }
 #root.sto .so-pop { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px !important; width: min(420px, 80vw); padding: 14px !important; transform-origin: 0 100%; animation: sopopin .28s cubic-bezier(.2,.9,.3,1.15) both; }
-#root.sto .so-pop > b { grid-column: 1 / -1; font-size: 15px !important; color: var(--s-ink) !important; padding: 2px 4px 4px !important; }
+#root.sto:not(.sto-m) .so-pop { grid-template-columns: repeat(3, minmax(0, 1fr)); width: min(600px, 80vw); max-height: calc((100vh / var(--zz, 1)) - 48px); overflow-y: auto; scrollbar-width: none; overscroll-behavior: contain; }   /* tablet i komputer: cale menu miesci sie na ekranie, w ostatecznosci przewija */ #root.sto .so-pop > b { grid-column: 1 / -1; font-size: 15px !important; color: var(--s-ink) !important; padding: 2px 4px 4px !important; }
 #root.sto .so-pop button { flex-direction: column; align-items: flex-start !important; gap: 8px !important; padding: 12px !important; border-radius: 16px !important; background: var(--s-soft) !important; font-size: 13.5px !important; font-weight: 600; min-height: 74px; animation: sopopit .32s cubic-bezier(.2,.9,.3,1) both; }
 #root.sto .so-pop button:hover { background: var(--s-mint2) !important; } #root.sto .so-pop button :is(ha-icon, ao-i) { width: 34px; height: 34px; border-radius: 11px; background: var(--s-card); display: grid; place-items: center; --mdc-icon-size: 20px; }
 #root.sto .so-pop button:nth-of-type(2) { animation-delay: .02s; } #root.sto .so-pop button:nth-of-type(3) { animation-delay: .04s; } #root.sto .so-pop button:nth-of-type(4) { animation-delay: .06s; } #root.sto .so-pop button:nth-of-type(5) { animation-delay: .08s; } #root.sto .so-pop button:nth-of-type(6) { animation-delay: .1s; } #root.sto .so-pop button:nth-of-type(n+7) { animation-delay: .12s; }
