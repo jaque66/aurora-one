@@ -1,4 +1,4 @@
-/* Aurora One 2.4.0-dev.15 */
+/* Aurora One 2.4.0-dev.16 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -1442,10 +1442,10 @@ class AuroraBase extends HTMLElement {
     const cel = () => this.shadowRoot.querySelector(`.st-clc[data-lid="${id}"]`) || el0; let mode = '', cur = t0;
     const hold = setTimeout(() => { if (!mode) { mode = 'hold'; try { if (navigator.vibrate) navigator.vibrate(15); } catch (x) { /* ignore */ } this._aCpOpen(e); } }, 550);
     const mv = (qq) => { const dx = qq.clientX - x0, dy = qq.clientY - y0;
-      if (!mode) { if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) && t0 != null && o0 && o0.state !== 'off') { mode = 'drag'; clearTimeout(hold); cel().classList.add('drag'); } else if (Math.abs(dy) > 10) { mode = 'scroll'; clearTimeout(hold); } }
+      if (!mode) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.5 && t0 != null && o0 && o0.state !== 'off') { mode = 'drag'; clearTimeout(hold); cel().classList.add('drag'); } else if (Math.abs(dy) > 10) { mode = 'scroll'; clearTimeout(hold); } }
       if (mode !== 'drag') return; if (qq.cancelable) qq.preventDefault(); cur = Math.max(lo, Math.min(hi, q(t0 + dx / w * 8))); this._aLcDrag = {id, v: cur, until: Date.now() + 3000};
       const el = cel(); el.style.setProperty('--lcp', Math.round((cur - lo) / (hi - lo) * 100) + '%'); const b = el.querySelector('.st-lcv'); if (b) b.textContent = rng ? f1(+at0.target_temp_low + cur - t0) + '–' + f1(+at0.target_temp_high + cur - t0) + '°' : f1(cur) + '°'; };
-    const up = () => { clearTimeout(hold); window.removeEventListener('pointermove', mv, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); cel().classList.remove('drag');
+    const up = (ev2) => { if (!mode && ev2 && ev2.type === 'pointercancel') mode = 'scroll';   /* przegladarka przejela palec do przewijania - to nie dotkniecie */ clearTimeout(hold); window.removeEventListener('pointermove', mv, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); cel().classList.remove('drag');
       if (mode === 'drag' && cur != null && cur !== t0) { this._aLcDrag = {id, v: cur, until: Date.now() + 3000}; if (rng) { const d = cur - t0; this._call('climate', 'set_temperature', {entity_id: e, target_temp_low: q(+at0.target_temp_low + d), target_temp_high: q(+at0.target_temp_high + d)}); } else this._call('climate', 'set_temperature', {entity_id: e, temperature: cur}); }
       else if (!mode) { const o = this._hass.states[e]; if (!o) return; this._call('climate', 'set_hvac_mode', {entity_id: e, hvac_mode: o.state === 'off' ? this._aClOn(e) : 'off'}); } };
     window.addEventListener('pointermove', mv, true); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true); }
@@ -1579,7 +1579,7 @@ class AuroraBase extends HTMLElement {
       ${this._aDwSlot(C.e)}${this._aWhyH(C.e)}<button class="aolpm" data-cpa="more"><ha-icon icon="mdi:cog-outline"></ha-icon>Więcej ustawień</button>`; }
   _aLcSet(L, v, m) { if (!this._hass) return; if (m === 'c') { this._call('light', 'turn_on', {entity_id: L, hs_color: [Math.max(0, Math.min(360, v)), 100]}); return; } if (v <= 0) this._call('light', 'turn_off', {entity_id: L}); else this._call('light', 'turn_on', {entity_id: L, brightness_pct: v}); }   /* kafelek Sterowanie swiatlem: jasnosc albo barwa */
   _aLcDown(ev) {   /* sterowanie swiatlem: poziomo = jasnosc albo kolor (wg trybu), pionowo = przewijanie, krotko = wl/wyl, przytrzymanie = okno encji, ikona na koncu = zmiana trybu */
-    const el0 = ev.target.closest && ev.target.closest('.st-lc'); if (!el0 || this._stEd || (ev.button != null && ev.button > 0)) return;
+    const el0 = ev.target.closest && ev.target.closest('.st-lc'); if (!el0 || this._stEd || this._tcStop || (ev.button != null && ev.button > 0)) return;
     if (el0.dataset.cc) { this._aCcDown(ev, el0); return; }   /* kafelek Sterowanie klimatem */
     const id = el0.dataset.lid; if (ev.target.closest('.st-lcm')) { ev.preventDefault(); ev.stopPropagation(); this._aLcMode = this._aLcMode || {}; this._aLcMode[id] = el0.dataset.lm === 'c' ? 'b' : 'c'; this._aLcDrag = null; if (this._pg) this._pg.bento = null; this._pRender(); return; }
     const L = [el0.dataset.lc], m = el0.dataset.lm === 'c' ? 'c' : 'b', x0 = ev.clientX, y0 = ev.clientY, w = Math.max(60, el0.getBoundingClientRect().width), p0 = m === 'c' ? (parseFloat(el0.style.getPropertyValue('--lch')) || 0) * 3.6 : (parseFloat(el0.style.getPropertyValue('--lcp')) || 0); if (!L[0]) return;
@@ -1587,10 +1587,10 @@ class AuroraBase extends HTMLElement {
     const show = (v) => { const el = cel(); if (m === 'c') { el.style.setProperty('--lch', (v / 3.6) + '%'); el.style.setProperty('--lcc', `hsl(${Math.round(v)}, 100%, 55%)`); el.classList.add('on'); return; } el.style.setProperty('--lcp', v + '%'); el.classList.toggle('on', v > 0); const b = el.querySelector('.st-lcv'); if (b) b.textContent = v > 0 ? v + '%' : 'wył.'; };
     const hold = setTimeout(() => { if (!mode) { mode = 'hold'; try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* ignore */ } this._aLpOpen(L[0]); } }, 550);
     const mv = (e) => { const dx = e.clientX - x0, dy = e.clientY - y0;
-      if (!mode) { if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { mode = 'drag'; clearTimeout(hold); cel().classList.add('drag'); } else if (Math.abs(dy) > 10) { mode = 'scroll'; clearTimeout(hold); } }
+      if (!mode) { if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.5) { mode = 'drag'; clearTimeout(hold); cel().classList.add('drag'); } else if (Math.abs(dy) > 10) { mode = 'scroll'; clearTimeout(hold); } }
       if (mode !== 'drag') return; if (e.cancelable) e.preventDefault(); cur = m === 'c' ? Math.max(0, Math.min(360, Math.round(p0 + dx / w * 360))) : Math.max(0, Math.min(100, Math.round(p0 + dx / w * 100))); this._aLcDrag = {id, m, v: cur, until: Date.now() + 2500}; show(cur);
       const t = Date.now(); if (t - last > 400) { last = t; this._aLcSet(L, cur, m); } };
-    const up = () => { clearTimeout(hold); window.removeEventListener('pointermove', mv, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); cel().classList.remove('drag');
+    const up = (ev2) => { if (!mode && ev2 && ev2.type === 'pointercancel') mode = 'scroll';   /* przegladarka przejela palec do przewijania - to nie dotkniecie */ clearTimeout(hold); window.removeEventListener('pointermove', mv, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true); cel().classList.remove('drag');
       if (mode === 'drag') { this._aLcDrag = {id, m, v: cur, until: Date.now() + 2500}; this._aLcSet(L, cur, m); }
       else if (!mode) { const o = this._hass.states[L[0]], isOn = !!(o && o.state === 'on'); this._call('light', isOn ? 'turn_off' : 'turn_on', {entity_id: L}); if (m === 'b') show(isOn ? 0 : (p0 || 100)); } };
     window.addEventListener('pointermove', mv, true); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true); }
@@ -3612,6 +3612,7 @@ class AuroraPulseCard extends AuroraBase {
     this._pTb(); if (!this._pRz) { this._pRz = () => this._pTb(); window.addEventListener('resize', this._pRz); }
     const r = this.shadowRoot; this._root = r.getElementById('root'); this._scr = r.getElementById('scroll'); if (this._scr) { this._pScL = () => { if (!this._pScOn) { this._pScOn = true; this._root.classList.add('scr'); } clearTimeout(this._pScT); this._pScT = setTimeout(() => { this._pScOn = false; this._root.classList.remove('scr'); }, 160); }; this._root.addEventListener('scroll', this._pScL, {passive: true, capture: true});   /* capture: przewijanie dowolnej listy (tablet: kolumny) */ }   /* telefon: na czas przewijania wstrzymaj animacje (glicze kafelkow i pulsu) */
     if (!this._pLisR) { this._pLisR = 1;   /* raz na karte: setConfig wraca po kazdej zmianie konfiguracji w integracji, a shadowRoot zostaje (inaczej kazde dotkniecie liczyloby sie podwojnie) */
+    this._aTcLis(r);   /* przewijanie nie steruje urzadzeniami (touch.js) */
     r.addEventListener('click', (e) => this._pclick(e));
     r.addEventListener('pointerdown', (e) => { const t = e.target.closest && e.target.closest('[data-a="tg"]'); if (!t || !/^light\./.test(t.dataset.e || '')) return; const o = this._hass && this._hass.states[t.dataset.e], M = (o && o.attributes.supported_color_modes) || []; if (!M.some((m) => m !== 'onoff')) return; this._lx = e.clientX; this._ly = e.clientY; clearTimeout(this._lpT); this._lpT = setTimeout(() => { this._lpFired = true; if (navigator.vibrate) { try { navigator.vibrate(15); } catch (x) { /* ignore */ } } this._lE = t.dataset.e; this._pSheet('light'); }, 480); });
     r.addEventListener('pointerdown', (e) => { if (e.target.type === 'range') this._lDrag = 1; });
@@ -7553,6 +7554,23 @@ Object.assign(AuroraOneCard.prototype, {
     this._aHsDraw(); return true; },
   _aRbUp(f, id, k) { const H = this._aHs, red = () => { if (this._aHs === H) this._aHsDraw(); }; H.imgB = k; red();
     return this._aBgPrep(f, 1600).then((p) => this._hass.callWS({type: 'aurora_one/bg/upload', data: p.data, ext: p.ext})).then((q) => { H.imgB = ''; H.imgG = ''; this._aBgL = undefined; this._aBgLp = 0; const r = (H.d.rooms || []).find((x) => x.id === id); if (r) { r[k] = q.url; H.dirty = true; } red(); }, (e) => { H.imgB = ''; red(); this._pToast(aoT('Nie udało się wgrać obrazu') + ': ' + ((e && e.message) || e)); }); },
+});
+
+/* ===== Aurora One 2.4: ochrona przed przypadkowym sterowaniem podczas przewijania (tylko dotyk) =====
+   1. Suwak (input range) zmienia wartosc dopiero po wyraznym ruchu w bok albo po krotkim dotknieciu; przewijanie zaczete na suwaku
+      przywraca poprzednia wartosc i niczego nie wysyla.
+   2. Dotkniecie, ktore zatrzymuje rozpedzona liste, nie naciska tego, co jest pod palcem. */
+Object.assign(AuroraOneCard.prototype, {
+  _aTcLis(r) {   /* wolane raz, przed innymi sluchaczami karty */
+    r.addEventListener('scroll', (e) => { this._tcSc = {t: Date.now(), el: e.target}; }, {passive: true, capture: true});
+    r.addEventListener('pointerdown', (e) => { this._tcR = null; this._tcStop = 0; if (e.pointerType !== 'touch') return; const t = e.target, s = this._tcSc;
+      if (s && Date.now() - s.t < 160 && s.el && s.el.contains && s.el.contains(t)) this._tcStop = Date.now();   /* lista jeszcze sie przewijala */
+      if (t && t.type === 'range') this._tcR = {el: t, v: t.value, x: e.clientX, y: e.clientY, m: this._tcStop ? 'no' : ''}; }, true);
+    r.addEventListener('pointermove', (e) => { const g = this._tcR; if (!g || g.m) return; const dx = Math.abs(e.clientX - g.x), dy = Math.abs(e.clientY - g.y); if (dx > 10 && dx > dy * 1.5) g.m = 'ok'; else if (dy > 10) g.m = 'no'; }, true);
+    r.addEventListener('pointerup', () => { const g = this._tcR; if (g && !g.m) g.m = 'ok'; if (g) g.end = Date.now(); }, true);
+    r.addEventListener('pointercancel', () => { const g = this._tcR; this._lDrag = 0; if (g) { if (!g.m) g.m = 'no'; g.end = Date.now(); if (g.m === 'no' && g.el.value !== g.v) g.el.value = g.v; } }, true);
+    ['input', 'change'].forEach((n) => r.addEventListener(n, (e) => { const g = this._tcR; if (!g || e.target !== g.el || g.m === 'ok') return; if (g.end && Date.now() - g.end > 800) { this._tcR = null; return; } e.stopImmediatePropagation(); if (g.m === 'no') g.el.value = g.v; }, true));
+    r.addEventListener('click', (e) => { const s = this._tcStop; this._tcStop = 0; if (!s || Date.now() - s > 700) return; e.stopImmediatePropagation(); e.preventDefault(); }, true); },
 });
 
 /* ===== Aurora One 2.1: pilka nozna i NBA =====
