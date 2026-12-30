@@ -8,7 +8,8 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 
 - **Rozmiar interfejsu.** Ustawienia → To urządzenie: skala całego dashboardu od 70% do 150% (kafelki, widoki, okna i dock), osobno dla każdego urządzenia, także telefonu.
 - **Okna wszystkich urządzeń.** Dotknięcie urządzenia otwiera okno Aurory z pełnym sterowaniem, bez przechodzenia do okna Home Assistanta: termostat i klimatyzacja (tryb, program, nawiew, żaluzje, zakres temperatur), wentylator, nawilżacz, podgrzewacz wody, rolety z lamelami, zawory, zamki i alarm z kodem, odkurzacz, kosiarka, syrena, listy wyboru, liczby, teksty, daty i godziny, minutniki, liczniki, aktualizacje, automatyzacje, skrypty i kamery z obrazem na żywo. Okno światła ma też efekty.
-- **Historia w oknie urządzenia:** wykres dla liczb, a dla stanów (np. drzwi, ruch, światło) oś czasu z łącznym czasem; 24 godziny albo 7 dni.
+- **Historia w oknie urządzenia** (także świateł, termostatów i odtwarzaczy oraz w okienkach po przytrzymaniu): wykres dla liczb, a dla stanów (np. drzwi, ruch, światło) oś czasu z łącznym czasem; 24 godziny albo 7 dni.
+- Napis „Ruch: wykryto / brak” w kafelku czujników pokoju otwiera okno czujnika ruchu.
 - Rozbrojenie alarmu bez kodu, otwarcie zaworu, start kosiarki i instalacja aktualizacji wymagają potwierdzenia.
 - Okno przycisku lub sceny, których nikt jeszcze nie użył, ma przycisk „Uruchom” (wcześniej go brakowało). Hasła w polach tekstowych nie są pokazywane.
 - Okna na dużych monitorach nie wychodzą już poza wysokość ekranu.
