@@ -3886,6 +3886,7 @@ class AuroraPulseCard extends AuroraBase {
   _stEdCopyTo(id, dev) { const E = this._stEd; if (!E || !E.cfg.tiles[id] || dev === E.dev) return; if (!E.cfg[dev]) E.cfg[dev] = dev === 'phone' ? {cols: 4, pos: {}} : {cols: 48, rows: 32, pos: {}}; if (E.cfg[dev].pos[id]) { this._pToast('Ten kafelek już jest na tym urządzeniu'); return; }
     const cur = E.dev; E.dev = dev; const before = E.hist.length; this._stEdPlace(id); E.dev = cur; E.sel = id; this._stEdRe(); if (E.cfg[dev].pos[id]) this._pToast('Skopiowano na: ' + ({tablet: 'tablet', desktop: 'komputer', phone: 'telefon'})[dev]); void before; }
   _pStoT(id, t, p, P, X, o) {   /* jeden kafelek */
+    if (t === 'room' && p && p.bgp) return this._aRtBg(this._pStoT(id, t, Object.assign({}, p, {bgp: ''}), P, X, o), p);   /* zdjecie pokoju w tle kafelka (roompic.js) */
     const st = X.st, f1 = X.f1, nm = (x, d) => `<div class="st-hd"><b>${esc(p.n || x)}</b>${d || ''}</div>`;
     if (t === 'house') return `<div class="so-k st-dk st-house">${P.hsH}</div>`;
     const em2 = (x) => `<div class="so-k so-em">${x}</div>`;
@@ -4018,7 +4019,7 @@ class AuroraPulseCard extends AuroraBase {
     if (t === 'clockhouse') return P.mkBan({bh: true, bc: true, bw: false, bt: false}).replace('class="so-k so-ban"', 'class="so-k so-ban so-ch"');   /* zegar z zywym domkiem */
     if (t === 'rooms') {   /* Aurora One: wszystkie pokoje w jednym kafelku (siatka jak w Pulse) */
       const H = Array.isArray(p.hide) ? p.hide : [], RR = this._roomsL().filter((r) => H.indexOf(r.id) < 0); if (!RR.length) return '<div class="so-k so-em">Brak pokoi do pokazania</div>';
-      const cells = RR.map((r) => { let h = ''; try { h = this._pStoT(id + '~' + r.id, 'room', {r: r.id, sty: p.sty || '', show: p.show}, P, X, o); } catch (e) { h = ''; } return h ? `<div class="st st-room st-in">${h}</div>` : ''; }).join('');
+      const cells = RR.map((r) => { let h = ''; try { h = this._pStoT(id + '~' + r.id, 'room', {r: r.id, sty: p.sty || '', show: p.show, bgp: p.bgp}, P, X, o); } catch (e) { h = ''; } return h ? `<div class="st st-room st-in">${h}</div>` : ''; }).join('');
       return `<div class="so-k so-rms" style="--rmw:${Math.max(120, +p.mw || 170)}px;--rmh:${Math.max(70, +p.mh || 116)}px">${p.n ? `<div class="st-hd">${esc(p.n)}</div>` : ''}<div class="so-rmg">${cells}</div></div>`; }
     if (t === 'room') {
       const r = this._roomsL().find((x) => x.id === p.r); if (!r) return '<div class="so-k so-em">Wybierz pokój w edytorze</div>';
