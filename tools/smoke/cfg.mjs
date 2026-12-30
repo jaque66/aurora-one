@@ -231,7 +231,7 @@ const areaHass = (admin) => { const h = M.fakeHass('ok'); h.user = Object.assign
   card._pOpen('porzadki'); await wait(600); const vb = card.shadowRoot.querySelector('#vb'), tx = vb ? vb.textContent : '';
   check('zdrowie: widok z zakładką Przegląd', /Zdrowie systemu/.test(tx) && /Przegląd/.test(tx) && /6 spraw wymaga uwagi/.test(tx) && !!vb.querySelector('[data-cl="hlact"][data-v="bak"]'), tx.slice(0, 200));
   vb.querySelector('[data-cl="hlact"][data-v="bak"]').click(); await wait(200); check('zdrowie: Kopia teraz', calls.includes('backup/generate_with_automatic_settings'), calls.join(','));
-  const nu = {is_admin: false}; card._hass = Object.assign({}, h, {user: Object.assign({}, h.user, nu)}); card._aMzM = null; check('zdrowie: bez uprawnień – brak spraw systemowych', !card._issues().some((x) => x.cat === 'SYSTEM'));
+  const nu = {is_admin: false}; card._hass = Object.assign({}, h, {user: Object.assign({}, h.user, nu)}); card._aMzM = null; check('zdrowie: bez uprawnień – brak spraw systemowych', !card._issues().some((x) => x.cat === 'SYSTEM') && card._aHlSys() === null);
   const E8 = M.errors.filter((x) => !/getContext|ResizeObserver|not implemented/i.test(x)); check('zdrowie: bez błędów', !E8.length, E8.slice(0, 3).join(' || '));
 }
 { __E(); /* 19. edytor: na miejscu z panelem z prawej (tablet), wlasna ikona encji, przelacznik trybu */

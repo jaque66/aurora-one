@@ -16,7 +16,7 @@ Object.assign(AuroraOneCard.prototype, {
     Promise.all([ws({type: 'backup/info'}), ws({type: 'repairs/list_issues'}), ws({type: 'config_entries/get'}), ws({type: 'supervisor/api', endpoint: '/host/info', method: 'get'}), this._hass.callWS({type: 'aurora_one/sport/info'}).then(() => false, (e) => !!e && e.code === 'unknown_command'), this._aHlUpd()]).then(async (Q) => { let [B, R, CE, HI, OLD, UP] = Q;   /* OLD: pliki karty nowsze niz uruchomiona integracja */
       B = B && typeof B === 'object' && ('backups' in B || 'last_completed_automatic_backup' in B) ? B : null; CE = Array.isArray(CE) ? CE : null; HI = HI && HI.disk_total ? HI : null;   /* nietypowa odpowiedz = brak danych */
       const I = !Array.isArray(R && R.issues) ? null : R.issues.filter((x) => !x.ignored && !x.dismissed_version), dm = [...new Set((I || []).map((x) => x.domain))];
-      if (dm.length && this._hass.loadBackendTranslation) { try { await this._hass.loadBackendTranslation('issues', dm); } catch (e) { /* ignore */ } }
+      if (dm.length && this._hass.loadBackendTranslation) { try { const f = await this._hass.loadBackendTranslation('issues', dm); if (typeof f === 'function') H.LZ = f; } catch (e) { /* ignore */ } }
       Object.assign(H, {B, I, CE, HI, OLD, UP, t: Date.now(), busy: 0}); this._aHlRe();
     }).catch(() => { H.busy = 0; H.t = Date.now(); }); },
   _aHlVf() { const F = this._aVf !== undefined ? this._aVf : AO_VF; return F ? fetch(F.u + '?_=' + Date.now(), {cache: 'no-store'}).then((r) => r.json()).then((j) => ({j, v: F.v})) : Promise.resolve(null); },
@@ -25,7 +25,7 @@ Object.assign(AuroraOneCard.prototype, {
       if (!F || !F.j) return null; if (F.j.b && h && h !== F.j.b) return 'rst'; if (F.j.v && F.j.v !== F.v) return 'ref'; return F.j.b && h ? 'ok' : null; }); },
   _aHlRe() { this._aHlM = null; this._aMzM = null; this._sig = ''; if (this._aCln && this._aCln.tab === 'hl') this._aClnDraw(); if (this._hass) this.hass = this._hass; },
   _aHlRepT(x) {   /* tytul naprawy HA (tlumaczenie integracji, gdy jest) */
-    let t = ''; try { t = this._hass.localize(`component.${x.issue_domain || x.domain}.issues.${x.translation_key}.title`, x.translation_placeholders || {}); } catch (e) { t = ''; }
+    let t = ''; try { const k = `component.${x.issue_domain || x.domain}.issues.${x.translation_key}.title`, f = (this._aHlA || {}).LZ; t = (f && f(k, x.translation_placeholders || {})) || this._hass.localize(k, x.translation_placeholders || {}); } catch (e) { t = ''; }
     if (t && /^component\./.test(t)) t = '';   /* brak tlumaczenia: klucz zamiast tekstu */
     return t || (x.domain + ': ' + String(x.translation_key || x.issue_id || '').replace(/_/g, ' ')); },
   _aHlItems() {   /* przeliczenie najwyzej co 30 s (przeglad wszystkich encji) albo po nowych danych z WebSocket */
@@ -54,6 +54,15 @@ Object.assign(AuroraOneCard.prototype, {
     return out; },
   _aHlIss() {   /* sprawy do powiadomien (wazne i do uwagi) */
     if (!this._aHlOk()) return []; this._aHlLoad(); return this._aHlItems().filter((x) => x.sev >= 1).map((x) => ({cat: 'SYSTEM', sev: x.sev, text: x.t, sub: x.sub, icon: x.ic, go: 'porzadki'})); },
+  _aHlSys() {   /* zakladka System w powiadomieniach: restart / odswiezenie, naprawy HA i integracje z bledem - kazda sprawa osobno: [nazwa, opis, ikona, waga, adres] */
+    if (!this._aHlOk()) return null; this._aHlLoad(); const T = this._aHlItems(), o = [];
+    T.filter((x) => (x.k === 'rst' || x.k === 'ref') && x.sev >= 1).forEach((x) => o.push([x.t, x.sub, x.ic, x.sev, x.go || 'ref'])); const sv = ((this._aHlA || {}).I || []).map((x) => (x.severity === 'error' || x.severity === 'critical' ? 2 : 1));
+    T.filter((x) => x.k === 'rep' || x.k === 'int').forEach((x) => x.L.forEach((y, i) => o.push([y[0], (x.k === 'rep' ? 'do naprawy' : 'błąd integracji') + ' · ' + y[1], x.k === 'rep' && /restart/i.test((((this._aHlA || {}).I || [])[i] || {}).translation_key || '') ? 'mdi:restart-alert' : x.ic, x.k === 'rep' ? sv[i] : 1, y[2]])));
+    return o; },
+  _aHlSysH(L) { const H = this._aHlA || {}, no = [H.I ? '' : 'naprawy', H.CE ? '' : 'integracje'].filter(Boolean);
+    return L.map((x) => `<div class="so-n w"><span class="so-ni" style="--cc:${x[3] >= 2 ? 'var(--tc-ff5d73, #ff5d73)' : 'var(--tc-ffb340, #ffb340)'}"><ha-icon icon="${x[2]}"></ha-icon></span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><span class="so-nqa"><button class="so-lk" data-a="hlgo" data-v="${esc(x[4])}"><ha-icon icon="${x[4] === 'ref' ? 'mdi:refresh' : 'mdi:link-variant'}"></ha-icon>${x[4] === 'ref' ? 'Odśwież' : 'Pokaż'}</button></span></div>`).join('')
+      + (!H.t ? '<div class="so-em">Sprawdzam…</div>' : no.length ? '<div class="so-em">Nie udało się odczytać części danych z Home Assistanta</div>' : L.length ? '' : '<div class="so-em">Brak napraw, restartów i błędów integracji</div>'); },
+  _aHlGo(v) { if (v === 'ref') { window.location.reload(); return; } if (this._aNt) this._aNtClose(); this._aAuNav(v); },
   _aHlHtml(C) {   /* zakladka Przeglad w widoku Porzadki */
     const T = this._aHlItems(), H = this._aHlA || {}, op = C.hlo || (C.hlo = new Set());
     const row = (x) => { const n = x.L.length, o = op.has(x.k), cls = x.sev >= 2 ? 'bad' : x.sev === 1 ? 'warn' : x.sev === 0 ? (x.n ? 'info' : 'ok') : 'na';

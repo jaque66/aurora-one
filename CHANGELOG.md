@@ -13,6 +13,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - Okno automatyzacji (dotknięcie jej nazwy) pokazuje opis i ostatnie uruchomienia z wynikiem, np. „warunki niespełnione”.
 - **Widok „Urządzenia”** (administrator): lista według pokojów z wyszukiwaniem i filtrami „Bez pokoju” oraz „Nie odpowiadają”; zmiana nazwy i pokoju urządzenia, nazw i ikon jego elementów oraz ich ukrywanie.
 - Nowa akcja Home Assistanta `aurora_one.kids_award`: automatyzacja może przyznać punkty za zadanie, np. po naciśnięciu przycisku w powiadomieniu. Wymaga restartu Home Assistanta.
+- **Powiadomienia → zakładka „System”** (administrator): wymagany restart lub odświeżenie, naprawy Home Assistanta i integracje z błędem, każda sprawa osobno, z przejściem do właściwej strony ustawień. Zakładkę można wyłączyć w ustawieniach kafelka.
 - **Szkoła (eduVULCAN 0.7):** dni wolne w planie są osobnymi wpisami z zakresem dat, a nie całodziennymi lekcjami; lekcje odwołane, przeniesione, dodatkowe i zmienione mają kolorowe etykiety; Frekwencja pokazuje treść uwag; gdy dziennik nie udostępnia skrzynki, widać powód zamiast „0 nieprzeczytanych”.
 - Napis „Ruch: wykryto / brak” w kafelku czujników pokoju otwiera okno czujnika ruchu.
 - Rozbrojenie alarmu bez kodu, otwarcie zaworu, start kosiarki i instalacja aktualizacji wymagają potwierdzenia.
