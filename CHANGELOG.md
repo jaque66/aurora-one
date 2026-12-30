@@ -28,6 +28,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - Rozbrojenie alarmu bez kodu, otwarcie zaworu, start kosiarki i instalacja aktualizacji wymagają potwierdzenia.
 - Okno przycisku lub sceny, których nikt jeszcze nie użył, ma przycisk „Uruchom” (wcześniej go brakowało). Hasła w polach tekstowych nie są pokazywane.
 - Okna na dużych monitorach nie wychodzą już poza wysokość ekranu.
+- **Radio:** stacja jest rozpoznawana poprawnie także wtedy, gdy adres strumienia kończy się ogólnym słowem (np. „stream”).
 
 ## 2.3.0 (2026-12-29)
 

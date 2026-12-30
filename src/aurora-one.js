@@ -548,6 +548,8 @@ h2 ha-icon { --mdc-icon-size: 18px; }
 
 /* Pelnoekranowy alarm (zalanie, dym, gaz, czad, syrena, centrala alarmu): wspolny dla dashboardu i wygaszacza.
    Dotkniecie wylacza: potwierdza alarm (na tym i - jesli konto moze - na innych urzadzeniach), wylacza syreny, uruchamia wybrany skrypt. */
+// klucz strumienia radia: ostatni czlon adresu, a gdy jest ogolny (stream, live, ;.mp3...) caly adres z serwerem
+function aoRKey(u) { try { const x = new URL(u), p = x.pathname.split('/').filter(Boolean), k = (p[p.length - 1] || '').toLowerCase(); return /^(;.*|stream|live|mp3|aac|mp3_128|(radio|live|listen|stream)\.(mp3|aac)|.*\.m3u8)?$/.test(k) ? (x.host + x.pathname).toLowerCase() : k; } catch (e) { return ''; } }
 const AO_ALM = {ack: null, inst: new Set(), sub: 0};
 const AO_ALM_DC = {moisture: ['ZALANIE', 'mdi:water-alert'], smoke: ['DYM', 'mdi:smoke-detector-alert'], gas: ['GAZ', 'mdi:gas-cylinder'], carbon_monoxide: ['CZAD', 'mdi:molecule-co']};
 function aoAlmAck() { if (!AO_ALM.ack) { let L = []; try { L = JSON.parse(localStorage.getItem('aone_alm_ack') || '[]'); } catch (e) { L = []; } AO_ALM.ack = new Set(Array.isArray(L) ? L : []); } return AO_ALM.ack; }
@@ -656,7 +658,7 @@ class AuroraBase extends HTMLElement {
   _mplTargets() { return this._aMz('mpl', () => this._mplTargets0()); }
   _mplTargets0() {
     const st = this._hass.states, nm = (e) => (st[e] && st[e].attributes.friendly_name) || e; let eids = [], kind = 'radio', title = '', sub = '', sid = ''; const sn = {}, sd = {};
-    if (this._rkeys) for (const e of this._aDom('media_player')) { if (!st[e] || !['playing', 'paused'].includes(st[e].state)) continue; const id = st[e].attributes.media_content_id; if (!id) continue; let k = ''; try { const p = new URL(id).pathname.split('/').filter(Boolean); k = (p[p.length - 1] || '').toLowerCase(); } catch (x) { k = ''; } if (k && this._rkeys.has(k)) { eids.push(e); sn[e] = this._rkeys.get(k); sd[e] = (this._rkid && this._rkid.get(k)) || ''; if (!title) { title = this._rkeys.get(k); sid = (this._rkid && this._rkid.get(k)) || ''; } } }
+    if (this._rkeys) for (const e of this._aDom('media_player')) { if (!st[e] || !['playing', 'paused'].includes(st[e].state)) continue; const id = st[e].attributes.media_content_id; if (!id) continue; const k = aoRKey(id); if (k && this._rkeys.has(k)) { eids.push(e); sn[e] = this._rkeys.get(k); sd[e] = (this._rkid && this._rkid.get(k)) || ''; if (!title) { title = this._rkeys.get(k); sid = (this._rkid && this._rkid.get(k)) || ''; } } }
     { const sp = (st['sensor.radio_pl_now_playing'] || {attributes: {}}).attributes.players || {}; Object.keys(sp).forEach((e) => { if (st[e] && (['playing', 'paused'].includes(st[e].state) || (sp[e].confirmed === false && !['off', 'unavailable', 'unknown', 'standby'].includes(st[e].state))) && !eids.includes(e)) { eids.push(e); sn[e] = sp[e].name; sd[e] = sp[e].station; if (!title) { title = sp[e].name; sid = sp[e].station; } } }); }
     if (!eids.length) { kind = 'media'; for (const e of this._mpCandidates()) { const s2 = st[e]; if (s2 && ['playing', 'paused'].includes(s2.state)) { eids.push(e); if (!title) title = s2.attributes.media_title || s2.attributes.media_channel || nm(e); } } }
     if (!eids.length) kind = this._radioAvail() ? 'radio' : 'media';
@@ -693,11 +695,11 @@ class AuroraBase extends HTMLElement {
     if (!this._radioAvail()) return [];
     if (!this._rkeys) {
       const sp0 = (this._hass.states['sensor.radio_pl_now_playing'] || {attributes: {}}).attributes.players || {}, o0 = []; Object.keys(sp0).forEach((e) => { const s0 = this._hass.states[e]; if (s0 && (s0.state === 'playing' || (sp0[e].confirmed === false && !['off', 'unavailable', 'unknown', 'standby'].includes(s0.state)))) o0.push({eid: e, name: sp0[e].name, sid: sp0[e].station}); });
-      if (!this._rkLoading) { this._rkLoading = true; this._hass.callWS({type: 'radio_pl/stations'}).then((r) => { const m = new Map(), mi = new Map(); r.stations.forEach((x) => [x.mp3, x.aac].forEach((u) => { if (!u) return; try { const p = new URL(u).pathname.split('/').filter(Boolean), k = (p[p.length - 1] || '').toLowerCase(); if (k) { m.set(k, x.name); mi.set(k, x.id); } } catch (e) { /* ignore */ } })); this._rkeys = m; this._rkid = mi; this._rdef = r.targets || []; this._sig = ''; if (this._hass) this.hass = this._hass; }).catch(() => { this._rkLoading = false; }); }
+      if (!this._rkLoading) { this._rkLoading = true; this._hass.callWS({type: 'radio_pl/stations'}).then((r) => { const m = new Map(), mi = new Map(); r.stations.forEach((x) => [x.mp3, x.aac, x.hls].forEach((u) => { if (!u) return; try { const k = aoRKey(u); if (k) { m.set(k, x.name); mi.set(k, x.id); } } catch (e) { /* ignore */ } })); this._rkeys = m; this._rkid = mi; this._rdef = r.targets || []; this._sig = ''; if (this._hass) this.hass = this._hass; }).catch(() => { this._rkLoading = false; }); }
       return o0;
     }
     const st = this._hass.states, out = [];
-    for (const e of this._aDom('media_player')) { if (!st[e] || st[e].state !== 'playing') continue; const id = st[e].attributes.media_content_id; if (!id) continue; let k = ''; try { const p = new URL(id).pathname.split('/').filter(Boolean); k = (p[p.length - 1] || '').toLowerCase(); } catch (x) { k = ''; } if (k && this._rkeys.has(k)) out.push({eid: e, name: this._rkeys.get(k), sid: this._rkid && this._rkid.get(k)}); }
+    for (const e of this._aDom('media_player')) { if (!st[e] || st[e].state !== 'playing') continue; const id = st[e].attributes.media_content_id; if (!id) continue; const k = aoRKey(id); if (k && this._rkeys.has(k)) out.push({eid: e, name: this._rkeys.get(k), sid: this._rkid && this._rkid.get(k)}); }
     const sp = (st['sensor.radio_pl_now_playing'] || {attributes: {}}).attributes.players || {};   // urzadzenia, na ktorych integracja uruchomila stacje (takze te z przekierowanym adresem, np. ESPHome)
     Object.keys(sp).forEach((e) => { if (st[e] && (st[e].state === 'playing' || (sp[e].confirmed === false && !['off', 'unavailable', 'unknown', 'standby'].includes(st[e].state))) && !out.some((x) => x.eid === e)) out.push({eid: e, name: sp[e].name, sid: sp[e].station}); });
     return out;
