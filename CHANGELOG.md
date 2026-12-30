@@ -4,6 +4,15 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.4.0 (w przygotowaniu)
+
+- **Rozmiar interfejsu.** Ustawienia → To urządzenie: skala całego dashboardu od 70% do 150% (kafelki, widoki, okna i dock), osobno dla każdego urządzenia, także telefonu.
+- **Okna wszystkich urządzeń.** Dotknięcie urządzenia otwiera okno Aurory z pełnym sterowaniem, bez przechodzenia do okna Home Assistanta: termostat i klimatyzacja (tryb, program, nawiew, żaluzje, zakres temperatur), wentylator, nawilżacz, podgrzewacz wody, rolety z lamelami, zawory, zamki i alarm z kodem, odkurzacz, kosiarka, syrena, listy wyboru, liczby, teksty, daty i godziny, minutniki, liczniki, aktualizacje, automatyzacje, skrypty i kamery z obrazem na żywo. Okno światła ma też efekty.
+- **Historia w oknie urządzenia:** wykres dla liczb, a dla stanów (np. drzwi, ruch, światło) oś czasu z łącznym czasem; 24 godziny albo 7 dni.
+- Rozbrojenie alarmu bez kodu, otwarcie zaworu, start kosiarki i instalacja aktualizacji wymagają potwierdzenia.
+- Okno przycisku lub sceny, których nikt jeszcze nie użył, ma przycisk „Uruchom” (wcześniej go brakowało). Hasła w polach tekstowych nie są pokazywane.
+- Okna na dużych monitorach nie wychodzą już poza wysokość ekranu.
+
 ## 2.3.0 (2026-12-29)
 
 **Restart Home Assistanta:** niepotrzebny przy przejściu z 2.2.0 lub nowszej – wystarczy odświeżyć stronę, a komunikat Marketplace o restarcie można pominąć. Potrzebny przy przejściu ze starszej wersji.
