@@ -4,6 +4,12 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.5.0 (w przygotowaniu)
+
+- **Widok System** (tylko administrator): aktualizacje z opisem zmian, postępem i kopią zapasową przed instalacją (domyślnie włączona), pomijanie wersji; lista kopii zapasowych z rozmiarem i miejscem zapisu, termin następnej i „Utwórz teraz”; naprawy, integracje z błędem z przyciskiem „Wczytaj ponownie”; dziennik błędów i ostrzeżeń; procesor, pamięć i dysk. Każda czynność wymaga potwierdzenia. Przywracanie kopii, dodatki i restart całego komputera zostają w Home Assistancie.
+- **Bezpieczny restart Home Assistanta** z widoku System: najpierw sprawdzana jest konfiguracja, a przy błędzie, trwającej kopii lub aktualizacji restart się nie odbędzie. Ekran oczekiwania znika sam, gdy dom wróci do pracy.
+- **Kod PIN:** na urządzeniach, które pytają o kod w Aurora Guard, widok System chroni ten sam kod. Po wyjściu z widoku albo po 10 minutach trzeba podać go znowu.
+
 ## 2.4.1 (2026-12-31)
 
 **Restart Home Assistanta:** niepotrzebny – zmieniła się tylko karta, wystarczy odświeżyć stronę (Marketplace i tak pokaże prośbę o restart).

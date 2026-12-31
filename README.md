@@ -56,6 +56,7 @@
 | 🧒 **Dashboard dla dziecka** | osobny, prosty ekran tworzony w panelu Aurora One (Nowy dashboard → Dla dziecka): obowiązki z punktami, lekcje, zadania domowe, pogoda i światła w pokoju; trzy motywy. Rodzic dodaje i potwierdza obowiązki w widoku Zadania. Dashboard widzą wybrane konta i administratorzy – to wygodny podział, a nie zabezpieczenie dostępu do Home Assistanta |
 | 🌧️ **Wygaszacz** | osobny widok `/wygaszacz` z kafelków i pełnoekranową animacją pogody: deszcz i śnieg w warstwach głębi, chmury, słońce, gwiazdy i księżyc, mgła, wiatr, grad, burza. |
 | 🩺 **Zdrowie systemu** | dla administratora: kopie zapasowe (wiek, nieudane próby, „Kopia teraz”), naprawy HA, integracje z błędem, aktualizacje, miejsce na dysku, słabe baterie i urządzenia offline – w jednym widoku z przejściem do właściwej strony HA; sprawy wymagające uwagi trafiają do dzwonka i na ekran główny. |
+| 🛠️ **System** (od 2.5) | dla administratora: aktualizacje z opisem zmian i kopią przed instalacją, kopie zapasowe, problemy i dziennik, bezpieczny restart Home Assistanta po sprawdzeniu konfiguracji; może chronić go kod PIN z Aurora Guard |
 | 🌍 **Język** | polski i angielski – automatycznie wg profilu użytkownika w HA, z możliwością wyboru w Ustawieniach na danym urządzeniu. |
 | ⚡ **Lekkość** | odświeżane są tylko zmienione kafelki, animacje wyłącznie na karcie graficznej (CSS) i wyłączane przy ograniczonym ruchu w systemie, plik karty wysyłany skompresowany. |
 

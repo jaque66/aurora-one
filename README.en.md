@@ -56,6 +56,7 @@ The interface is available in **English and Polish** – it follows the language
 | 🧒 **Child dashboard** | a separate, simple screen created in the Aurora One panel (New dashboard → For a child): chores with points, lessons, homework, weather and room lights; three themes. A parent adds and confirms chores in the Tasks view. It is shown to chosen accounts and administrators – a convenient split, not a security barrier for Home Assistant |
 | 🌧️ **Screensaver** | a separate `/wygaszacz` view made of tiles with a full-screen weather animation: rain and snow in depth layers, clouds, sun, stars and moon, fog, wind, hail, storm – following the weather entity you choose. |
 | 🩺 **System health** | for admins: backups (age, failed attempts, “Back up now”), HA repairs, failing integrations, updates, disk space, low batteries and offline devices – in one view with links to the right HA page; issues that need attention show up in the bell and on the home screen. |
+| 🛠️ **System** (since 2.5) | for administrators: updates with release notes and a backup before installing, backups, problems and log, safe Home Assistant restart after a configuration check; can be protected with the Aurora Guard PIN |
 | 🌍 **Language** | English and Polish – automatically from the HA user profile, switchable in Settings on each device. |
 | ⚡ **Lightweight** | only changed tiles are refreshed, animations run on the GPU (CSS) and are disabled with reduced motion or in lite mode, the card file is served compressed. |
 
