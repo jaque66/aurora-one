@@ -7,7 +7,7 @@ Ustawienia tla (ktory obraz, przyciemnienie, rozmycie...) sa w opcjach dashboard
 API WebSocket:
   aurora_one/bg/list                         -> [{name, url, size, at}]
   aurora_one/bg/upload {data, ext}           (administrator) data = base64 -> {name, url, size, at}
-  aurora_one/bg/delete {name}                (administrator)
+  aurora_one/bg/delete {name}                (administrator); obraz uzywany w pokoju albo widoku ktoregokolwiek dashboardu = blad `in_use`
 """
 from __future__ import annotations
 
@@ -28,13 +28,26 @@ from .const import DOMAIN
 BG_URL = "/aurora_one_bg"
 BG_DIR = "aurora_one_bg"
 MAX_BYTES = 4 * 1024 * 1024
-MAX_FILES = 40
+MAX_FILES = 150
 MAGIC = {"webp": (b"RIFF", 8, b"WEBP"), "jpeg": (b"\xff\xd8\xff", 0, b""), "png": (b"\x89PNG", 0, b"")}
 NAME = vol.All(str, vol.Match(r"^[0-9a-f]{16}\.(webp|jpeg|png)$"))
 
 
 def _dir(hass: HomeAssistant) -> Path:
     return Path(hass.config.path(BG_DIR))
+
+
+def _in_use(hass: HomeAssistant, name: str) -> bool:
+    """Czy obraz jest zdjeciem pokoju albo widoku (`rooms[].img/imgN`, `viewImg`) w zapisanych ustawieniach dowolnego dashboardu."""
+    st = (hass.data.get(DOMAIN) or {}).get("config")
+    url = f"{BG_URL}/{name}"
+    for d in (st.data["dash"] if st else {}).values():
+        cfg = d.get("cfg") or {}
+        views = cfg.get("viewImg")
+        for x in [*(cfg.get("rooms") or []), *(views.values() if isinstance(views, dict) else [])]:
+            if isinstance(x, dict) and url in (x.get("img"), x.get("imgN")):
+                return True
+    return False
 
 
 def _info(p: Path) -> dict:
@@ -104,6 +117,9 @@ async def ws_upload(hass: HomeAssistant, connection, msg) -> None:
 @websocket_api.websocket_command({vol.Required("type"): "aurora_one/bg/delete", vol.Required("name"): NAME})
 @websocket_api.async_response
 async def ws_delete(hass: HomeAssistant, connection, msg) -> None:
+    if _in_use(hass, msg["name"]):
+        connection.send_error(msg["id"], "in_use", "image is used in a room or view")
+        return
     p = _dir(hass) / msg["name"]
     ok = await hass.async_add_executor_job(lambda: p.is_file() and (p.unlink() or True))
     connection.send_result(msg["id"], {"deleted": bool(ok)})
