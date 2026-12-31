@@ -190,7 +190,7 @@ Gallery of all tiles with pictures: [docs/tiles.md](docs/tiles.md).
 | Alarm | Alarm panel with arming and disarming. | 180×110 px | 5×5 | 8×5 | 8×4 |
 | Timers | Active timers with the time left. | 180×90 px | 5×4 | 8×5 | 8×4 |
 | Media | Player with artwork and controls; in automatic mode shows what is playing (also TVs and set-top boxes with a running app). | 220×76 px | 5×4 | 10×4 | 10×3 |
-| Camera | Camera image. | 160×100 px | 4×4 | 7×5 | 7×4 |
+| Camera | Camera image every second, ▶ = live view in the tile. | 160×100 px | 4×4 | 7×5 | 7×4 |
 | Notifications | Notifications and warnings in tabs (alarms, info, school, system…); from 1.0.4 some entries have a quick action (e.g. TV “Turn off”, “Pause”, “Dock”) and every entry can be snoozed for an hour. | 240×180 px | 6×7 | 11×8 | 11×6 |
 | Calendar | Week with events from the chosen calendars (the same calendars in the Calendar view). | 250×170 px | 6×7 | 11×8 | 11×6 |
 | To-do list | To-do list with check-off. | 180×120 px | 5×5 | 8×6 | 8×5 |

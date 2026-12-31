@@ -189,7 +189,7 @@ Galeria wszystkich kafelków ze zdjęciami: [docs/kafelki.md](docs/kafelki.md).
 | Alarm | Panel alarmu z uzbrajaniem i rozbrajaniem. | 180×110 px | 5×5 | 8×5 | 8×4 |
 | Minutniki | Aktywne minutniki z czasem do końca. | 180×90 px | 5×4 | 8×5 | 8×4 |
 | Media | Odtwarzacz z okładką i sterowaniem; w trybie automatycznym pokazuje to, co gra (także telewizory i dekodery z uruchomioną aplikacją). | 220×76 px | 5×4 | 10×4 | 10×3 |
-| Kamera | Obraz z kamery. | 160×100 px | 4×4 | 7×5 | 7×4 |
+| Kamera | Obraz z kamery co sekundę, ▶ = na żywo w kafelku. | 160×100 px | 4×4 | 7×5 | 7×4 |
 | Powiadomienia | Powiadomienia i ostrzeżenia w zakładkach (alarmy, informacje, szkoła, system…); od 1.0.4 przy części wpisów szybka akcja (np. „Wyłącz” TV, „Pauza”, „Do bazy”), a każdy wpis można odłożyć na godzinę. | 240×180 px | 6×7 | 11×8 | 11×6 |
 | Kalendarz | Tydzień z wydarzeniami z wybranych kalendarzy (te same kalendarze w widoku Kalendarz). | 250×170 px | 6×7 | 11×8 | 11×6 |
 | Lista zadań | Lista zadań z odhaczaniem. | 180×120 px | 5×5 | 8×6 | 8×5 |
