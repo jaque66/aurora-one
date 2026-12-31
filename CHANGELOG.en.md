@@ -6,6 +6,15 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 
 **About restarts:** after every update the Marketplace says that a Home Assistant restart is required, even when only the card has changed. Each entry below says whether a restart is really needed. Since 2.2.0 Aurora One also shows it to administrators in **System health → Overview**.
 
+## 2.4.1 (2026-12-31)
+
+**Home Assistant restart:** not needed – only the card has changed, refreshing the page is enough (the Marketplace will still ask for a restart).
+
+- **Covers and gates view:** the “Open all” and “Close all” labels fit inside their buttons.
+- **English version:** missing translations added in the Energy view (daily summary), Weather (days of the week) and rooms (blinds, thermostat, sensors, windows and doors), plus several dozen others.
+- **Interactive demo.** The README links to a full-screen demo: the same dashboard in your browser, with a made-up home, in Polish and English.
+- **New pictures in the README and the tile gallery** – from version 2.4: themes, cameras, energy, people, radio and the child's screen; the English description has its own pictures.
+
 ## 2.4.0 (2026-12-31)
 
 **Home Assistant restart:** needed – this version also changes the integration part.

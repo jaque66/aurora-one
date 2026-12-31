@@ -10,7 +10,7 @@ const AO_WORDS = {
   poniedziałek: 'Monday', wtorek: 'Tuesday', środa: 'Wednesday', czwartek: 'Thursday', piątek: 'Friday', sobota: 'Saturday', niedziela: 'Sunday',
   Poniedziałek: 'Monday', Wtorek: 'Tuesday', Środa: 'Wednesday', Czwartek: 'Thursday', Piątek: 'Friday', Sobota: 'Saturday', Niedziela: 'Sunday',
   poniedziałku: 'Monday', wtorku: 'Tuesday', środy: 'Wednesday', czwartku: 'Thursday', piątku: 'Friday', soboty: 'Saturday', niedzieli: 'Sunday',
-  Pon: 'Mon', Wt: 'Tue', Śr: 'Wed', Czw: 'Thu', Pt: 'Fri', Sob: 'Sat', Nd: 'Sun', Niedz: 'Sun', pon: 'Mon', wt: 'Tue', śr: 'Wed', czw: 'Thu', pt: 'Fri', sob: 'Sat', nd: 'Sun', ndz: 'Sun',
+  Pn: 'Mon', Cz: 'Thu', So: 'Sat', Pon: 'Mon', Wt: 'Tue', Śr: 'Wed', Czw: 'Thu', Pt: 'Fri', Sob: 'Sat', Nd: 'Sun', Niedz: 'Sun', pon: 'Mon', wt: 'Tue', śr: 'Wed', czw: 'Thu', pt: 'Fri', sob: 'Sat', nd: 'Sun', ndz: 'Sun',
   styczeń: 'January', luty: 'February', marzec: 'March', kwiecień: 'April', maj: 'May', czerwiec: 'June', lipiec: 'July', sierpień: 'August', wrzesień: 'September', październik: 'October', listopad: 'November', grudzień: 'December',
   Styczeń: 'January', Luty: 'February', Marzec: 'March', Kwiecień: 'April', Maj: 'May', Czerwiec: 'June', Lipiec: 'July', Sierpień: 'August', Wrzesień: 'September', Październik: 'October', Listopad: 'November', Grudzień: 'December',
   stycznia: 'January', lutego: 'February', marca: 'March', kwietnia: 'April', maja: 'May', czerwca: 'June', lipca: 'July', sierpnia: 'August', września: 'September', października: 'October', listopada: 'November', grudnia: 'December',
