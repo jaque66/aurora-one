@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Aurora One – one dashboard in three themes: Pulse, Studio and Material You" width="100%">
+  <img src="docs/banner-en.jpg" alt="Aurora One – one dashboard in three themes: Pulse, Studio and Material You" width="100%">
 </p>
 
 <p align="center">
@@ -16,6 +16,8 @@
   <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=aurora_one"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Add integration"></a>
 </p>
 
+<p align="center"><a href="https://jaque66.github.io/aurora-demo/?lang=en"><b>▶ Open the interactive demo</b></a><br><sub>the full dashboard in your browser, on a made-up house – nothing to install</sub></p>
+
 <p align="center"><a href="README.md">🇵🇱 Polski</a> · <b>🇬🇧 English</b></p>
 
 **Aurora One** is a tile-based dashboard for Home Assistant: one tile screen for phone, tablet and desktop, three themes (Pulse, Studio, Material You), a built-in editor, a wizard that lays out the dashboard from your HA areas, and a screensaver with animated weather. The integration adds an **Aurora One** panel to the sidebar where you create and manage dashboards – no YAML and no manual Lovelace resources.
@@ -26,15 +28,15 @@ The interface is available in **English and Polish** – it follows the language
 
 ## 📸 Screenshots
 
-<p align="center"><img src="docs/aurora-one.gif" alt="Aurora One – Pulse, Studio and Material You themes and the new tiles" width="100%"></p>
+<p align="center"><a href="https://jaque66.github.io/aurora-demo/?lang=en"><img src="docs/aurora-one-en.gif" alt="Aurora One – Pulse, Studio and Material You themes and views" width="100%"></a></p>
 
-| Pulse | Studio | Material You |
+| | | |
 |---|---|---|
-| <img src="docs/screens/pulse.jpg" alt="Pulse theme"> | <img src="docs/screens/studio.jpg" alt="Studio theme"> | <img src="docs/screens/material-you.jpg" alt="Material You theme"> |
-| **New tiles** – Home ribbon, light and climate control, scenes, custom room (partly from 1.0.4) | **Light control** – press-and-hold popup | **Thermostat** – press-and-hold popup (from 1.0.4) |
-| <img src="docs/screens/new-tiles.jpg" alt="New tiles"> | <img src="docs/screens/light-popup.jpg" alt="Light popup"> | <img src="docs/screens/climate-popup.jpg" alt="Thermostat popup"> |
+| <img src="docs/screens-en/pulse.jpg" alt="Pulse"><br>**Pulse** | <img src="docs/screens-en/studio.jpg" alt="Studio"><br>**Studio** | <img src="docs/screens-en/material-you.jpg" alt="Material You"><br>**Material You** |
+| <img src="docs/screens-en/cameras.jpg" alt="Cameras"><br>**Cameras** – picture refreshed every second | <img src="docs/screens-en/lights.jpg" alt="Lights"><br>**Lights** – all lights grouped by room | <img src="docs/screens-en/people.jpg" alt="People"><br>**People** – map and presence |
+| <img src="docs/screens-en/climate.jpg" alt="Climate"><br>**Climate** – temperature and humidity charts for every room | <img src="docs/screens-en/automations.jpg" alt="Automations"><br>**Automations** – search, run, turn on and off | <img src="docs/screens-en/kid.jpg" alt="Child’s screen"><br>**Child’s screen** – chores, points and lessons |
 
-<sub>Screenshots taken on sample, made-up data (shown with the Polish interface).</sub>
+<sub>Screenshots of version 2.4 on made-up data – see the same in the <a href="https://jaque66.github.io/aurora-demo/?lang=en">demo</a>.</sub>
 
 ---
 

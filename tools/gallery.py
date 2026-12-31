@@ -37,7 +37,7 @@ TILES = [
     ('lightgrid', 'lightgrid', {'e': ['light.bh_salon_sufit', 'light.bh_salon_led', 'light.bh_salon_lampa', 'light.bh_kuchnia_blat']}, 24, 6, 'Światła – siatka'),
     ('climatectl', 'climatectl', {'e': 'climate.bh_termostat_salon', 'n': 'Salon'}, 14, 4, 'Klimat i klimatyzacja'),
     ('climatectl-panel', 'climatectl', {'e': 'climate.bh_termostat_kuba', 'lay': 'panel', 'n': 'Pokój Kuby'}, 18, 8, 'Klimat i klimatyzacja – panel'),
-    ('scenes', 'scenes', {'n': 'Tryby domu', 'e': ['scene.wieczor_z_filmem', 'scene.kolacja', 'scene.dobranoc', 'scene.pobudka', 'scene.wyjscie_z_domu', 'scene.impreza']}, 20, 6, 'Sceny i tryby'), ('covers', 'covers', {'e': ['cover.bh_salon_okno', 'cover.bh_brama_wjazdowa', 'cover.bh_garaz_brama']}, 14, 8, 'Zasłony i bramy'),
+    ('scenes', 'scenes', {'n': 'Tryby domu', 'e': ['scene.wieczor_z_filmem', 'scene.kolacja', 'scene.dobranoc', 'scene.pobudka', 'scene.wyjscie_z_domu', 'scene.impreza']}, 20, 8, 'Sceny i tryby'), ('covers', 'covers', {'e': ['cover.bh_salon_okno', 'cover.bh_brama_wjazdowa', 'cover.bh_garaz_brama']}, 14, 8, 'Zasłony i bramy'),
     ('thermo', 'thermo', {'e': 'climate.bh_termostat_salon'}, 10, 7, 'Termostat'), ('vac', 'vac', {}, 14, 4, 'Odkurzacz'), ('air', 'air', {}, 12, 6, 'Powietrze'), ('energy', 'energy', {}, 14, 7, 'Energia'),
     ('entity', 'entity', {'e': 'sensor.bh_salon_t'}, 9, 3, 'Encja'), ('btn', 'entity', {'e': 'light.bh_salon_lampa', 'mode': 'button'}, 9, 3, 'Przycisk'),
     ('slider', 'slider', {'e': 'cover.bh_salon_taras', 'n': 'Roleta taras'}, 12, 3, 'Suwak'), 

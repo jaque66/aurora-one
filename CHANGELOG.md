@@ -4,6 +4,11 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.4.1 (w przygotowaniu)
+
+- **Interaktywne demo.** W README jest odnośnik do pełnoekranowego dema: ten sam dashboard w przeglądarce, na zmyślonym domu, po polsku i angielsku.
+- **Nowe zdjęcia w README i galerii kafelków** – z wersji 2.4: motywy, kamery, energia, osoby, radio i ekran dziecka; angielski opis ma własne zdjęcia.
+
 ## 2.4.0 (2026-12-31)
 
 **Restart Home Assistanta:** potrzebny – ta wersja zmienia także część integracji.

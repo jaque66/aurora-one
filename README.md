@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/banner.png" alt="Aurora One – jeden dashboard w trzech motywach: Pulse, Studio i Material You" width="100%">
+  <img src="docs/banner.jpg" alt="Aurora One – jeden dashboard w trzech motywach: Pulse, Studio i Material You" width="100%">
 </p>
 
 <p align="center">
@@ -16,6 +16,8 @@
   <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=aurora_one"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Dodaj integrację"></a>
 </p>
 
+<p align="center"><a href="https://jaque66.github.io/aurora-demo/"><b>▶ Otwórz interaktywne demo</b></a><br><sub>pełny dashboard w przeglądarce, na zmyślonym domu – bez instalacji</sub></p>
+
 <p align="center"><b>🇵🇱 Polski</b> · <a href="README.en.md">🇬🇧 English</a></p>
 
 **Aurora One** to kafelkowy dashboard dla Home Assistanta: jeden ekran z kafelków dla telefonu, tabletu i komputera, trzy motywy (Pulse, Studio, Material You), wbudowany edytor, kreator, który sam układa dashboard z obszarów HA, oraz wygaszacz z animowaną pogodą. Integracja dodaje do paska bocznego panel **Aurora One**, w którym tworzysz dashboardy i nimi zarządzasz – bez YAML-a i bez ręcznego dodawania zasobów Lovelace.
@@ -26,15 +28,15 @@
 
 ## 📸 Zrzuty ekranu
 
-<p align="center"><img src="docs/aurora-one.gif" alt="Aurora One – motywy Pulse, Studio i Material You oraz nowe kafelki" width="100%"></p>
+<p align="center"><a href="https://jaque66.github.io/aurora-demo/"><img src="docs/aurora-one.gif" alt="Aurora One – motywy Pulse, Studio i Material You oraz widoki" width="100%"></a></p>
 
-| Pulse | Studio | Material You |
+| | | |
 |---|---|---|
-| <img src="docs/screens/pulse.jpg" alt="Motyw Pulse"> | <img src="docs/screens/studio.jpg" alt="Motyw Studio"> | <img src="docs/screens/material-you.jpg" alt="Motyw Material You"> |
-| **Nowe kafelki** – Wstęga domu, sterowanie światłem i klimatem, sceny, pokój „Własny” (część od 1.0.4) | **Sterowanie światłem** – okienko po przytrzymaniu | **Termostat** – okienko po przytrzymaniu (od 1.0.4) |
-| <img src="docs/screens/new-tiles.jpg" alt="Nowe kafelki"> | <img src="docs/screens/light-popup.jpg" alt="Okienko światła"> | <img src="docs/screens/climate-popup.jpg" alt="Okienko termostatu"> |
+| <img src="docs/screens/pulse.jpg" alt="Pulse"><br>**Pulse** | <img src="docs/screens/studio.jpg" alt="Studio"><br>**Studio** | <img src="docs/screens/material-you.jpg" alt="Material You"><br>**Material You** |
+| <img src="docs/screens/cameras.jpg" alt="Kamery"><br>**Kamery** – obraz odświeżany co sekundę | <img src="docs/screens/energy.jpg" alt="Energia"><br>**Energia** – przepływ prądu i koszty urządzeń | <img src="docs/screens/people.jpg" alt="Osoby"><br>**Osoby** – mapa i obecność |
+| <img src="docs/screens/room.jpg" alt="Pokój"><br>**Pokój** – wszystkie urządzenia pomieszczenia | <img src="docs/screens/radio.jpg" alt="Radio"><br>**Radio** – z integracją Radio Aurora | <img src="docs/screens/kid.jpg" alt="Ekran dziecka"><br>**Ekran dziecka** – obowiązki, punkty i lekcje |
 
-<sub>Zrzuty wykonane na przykładowych, zmyślonych danych.</sub>
+<sub>Zrzuty z wersji 2.4 na zmyślonych danych – to samo zobaczysz w <a href="https://jaque66.github.io/aurora-demo/">demie</a>.</sub>
 
 ---
 
