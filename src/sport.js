@@ -152,7 +152,7 @@ Object.assign(AuroraOneCard.prototype, {
     this._spOn().forEach((x) => { if (x !== k && x !== 'f1') this._spLoad(x); }); const h = `<div class="aosp">${this._spKTabs(k)}<div class="xsch">${chips}</div>${this._spCfg && !nba ? '' : this._spOldH(s)}${body}</div>`;
     if (this._spH !== h || !vb.querySelector('.aosp')) { const y = vb.querySelector('.aosp') ? vb.scrollTop : 0; this._spH = h; vb.innerHTML = h; if (y) vb.scrollTop = y; } },
   _spAct(a, b) {
-    if (a === 'aospk') { if (b.dataset.v === 'f1' && this._spF1Own()) { this._pOpen('f1'); return; } this._spK = b.dataset.v; try { localStorage.setItem('aone_sport', this._spK); } catch (e) { /* ignore */ } this._spCfg = false; this._spH = ''; this._pVRender(true); return; }
+    if (a === 'aospk') { if (b.dataset.v === 'f1' && this._spF1Own()) { this._pOpen('f1'); return; } this._spK = b.dataset.v; try { localStorage.setItem('aone_sport', this._spK); } catch (e) { /* ignore */ } this._spCfg = false; this._spH = ''; this._pVRender(true); try { this._aRbDraw(); } catch (e) { /* ignore */ } return; }
     const k = this._spCur(), P = this._spP(k);
     if (a === 'aosptab') { P.tab = b.dataset.v; this._spCfg = false; this._spSet(k, P); return; }
     if (a === 'aospf') { P.f = b.dataset.v; this._spCfg = false; this._spSet(k, P); return; }
