@@ -409,4 +409,8 @@ if (process.env.AO_CFG_FILE) await round(JSON.parse(readFileSync(process.env.AO_
     T({lv: 'live'}); check('kafelek kamery: zawsze na żywo bez przycisku', H.querySelector('.aocl') && !H.querySelector('.tcb')); H.remove(); await wait(400); check('kafelek kamery: bez kafelka nic nie działa', !c._tcIv); c._aTcRe = re; W.Image = I0; }
   c._pcOwn.cameras = ['camera.robot']; c._aMzM = null; check('kamery: lista z Ustawień domu', c._aCamL().join() === 'camera.robot'); delete c._pcOwn.cameras; c._aMzM = null; }
 
+{ const o = await open(M.CFG, () => {}), c = o.card, R = c.shadowRoot; c._pcOwn.lineArt = true; c._pOpen('baterie'); await wait(120); const vw = R.getElementById('vw'), vb = R.getElementById('vb'); let full = 0; c._tb = true;   /* 2.4: baner dopasowany do tresci */
+  const sh = () => parseFloat(vw.style.getPropertyValue('--rmbs')) || 0; Object.defineProperty(vb, 'clientHeight', {value: 770}); Object.defineProperty(vb, 'offsetHeight', {value: 770}); vb.getBoundingClientRect = () => ({top: 78, bottom: 848, height: 770}); vb.innerHTML = '<i></i>'; vb.firstChild.getBoundingClientRect = () => ({top: 0, bottom: full - sh(), height: 100}); vb.style.paddingBottom = '14px'; const fit = (b) => { full = b; const L = []; for (let i = 0; i < 3; i++) { c._aRbFit(); L.push(sh()); } return L.join(); };
+  check('baner: treść się mieści', fit(700) === '0,0,0', sh()); check('baner: mały nadmiar zmniejsza baner i nie skacze', fit(864) === '30,30,30', sh()); check('baner: długa treść = pełny baner', fit(1200) === '0,0,0', sh()); }
+
 console.log(fails ? `BŁĘDY: ${fails}` : 'Wszystko OK'); process.exit(fails ? 1 : 0);
