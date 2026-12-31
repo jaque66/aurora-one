@@ -6,6 +6,40 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 
 **About restarts:** after every update the Marketplace says that a Home Assistant restart is required, even when only the card has changed. Each entry below says whether a restart is really needed. Since 2.2.0 Aurora One also shows it to administrators in **System health → Overview**.
 
+## 2.4.0 (2026-12-31)
+
+**Home Assistant restart:** needed – this version also changes the integration part.
+
+- **Interface size.** Settings → This device: scale the whole dashboard from 70% to 150% (tiles, views, windows and dock), separately for each device, including phones.
+- **Windows for all devices.** Tapping a device opens an Aurora window with full controls, without going to the Home Assistant window: thermostat and air conditioning (mode, preset, fan, swing, temperature range), fan, humidifier, water heater, covers with slats, valves, locks and alarm with a code, vacuum, lawn mower, siren, selects, numbers, texts, dates and times, timers, counters, updates, automations, scripts and cameras with live view. The light window also has effects.
+- **Room photos.** Your own photo at the top of a room view, from the edge of the screen, under the header. It darkens when the lights go off, and brightens and warms up when they are on. A short line on the photo shows presence and lights (and the temperature if the view does not show it). Separate day and night photos, switched at sunrise and sunset; without a night photo the day one is shown dimmed. Upload photos in Home settings → Rooms → the room. Rooms without a photo look as before.
+- **View graphics.** The same kind of photo can be set at the top of any other view (Weather, Lights, Energy, each sport, your own views…), separately for day and night: Home settings → Views → Image. In the Lights view the picture reacts to the lights of the whole home. In the Radio view on a tablet and computer the graphic and the player stay in place and only the station list scrolls (needs a radio integration newer than 1.2.0). Views without a graphic look as before.
+- **Line drawings.** Ready-made Aurora graphics at the top of all views and rooms, with no photos to upload: glowing lines in aurora colours, a separate drawing for each view, and for a room one matched to its icon or name. The colours follow the light and dark theme, and the drawing dims slightly at night. The drawings show the state of your home: lamps glow when lights are on, radio and media move when something is playing, Weather shows the current weather, People – who is home, Batteries – the level of the weakest one, Calendar – today's date, plus heating, vacuum, curtains, air purifier, chores, the Aurora Guard lock and the assistant. In a room the lamp glows, and notes mean something is playing. Your own photo takes priority. Switch: Home settings → Views → Line drawings.
+- **The graphic at the top of a view stays in place when everything fits on the screen** (tablet and computer): the content adapts to the space below it, so room views, Assistant, Batteries, Media and other short views do not scroll. In longer views the graphic slides up with the content.
+- **Cameras view.** All cameras in one place: a grid with images refreshed every second; tap one for a large live view with full screen. A camera with a motion sensor shows “motion” or the time of the last one. One camera plays live at a time and stops after 5 minutes or when you leave the view; a vacuum's camera starts only on demand. Choose and order cameras in Home settings → Other. The view appears in the menu when Home Assistant has a camera.
+- **Camera tile:** an image every second (previously every 20 seconds) and a ▶ button that starts the live view in the tile itself. In the editor you can set “always live”. A tile off the screen or covered by a view downloads nothing.
+- **Image gallery:** room and view photos no longer appear in the dashboard background picker and cannot be deleted there by accident. The gallery holds up to 150 images (previously 40).
+- **Room photo as a tile background.** The Room and Rooms (all) tiles can have the room photo as a background, subtle or strong (editor → Content, off by default). It also reacts to the lights and the time of day.
+- **Views fill the screen better** (tablet and computer): cards stand in columns without empty gaps. Climate has two equal charts side by side, and batteries, day history, automations and devices have two columns.
+- **History in the device window** (also for lights, thermostats and players, and in long-press pop-ups): a chart for numbers, and for states (e.g. door, motion, light) a timeline with the total time; 24 hours or 7 days.
+- **Automation creator.** Automations view → “New” (administrator): “When…”, “Only if…” and “Do…” built from a list of devices, household members, times, sunrise and sunset, and phone notifications. The whole sentence is shown at the bottom, and Home Assistant checks it before saving. The creator changes and deletes only automations made in Aurora; others open in the Home Assistant editor.
+- The automation window (tap its name) shows the description and recent runs with their result, e.g. “conditions not met”.
+- **“Devices” view** (administrator): a list by room with search and the filters “No room” and “Not responding”; change a device's name and room, and the names, icons and visibility of its entities.
+- **Notifications → “System” tab** (administrator): required restart or refresh, Home Assistant repairs and integrations with errors, each listed separately with a link to the right settings page. The tab can be turned off in the tile settings.
+- **Message to a room panel:** the tile and window show the panel's name and whether it is connected. In the editor you can choose which panel the tile sends messages to.
+- New Home Assistant action `aurora_one.kids_award`: an automation can award points for a chore, e.g. after a button in a notification is pressed.
+- **School (eduVULCAN 0.7):** days off in the timetable are separate entries with a date range instead of all-day lessons; cancelled, moved, extra and changed lessons have coloured labels; Attendance shows the text of notes; when the register does not provide a mailbox, the reason is shown instead of “0 unread”.
+- **“Transition animations” switch** (Settings → This device) turns off the animations of opening and closing views, windows and menus.
+- The Assistant view shows the name of the selected pipeline next to the status.
+- Editor: a “Back to tiles” button in the dock settings.
+- The “Motion: detected / none” label in the room sensors tile opens the motion sensor window.
+- Disarming the alarm without a code, opening a valve, starting a lawn mower and installing an update require confirmation.
+- **Radio:** a station is also recognised correctly when its stream address ends with a generic word (e.g. “stream”), and the drop-down lists of the radio card look like the Aurora menu.
+- Fix: the “More” menu in the dock also opens over an open view (e.g. Lights, People, Sport, Energy). On a tablet and computer it has three columns and no longer goes past the top of the screen.
+- Fix: scrolling with a finger on a phone or tablet no longer changes lights or temperature by accident. Sliders react only to a clear sideways move or a short tap, and stopping a moving list with a finger does not press anything.
+- Fix: the window of a button or scene that nobody has used yet has a “Run” button. Passwords in text fields are not shown.
+- Fix: windows on large monitors no longer exceed the height of the screen.
+
 ## 2.3.0 (2026-12-29)
 
 **Home Assistant restart:** not needed when updating from 2.2.0 or newer – refresh the page; you can ignore the Marketplace message. Needed when updating from an older version.
