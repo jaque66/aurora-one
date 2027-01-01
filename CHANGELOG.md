@@ -20,6 +20,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Zdrowie systemu jest teraz częścią widoku System.** Kopie, aktualizacje, naprawy, integracje i dysk są w jednym miejscu, doszły słabe baterie i urządzenia offline, a porządki w encjach mają własną zakładkę. Powiadomienia i dawne skróty otwierają System.
 - **System dla każdego konta:** osoba bez uprawnień administratora widzi podgląd aktualizacji, baterii i urządzeń, a aktualizacje, kopie, restart i porządki może wykonać tylko administrator. Widok można ukryć w Domownikach.
 - **Osoby i Ustawienia:** na tablecie i komputerze przewija się sama lista po prawej, a grafika oraz mapa lub menu działów zostają na miejscu.
+- **Potrzebny restart:** po instalacji, aktualizacji lub usunięciu integracji z Marketplace (albo wgranej ręcznie) Aurora pokazuje, że trzeba uruchomić ponownie Home Assistanta, i podaje, która integracja na to czeka. Komunikat jest w powiadomieniach i w widoku System, razem z przyciskiem restartu. Widzi go tylko administrator.
 - **System:** przycisk „Opis zmian” pokazuje treść opisu aktualizacji (wcześniej zamiast niej nic się nie pojawiało).
 - **Zakładki w widokach** (Szkoła, Zadania, Kalendarz, Program TV, Sport, Osoby, System, Energia, Automatyzacje, Urządzenia): wybrana jest zaznaczona tak samo jak w Ustawieniach.
 - **Otwarte widoki na tablecie:** treść (np. Ustawienia domu) nie znika już po kilku zmianach pod rząd, a widoki z animowanym tłem działają płynniej.
