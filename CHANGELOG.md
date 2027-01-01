@@ -9,6 +9,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 **Restart Home Assistanta:** niepotrzebny przy aktualizacji z 2.6.0 – zmieniła się tylko karta, wystarczy odświeżyć stronę. Przy aktualizacji ze starszej wersji potrzebny.
 
 - **Ustawienia → Moje:** działa zapisywanie własnego docka, strony startowej i listy widoków, a także powrót do ustawień wspólnych („Domyślnie”, „Wróć do wspólnego”). W 2.6.0 przycisk Zapisz niczego nie zapisywał.
+- **Wersja angielska:** uzupełnione tłumaczenia w System → Porządki.
 - **Dock:** ikona otwartego widoku podświetla się także wtedy, gdy widok (np. Pogoda) jest ułożony z kafelków w edytorze.
 
 ## 2.6.0 (2027-01-01)

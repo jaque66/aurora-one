@@ -11,6 +11,7 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 **Home Assistant restart:** not needed when updating from 2.6.0 – only the card has changed, refreshing the page is enough. Needed when updating from an older version.
 
 - **Settings → Mine:** saving your own dock, start page and list of views works, and so does going back to the shared settings (“Default”, “Back to the shared one”). In 2.6.0 the Save button did not save anything.
+- **English version:** the missing translations in System → Clean-up added.
 - **Dock:** the icon of the open view is highlighted also when the view (e.g. Weather) is built from tiles in the editor.
 
 ## 2.6.0 (2027-01-01)
@@ -29,14 +30,14 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 - **Household** (Settings → Household): each Home Assistant account can have its own list of views in the menu, its own dock and start page (a view or a room). A person without changes sees the shared dashboard. Hiding a view tidies up the menu and does not replace Home Assistant permissions.
 - **The right to change the layout** for a chosen person without an administrator account. The integration checks it and the previous layout is kept as a backup. At first only administrators have it.
 - **View as this person:** the administrator sees the dashboard the way the chosen person does. The bar at the top ends the preview.
-- **Settings matched to the account:** a list of sections on the left and one open section – Mine, Appearance, This device, Information, and for administrators also Home settings and Household. Home settings are no longer a separate view, and the climate alarm thresholds are there in the “Climate and air” tab. The Save and Cancel buttons are below the list of sections.
+- **Settings matched to the account:** a list of sections on the left and one open section – Mine, Look, This device, Information, and for administrators also Home settings and Household. Home settings are no longer a separate view, and the climate alarm thresholds are there in the “Climate and air” tab. The Save and Cancel buttons are below the list of sections.
 - **Mine:** everyone chooses their own start page, dock and views in the menu. Views hidden by the administrator cannot be brought back.
-- **Shared screen** (Household → account): on the account of a wall tablet, Settings show only the appearance, this device and information.
+- **Shared screen** (Household → account): on the account of a wall tablet, Settings show only the look, this device and information.
 
 **Appearance**
 
 - **View drawings in the Material You theme** (also in an own theme based on it): flat, without glow and waves, in shades of the chosen accent, in light and dark mode.
-- **Winter theme:** a snowflake button in the banner and in Settings (Appearance) turns the falling snow and the snowdrifts on and off. It replaces the Light / dark choice, which this theme does not support.
+- **Winter theme:** a snowflake button in the banner and in Settings (Look) turns the falling snow and the snowdrifts on and off. It replaces the Light / dark choice, which this theme does not support.
 - **Christmas theme:** Settings no longer show the Light / dark choice, which this theme does not support.
 - **Screensaver in the Winter and Christmas themes:** the theme's snow no longer falls there, you see the real weather.
 - **Tabs in views** (School, Tasks, Calendar, TV guide, Sport, People, System, Energy, Automations, Devices): the selected one is marked the same way as in Settings.
