@@ -568,7 +568,7 @@ const AO_ALM_CSS = `.aoalm { position: fixed; inset: 0; z-index: 2147483600; dis
 .aoalm .aoalmh { font-size: 13px; opacity: .8; }
 @media (prefers-reduced-motion: reduce) { .aoalm, .aoalm .aoalmi ha-icon { animation: none; } }`;
 class AuroraBase extends HTMLElement {
-  constructor() { super(); this.attachShadow({mode: 'open'}); aoObs(this.shadowRoot); this._sig = ''; this._events = []; this._evAt = 0; this._showAll = false; }
+  constructor() { super(); this.attachShadow({mode: 'open'}); aoObs(this.shadowRoot); aoIpBind(this.shadowRoot); this._sig = ''; this._events = []; this._evAt = 0; this._showAll = false; }
   _aMz(k, fn) {   /* wynik zapamietany do nastepnej zmiany stanow HA (funkcje przegladajace wszystkie encje) */
     const s0 = this._hass && this._hass.states; let M = this._aMzM; if (!M || M.__s !== s0 || M.__e !== (this._hass && this._hass.entities)) M = this._aMzM = {__s: s0, __e: this._hass && this._hass.entities}; if (!(k in M)) M[k] = fn(); const v = M[k]; return Array.isArray(v) ? v.slice() : v; }
   _aDom(d) {   /* encje domeny (indeks przebudowywany tylko przy zmianie listy encji) */
@@ -5123,7 +5123,7 @@ class AuroraPulseCard extends AuroraBase {
     root.appendChild(box); const mb = box.querySelector('.gmb');
     const osm = () => { const la = sel.map((x) => x.t.attributes.latitude), lo = sel.map((x) => x.t.attributes.longitude), pad = 0.004, a = Math.min.apply(null, la), b = Math.max.apply(null, la), c = Math.min.apply(null, lo), d = Math.max.apply(null, lo);
       mb.innerHTML = `<iframe src="https://www.openstreetmap.org/export/embed.html?bbox=${c - pad * 1.6},${a - pad},${d + pad * 1.6},${b + pad}&layer=mapnik${sel.length === 1 ? `&marker=${la[0]},${lo[0]}` : ''}"></iframe>`; };
-    const hm = () => { const el = document.createElement('ha-map'); el.hass = this._hass; el.entities = sel.map((x) => ({entity_id: 'device_tracker.guard_' + x.g.id, name: ini(x.g), color: colOf(x.g.id)})); el.zoom = 16; el.autoFit = true; el.themeMode = this._pGdMapTh(); this._gdMapEl = el; mb.appendChild(el); const tb = box.querySelector('.gmt'); if (tb) tb.hidden = false; };
+    const hm = () => { const el = document.createElement('ha-map'); el.hass = this._hass; el.entities = sel.map((x) => ({entity_id: 'device_tracker.guard_' + x.g.id, name: ini(x.g), color: colOf(x.g.id)})); el.zoom = 16; el.autoFit = true; el.themeMode = this._pGdMapTh(); this._aMapLt(el); this._gdMapEl = el; mb.appendChild(el); const tb = box.querySelector('.gmt'); if (tb) tb.hidden = false; };
     if (customElements.get('ha-map')) hm();
     else if (window.loadCardHelpers) window.loadCardHelpers().then((H) => H.createCardElement({type: 'map', entities: ['device_tracker.guard_' + sel[0].g.id]})).then(() => customElements.whenDefined('ha-map')).then(() => hm()).catch(osm);
     else osm();

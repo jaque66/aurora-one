@@ -22,9 +22,9 @@ class AuroraOnePanel extends HTMLElement {
   set panel(p) { this._panel = p; }
   connectedCallback() { if (this._hass && !this._built) this._init(); }
   _init() {
-    if (this._built || !this.isConnected || !this._hass) return; this._built = true; this.attachShadow({mode: 'open'}); aoLangSet(this._hass); aoObs(this.shadowRoot);
+    if (this._built || !this.isConnected || !this._hass) return; this._built = true; this.attachShadow({mode: 'open'}); aoLangSet(this._hass); aoObs(this.shadowRoot); aoIpBind(this.shadowRoot);
     this._s = {items: null, other: [], err: '', form: null, del: null, busy: false};
-    this.shadowRoot.innerHTML = `<style>${AOP_CSS}</style><div class="top"><span id="mb"></span><span class="t">Aurora One <small class="ver">v${PVER}</small></span></div><div class="wrap" id="w"></div>`;
+    this.shadowRoot.innerHTML = `<style>${AOP_CSS}${AO_IP_CSS}</style><div class="top"><span id="mb"></span><span class="t">Aurora One <small class="ver">v${PVER}</small></span></div><div class="wrap" id="w"></div>`;
     try { const mb = document.createElement('ha-menu-button'); mb.hass = this._hass; mb.narrow = this._narrow; this.shadowRoot.getElementById('mb').appendChild(mb); this._mb = mb; } catch (e) { /* ignore */ }
     this.shadowRoot.getElementById('w').addEventListener('click', (e) => this._click(e)); this._draw(); this._load();
   }
@@ -45,7 +45,7 @@ class AuroraOnePanel extends HTMLElement {
     if (s.form) { const F = s.form, srcs = (s.items || []).filter((d) => !d.kid), K = F.mode === 'kid';
       w.innerHTML = `<h2>${F.edit ? 'Dashboard dziecka' : 'Nowy dashboard'}</h2><div class="card"><label class="f">${K ? 'Imię dziecka' : 'Nazwa'}</label><input type="text" id="ft" value="${esc2(F.title)}" placeholder="${K ? 'np. Ania' : 'np. Dom'}">
         <label class="f">Adres</label><input type="text" id="fu" value="${esc2(F.url)}"${F.edit ? ' disabled' : ''} placeholder="np. aurora-dom"><div class="sub">Małe litery, cyfry i myślniki; adres musi zawierać myślnik. Dashboard będzie pod /${esc2(F.url || '…')}</div>
-        <label class="f">Ikona</label><input type="text" id="fi" value="${esc2(F.icon)}" placeholder="mdi:home-heart">
+        <label class="f">Ikona</label>${aoIpH('id="fi"', F.icon, 'mdi:home-heart')}
         <label class="c"><input type="checkbox" id="fs"${F.side ? ' checked' : ''}>Pokaż w pasku bocznym</label>${K ? '' : `<label class="c"><input type="checkbox" id="fa"${F.admin ? ' checked' : ''}>Tylko dla administratorów</label>`}
         ${F.edit ? '' : `<label class="f">Jak zacząć</label><div class="modes"><button data-m="wiz" class="${F.mode === 'wiz' ? 'on' : ''}">${this._ic('auto-fix')}<b>Kreator</b><small>Wybierasz obszary Home Assistanta, kreator dobiera pokoje, czujniki i urządzenia i układa dashboard.</small></button>
         <button data-m="free" class="${F.mode === 'free' ? 'on' : ''}">${this._ic('gesture-tap-hold')}<b>Tryb swobodny</b><small>Pusta siatka – sam układasz kafelki.</small></button>

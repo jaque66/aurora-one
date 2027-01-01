@@ -4,10 +4,12 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.7.0-dev.1 (2027-01-01)
+## 2.7.0-dev.2 (2027-01-02)
 
 **Restart Home Assistanta:** niepotrzebny przy aktualizacji z 2.6.x – zmieniła się tylko karta, wystarczy odświeżyć stronę.
 
+- **Wybór ikony:** zamiast wpisywania nazwy jest menu rozwijane z podglądem, ze wszystkimi ikonami z Home Assistanta (ponad 7000) i z zestawami ikon dodanymi w HA. Wyszukiwarka rozumie też polskie słowa, np. „lampa”, „łóżko”, „okno”. Działa przy pokojach, światłach, encjach urządzeń, w menu świateł, w edytorze kafelków i widoków oraz przy tworzeniu dashboardu.
+- **Widok Osoby:** szybsze otwieranie. Lista osób pokazuje się od razu, a mapa używa lekkiego trybu Home Assistanta. Tak samo działa mapa w Aurora Guard.
 - **Nowe rysunki pomieszczeń na górnym banerze:** siłownia, kotłownia, pralnia, jadalnia, garderoba, spiżarnia i piwnica, strych, schody, warsztat, kino domowe, taras i balkon, basen, toaleta. Nieznany rodzaj pomieszczenia dostaje rysunek zwykłego pokoju zamiast przedpokoju.
 - **Własne widoki:** rysunek na banerze dobiera się według nazwy albo ikony widoku.
 - **Ustawienia → Wygląd → Tło:** większe suwaki przyciemnienia, rozmycia i krycia kafelków, z wyraźnym wypełnieniem i wygodnym uchwytem; przewijanie strony palcem nie przestawia ich przypadkiem. W trybie oszczędnym suwak krycia zaczyna się od 92%, bo tyle wynosi tam najmniejsze krycie.
