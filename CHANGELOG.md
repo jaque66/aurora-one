@@ -15,7 +15,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Ustawienia dopasowane do konta.** Zamiast wszystkiego naraz jest lista działów i jeden otwarty dział: Moje, Wygląd, To urządzenie, Informacje, a u administratora także Dom i Domownicy. Progi alarmów klimatu są teraz w dziale Dom.
 - **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci. Przyciski Zapisz, Anuluj i Domyślnie (powrót do ustawień wspólnych) są pod menu działów, tak samo w dziale Domownicy.
 - **Wspólny ekran** (Domownicy → konto): na koncie tabletu na ścianie Ustawienia pokazują tylko wygląd, to urządzenie i informacje.
-- **Ustawienia domu** mają ten sam układ co Ustawienia: sześć grup i przyciski Zapisz oraz Anuluj po lewej, a formularz po prawej (zamiast piętnastu zakładek i wędrującego paska).
+- **Ustawienia domu** są teraz działem w Ustawieniach, a nie osobnym widokiem: sześć grup u góry formularza, Zapisz i Anuluj pod menu po lewej. Niezapisane zmiany zostają przy przechodzeniu między działami. Progi alarmów klimatu są w zakładce „Klimat i powietrze”.
 - **Ustawienia:** lista działów ma takie samo tło jak pozostałe kafelki w każdym motywie.
 - **Zdrowie systemu jest teraz częścią widoku System.** Kopie, aktualizacje, naprawy, integracje i dysk są w jednym miejscu, doszły słabe baterie i urządzenia offline, a porządki w encjach mają własną zakładkę. Powiadomienia i dawne skróty otwierają System.
 - **System dla każdego konta:** osoba bez uprawnień administratora widzi podgląd aktualizacji, baterii i urządzeń, a aktualizacje, kopie, restart i porządki może wykonać tylko administrator. Widok można ukryć w Domownikach.
