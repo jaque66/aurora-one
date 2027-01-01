@@ -12,6 +12,10 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Prawo do zmiany układu** dla wybranej osoby bez konta administratora. Sprawdza je integracja, a poprzedni układ trafia do kopii. Na początku nikt poza administratorami go nie ma.
 - **Zobacz jako ta osoba:** administrator ogląda dashboard tak, jak widzi go wybrany domownik. Pasek u góry kończy podgląd.
 - **Rysunki widoków w motywie Material You** (także we własnym motywie na jego bazie): płaskie, bez poświaty i fal, w odcieniach wybranego akcentu. Zmieniają się razem z kolorem i trybem jasnym lub ciemnym.
+- **Ustawienia dopasowane do konta.** Zamiast wszystkiego naraz jest lista działów i jeden otwarty dział: Moje, Wygląd, To urządzenie, Informacje, a u administratora także Dom i Domownicy. Progi alarmów klimatu są teraz w dziale Dom.
+- **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci.
+- **Wspólny ekran** (Domownicy → konto): na koncie tabletu na ścianie Ustawienia pokazują tylko wygląd, to urządzenie i informacje.
+- **Ustawienia domu** są podzielone na sześć grup zamiast piętnastu zakładek w jednym pasku.
 - **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.
 
 ## 2.5.0 (w przygotowaniu)

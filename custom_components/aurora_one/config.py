@@ -18,6 +18,7 @@ API WebSocket (karta, panel, edytor):
   aurora_one/config/backups    {dashboard}                     -> lista kopii (bez tresci)
   aurora_one/config/restore    {dashboard, at}                 (administrator)
   aurora_one/layout/set        {dashboard, value}              (administrator albo osoba z prawem do ukladania: cfg.household[<konto>].edit)
+  aurora_one/household/me      {dashboard, start, dock, hide}  (zalogowana osoba - tylko wlasny wpis; konto „wspolny ekran” nie)
   aurora_one/config/list                                       -> dashboardy z konfiguracja (dla panelu)
   aurora_one/config/delete     {dashboard}                     (administrator) - po usunieciu dashboardu; kopie zostaja
 """
@@ -69,12 +70,12 @@ class ConfigStore:
     def backups(self, dash: str) -> list[dict]:
         return [{"at": b["at"], "rev": b.get("rev", 0), "src": b.get("src", ""), "rooms": len((b.get("cfg") or {}).get("rooms") or [])} for b in reversed(self.data["bak"].get(dash) or [])]
 
-    async def async_put(self, dash: str, cfg: dict | None, opts: dict | None, src: str, rev: int | None = None) -> dict:
-        """Zapis (cfg / opts zastepuja calosc; None = bez zmian). Poprzednia wersja -> kopia."""
+    async def async_put(self, dash: str, cfg: dict | None, opts: dict | None, src: str, rev: int | None = None, backup: bool = True) -> dict:
+        """Zapis (cfg / opts zastepuja calosc; None = bez zmian). Poprzednia wersja -> kopia (poza wlasnymi ustawieniami osoby)."""
         cur = self.data["dash"].get(dash)
         if rev is not None and cur and rev != cur.get("rev", 0):
             raise ValueError("conflict")
-        if cur:
+        if cur and backup:
             bak = self.data["bak"].setdefault(dash, [])
             bak.append(copy.deepcopy(cur))
             del bak[:-KEEP]
@@ -115,7 +116,7 @@ async def async_setup_config(hass: HomeAssistant) -> ConfigStore:
     cs = ConfigStore(hass)
     await cs.async_load()
     data["config"] = cs
-    for cmd in (ws_get, ws_subscribe, ws_set, ws_migrate, ws_backups, ws_restore, ws_list, ws_delete, ws_layout_set):
+    for cmd in (ws_get, ws_subscribe, ws_set, ws_migrate, ws_backups, ws_restore, ws_list, ws_delete, ws_layout_set, ws_me_set):
         websocket_api.async_register_command(hass, cmd)
     return cs
 
@@ -240,3 +241,43 @@ async def ws_layout_set(hass: HomeAssistant, connection, msg) -> None:
             await store.async_set_item(f"aurora_bak:{dash}", prev[:10])
     await store.async_set_item(f"aurora_layout:{dash}", msg["value"])
     connection.send_result(msg["id"])
+
+
+VIEW = vol.All(str, vol.Match(r"^[A-Za-z0-9_:.-]{1,80}$"))
+
+
+@websocket_api.websocket_command({
+    vol.Required("type"): "aurora_one/household/me", vol.Required("dashboard"): DASH,
+    vol.Required("start"): vol.Any("", VIEW), vol.Required("dock"): vol.All([VIEW], vol.Length(max=60)), vol.Required("hide"): vol.All([VIEW], vol.Length(max=60)),
+})
+@websocket_api.async_response
+async def ws_me_set(hass: HomeAssistant, connection, msg) -> None:
+    """Wlasne ustawienia zalogowanej osoby: strona startowa, dock, ukryte widoki. Pol administratora (hide, edit, shared) nie zmienia."""
+    cs, dash, uid = _cs(hass), msg["dashboard"], connection.user.id
+    cur = cs.get(dash)
+    if not cur:
+        connection.send_error(msg["id"], websocket_api.ERR_NOT_FOUND, "dashboard has no configuration")
+        return
+    cfg = cur.get("cfg") or {}
+    people = cfg.get("household")
+    people = people if isinstance(people, dict) else {}
+    me = people.get(uid)
+    me = me if isinstance(me, dict) else {}
+    if me.get("shared") is True:
+        connection.send_error(msg["id"], websocket_api.ERR_UNAUTHORIZED, "shared screen account")
+        return
+    for key, val in (("start", msg["start"]), ("dock", msg["dock"]), ("hideMe", msg["hide"])):
+        if val:
+            me[key] = val
+        else:
+            me.pop(key, None)
+    if me:
+        people[uid] = me
+    else:
+        people.pop(uid, None)
+    if people:
+        cfg["household"] = people
+    else:
+        cfg.pop("household", None)
+    res = await cs.async_put(dash, cfg, None, "person", backup=False)
+    connection.send_result(msg["id"], {"rev": res["rev"], "me": me})
