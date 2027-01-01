@@ -1,7 +1,7 @@
 /* ===== Aurora One 2.0: Ustawienia domu – edycja konfiguracji dashboardu zapisywanej w integracji (aurora_one/config/*) =====
    Widok „Ustawienia domu” (tylko administrator, wejscie z Ustawien): pokoje i sekcje domu z wyborem encji, JSON calosci
    (pola bez formularza), kopie z przywracaniem. Zapis z numerem wersji - zmiana z innego urzadzenia w miedzyczasie = komunikat, bez nadpisania. */
-const AOHS_TABS = [['rooms', 'Pokoje', 'mdi:sofa-outline'], ['out', 'Pogoda', 'mdi:weather-partly-cloudy'], ['sec', 'Bezpieczeństwo', 'mdi:shield-home-outline'], ['air', 'Klimat i powietrze', 'mdi:thermometer'], ['wash', 'Pralka', 'mdi:washing-machine'], ['en', 'Energia', 'mdi:lightning-bolt-circle'], ['media', 'Multimedia', 'mdi:television'], ['dev', 'Urządzenia', 'mdi:battery-outline'], ['views', 'Widoki', 'mdi:view-list-outline'], ['lmenu', 'Menu świateł', 'mdi:lightbulb-group-outline'], ['lview', 'Widok Światła', 'mdi:lightbulb-group-outline'], ['other', 'Inne', 'mdi:dots-horizontal'], ['json', 'Zaawansowane', 'mdi:code-json'], ['bak', 'Kopie', 'mdi:history']];
+const AOHS_TABS = [['rooms', 'Pokoje', 'mdi:sofa-outline'], ['out', 'Pogoda', 'mdi:weather-partly-cloudy'], ['sec', 'Bezpieczeństwo', 'mdi:shield-home-outline'], ['air', 'Klimat i powietrze', 'mdi:thermometer'], ['wash', 'Pralka', 'mdi:washing-machine'], ['en', 'Energia', 'mdi:lightning-bolt-circle'], ['media', 'Multimedia', 'mdi:television'], ['dev', 'Urządzenia', 'mdi:battery-outline'], ['views', 'Widoki', 'mdi:view-list-outline'], ['house', 'Domownicy', 'mdi:account-group-outline'], ['lmenu', 'Menu świateł', 'mdi:lightbulb-group-outline'], ['lview', 'Widok Światła', 'mdi:lightbulb-group-outline'], ['other', 'Inne', 'mdi:dots-horizontal'], ['json', 'Zaawansowane', 'mdi:code-json'], ['bak', 'Kopie', 'mdi:history']];
 /* pole: [sciezka, etykieta, rodzaj, domeny, podpowiedz]; rodzaje: e encja, el lista encji, crit [encja, wazne tak/nie], npairs [nazwa, encja], dev [encja, nazwa, ikona], n liczba, s tekst, b tak/nie, tags lista slow */
 const AOHS_F = {
   out: [['out.weather', 'Prognoza pogody', 'e', 'weather'], ['out.t', 'Temperatura na zewnątrz', 'e', 'sensor'], ['out.h', 'Wilgotność na zewnątrz', 'e', 'sensor'], ['warn', 'Ostrzeżenia pogodowe', 'e', 'sensor', 'czujnik z atrybutem warnings (np. integracja IMGW)']],
@@ -18,14 +18,14 @@ const AOHS_VW = ['swiatla', 'osoby', 'kamery', 'pogoda', 'kalendarz', 'szkola', 
 const AOHS_ROOM = [['name', 'Nazwa', 's'], ['icon', 'Ikona', 's', '', 'np. mdi:sofa'], ['c', 'Kolor', 'col'], ['area', 'Obszar Home Assistanta', 'area', '', 'puste pola poniżej uzupełniają się z obszaru na bieżąco'], ['t', 'Temperatura', 'e', 'sensor'], ['h', 'Wilgotność', 'e', 'sensor'], ['occ', 'Obecność / ruch', 'e', 'binary_sensor'], ['lux', 'Natężenie światła', 'e', 'sensor'], ['door', 'Drzwi / okno', 'e', 'binary_sensor'], ['leak', 'Czujnik zalania', 'e', 'binary_sensor'], ['climate', 'Termostat / klimatyzacja', 'e', 'climate'], ['auto', 'Automatyzacja pokoju', 'e', 'automation', 'przełącznik w nagłówku widoku pokoju'], ['wash', 'Pralka w tym pokoju', 'b'], ['msg', 'Temat MQTT wiadomości', 's', '', 'panel w pokoju (opcjonalnie)'], ['mp', 'Odtwarzacze', 'el', 'media_player'], ['dev', 'Urządzenia', 'dev', 'light,switch,fan,cover,climate,media_player,input_boolean']];
 const AOHS_CSS = `.aohs{display:flex;flex-direction:column;gap:10px;max-width:980px;margin:0 auto;padding-bottom:24px}
 .aohs .aohst{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none}.aohs .aohst button{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:1px solid rgba(127,127,127,.18);background:rgba(127,127,127,.08);color:inherit;font:inherit;font-size:13px;cursor:pointer}
-.aohs .aohst button.on{background:var(--a,#8fb7ff);color:#0b1220;border-color:transparent}.aohs .aohst ha-icon,.aohs .aohst ao-i{--mdc-icon-size:17px}
+.aohs .aohst button.on{background:color-mix(in srgb,var(--a,#8fb7ff) 32%,transparent);border-color:color-mix(in srgb,var(--a,#8fb7ff) 60%,transparent);font-weight:600}.aohs .aohst ha-icon,.aohs .aohst ao-i{--mdc-icon-size:17px}
 .aohs .aohsc{border-radius:18px;padding:14px;background:rgba(127,127,127,.08);border:1px solid rgba(127,127,127,.14);display:flex;flex-direction:column;gap:12px}
 .aohs .aohsf{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 12px;align-items:start}.aohs .aohsf>label{font-size:13px;opacity:.85;padding-top:9px}.aohs .aohsf small{display:block;font-size:11.5px;opacity:.6;margin-top:3px}
 .aohs input,.aohs select,.aohs textarea{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid rgba(127,127,127,.28);background:rgba(0,0,0,.18);color:inherit;font:inherit;font-size:13.5px;min-width:0}
 .aohs .aohsh{font-size:11.5px;opacity:.65;margin-top:3px}.aohs .aohsh.bad{color:#ff8a8a;opacity:1}
 .aohs .aohsr{display:flex;gap:6px;align-items:center;margin-bottom:6px}.aohs .aohsr>*{flex:1}.aohs .aohsr>.aohsx{flex:none}
 .aohs button.aohsx,.aohs button.aohsb{border:1px solid rgba(127,127,127,.25);background:rgba(127,127,127,.1);color:inherit;border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.aohs button.aohsp{background:var(--a,#8fb7ff);color:#0b1220;border-color:transparent;font-weight:600}.aohs button:disabled{opacity:.45;cursor:default}
+.aohs button.aohsp{background:color-mix(in srgb,var(--a,#8fb7ff) 32%,transparent);border-color:color-mix(in srgb,var(--a,#8fb7ff) 60%,transparent);font-weight:600}.aohs button:disabled{opacity:.45;cursor:default}
 .aohs .aohsl{display:flex;flex-direction:column;gap:6px}.aohs .aohsi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(127,127,127,.08);cursor:pointer}.aohs .aohsi b{flex:1}.aohs .aohsi small{opacity:.6}
 .aohs .aohsi .aohsdot{width:12px;height:12px;border-radius:50%;flex:none}
 .aohs .aohsft{position:sticky;top:0;display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;background:rgba(16,22,36,.97);box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:2}.aohs .aohsft span{flex:1;font-size:12.5px;opacity:.8}
@@ -38,8 +38,8 @@ Object.assign(AuroraOneCard.prototype, {
   _aHsBase() { const c = AO_CF.c; return {cfg: JSON.parse(JSON.stringify((c && c.cfg) || (this._config && this._config.cfg) || {})), rev: c ? c.rev : undefined}; },
   _aHsMount(el) {   /* widok Ustawienia domu */
     if (!(this._hass.user || {}).is_admin) { el.innerHTML = '<div class="empty">Ustawienia domu może zmieniać tylko administrator.</div>'; return; }
-    const B = this._aHsBase(); const H = this._aHs = {el, tab: (this._aHs && this._aHs.tab) || 'rooms', d: B.cfg, rev: B.rev, dirty: false, room: null, msg: '', busy: 0, bak: null, json: null};
-    el.addEventListener('click', (ev) => { const b = ev.target.closest('[data-hs]'); if (b && !b.disabled) this._aHsAct(b.dataset.hs, b.dataset); });
+    const B = this._aHsBase(); const H = this._aHs = {el, tab: this._aHsTabN || (this._aHs && this._aHs.tab) || 'rooms', hh: (this._aHs && this._aHs.hh) || null, d: B.cfg, rev: B.rev, dirty: false, room: null, msg: '', busy: 0, bak: null, json: null};
+    this._aHsTabN = ''; el.addEventListener('click', (ev) => { const b = ev.target.closest('[data-hs]'); if (b && !b.disabled) this._aHsAct(b.dataset.hs, b.dataset); });
     el.addEventListener('change', (ev) => { const f = ev.target.closest('[data-hf]'); if (f) this._aHsField(f); });
     el.addEventListener('input', (ev) => { const f = ev.target.closest('[data-hj]'); if (f) { H.json = f.value; if (!H.dirty) { H.dirty = true; this._aHsFoot(); } } });
     el.addEventListener('keydown', (ev) => ev.stopPropagation());   /* skroty klawiszowe HA nie przejmuja pisania */
@@ -48,7 +48,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aHsSet(o, p, v) { const K = p.split('.'); let a = o; K.slice(0, -1).forEach((k) => { if (!a[k] || typeof a[k] !== 'object') a[k] = {}; a = a[k]; }); if (v === undefined) delete a[K[K.length - 1]]; else a[K[K.length - 1]] = v; },
   _aHsTgt() { const H = this._aHs; return H.room != null ? (H.d.rooms || [])[H.room] : H.d; },
   _aHsField(f) {   /* zmiana pola formularza */
-    const H = this._aHs, T = this._aHsTgt(); if (!T) return; if (f.dataset.hk === 'lv') { const q = f.dataset.lk; this._aLvIt(f.dataset.hf, q, q === 'h' ? !f.checked : f.value.trim()); return; } if (f.dataset.hk === 'lvadd') { if (f.value.trim()) this._aLvAdd(f.value.trim()); return; } if (f.dataset.hk === 'view') { this._aHsView(f.dataset.hf, f.checked); return; } const was = JSON.stringify(T), p = f.dataset.hf, k = f.dataset.hk, i = f.dataset.hi != null ? +f.dataset.hi : null, j = f.dataset.hj2 != null ? +f.dataset.hj2 : null; let v = f.type === 'checkbox' ? f.checked : f.value.trim();
+    const H = this._aHs, T = this._aHsTgt(); if (f.dataset.hk === 'hh') { this._aHhField(f); return; } if (!T) return; if (f.dataset.hk === 'lv') { const q = f.dataset.lk; this._aLvIt(f.dataset.hf, q, q === 'h' ? !f.checked : f.value.trim()); return; } if (f.dataset.hk === 'lvadd') { if (f.value.trim()) this._aLvAdd(f.value.trim()); return; } if (f.dataset.hk === 'view') { this._aHsView(f.dataset.hf, f.checked); return; } const was = JSON.stringify(T), p = f.dataset.hf, k = f.dataset.hk, i = f.dataset.hi != null ? +f.dataset.hi : null, j = f.dataset.hj2 != null ? +f.dataset.hj2 : null; let v = f.type === 'checkbox' ? f.checked : f.value.trim();
     if (k === 'n') { v = v === '' ? undefined : +String(v).replace(',', '.'); if (v !== undefined && isNaN(v)) return; }   /* puste pole = wartosc domyslna */ if (k === 'tags') v = String(v).split(',').map((x) => x.trim()).filter(Boolean);
     if (k === 'el-add') { if (!v) return; const L = (this._aHsGet(T, p) || []).slice(); if (L.indexOf(v) < 0) L.push(v); this._aHsSet(T, p, L); }
     else if (i != null) { const L = JSON.parse(JSON.stringify(this._aHsGet(T, p) || [])); if (j != null) { if (!Array.isArray(L[i])) L[i] = L[i] == null ? [] : [L[i]]; if (L[i][j] === undefined && v === '') return; L[i][j] = v; } else L[i] = v; this._aHsSet(T, p, L); }
@@ -67,6 +67,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aHsAct(a, ds) {
     const H = this._aHs, T = this._aHsTgt(), p = ds.p, L = () => JSON.parse(JSON.stringify((T && this._aHsGet(T, p)) || []));
     if (a === 'tab') { if (H.tab === 'json' && H.json != null && !this._aHsJson()) return; H.tab = ds.v; H.room = null; this._aHsDraw(); if (ds.v === 'bak') this._aHsBak(); return; }
+    if (a === 'hh') { this._aHhAct(ds); return; }   /* domownicy (household.js) */
     if (this._aRbAct(a, ds)) return;   /* zdjecie pokoju (roompic.js) */
     if (a === 'room') { H.imgG = ''; H.room = +ds.v; this._aHsDraw(); this._aHsTop(); return; }
     if (a === 'rooms') { H.room = null; this._aHsDraw(); return; }
@@ -90,7 +91,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aHsSave() {
     const H = this._aHs; if (H.busy) return; if (H.json != null && !this._aHsJson()) return; if (AO_CF.off) { H.msg = 'Integracja Aurora One nie ma jeszcze nowego API – zrestartuj Home Assistanta po aktualizacji.'; this._aHsFoot(); return; }
     H.busy = 1; H.msg = 'Zapisuję…'; this._aHsFoot(); const m = {type: 'aurora_one/config/set', dashboard: AO_CF.dash || aoCfgDash(), cfg: H.d, src: 'editor'}; if (H.rev != null) m.rev = H.rev;
-    this._hass.callWS(m).then((r) => { H.busy = 0; H.rev = r.rev; H.dirty = false; H.msg = 'Zapisano'; this._pToast('Zapisano ustawienia domu'); this._aHsFoot(); })
+    this._hass.callWS(m).then((r) => { H.busy = 0; H.rev = r.rev; H.dirty = false; H.msg = 'Zapisano'; this._pToast('Zapisano ustawienia domu'); this._aHsFoot(); if (H.tab === 'house') this._aHsDraw(); })
       .catch((e) => { H.busy = 0; H.msg = (e && e.code === 'conflict') ? 'Ustawienia zmieniły się na innym urządzeniu. „Odrzuć zmiany” wczyta aktualne.' : 'Nie udało się zapisać: ' + ((e && e.message) || e); this._aHsFoot(); }); },
   async _aHsYaml() {   /* usuniecie z YAML kart Aurora One pol przeniesionych do integracji (cfg i opcje); kopia calej konfiguracji dashboardu w system_data */
     const H = this._aHs, h = this._hass, dash = AO_CF.dash || aoCfgDash(), C = AO_CF.c; if (!C || H.busy) return; H.busy = 1; H.msg = 'Czyszczę YAML…'; this._aHsFoot();
@@ -138,6 +139,7 @@ Object.assign(AuroraOneCard.prototype, {
     else if (H.tab === 'json') body = `<div class="aohsc"><div class="aohsm">Cała konfiguracja domu (także pola bez formularza: paliwo, Guard, przypomnienia, serwer, zdarzenia…). Zmiany zatwierdza „Zapisz”.</div><textarea data-hj spellcheck="false">${esc(H.json != null ? H.json : JSON.stringify(d, null, 2))}</textarea></div>`;
     else if (H.tab === 'bak') body = `<div class="aohsc"><div class="aohsm">Każdy zapis zostawia kopię poprzedniej wersji (20 ostatnich). Przywrócenie też tworzy kopię – można je cofnąć.</div><div class="aohsl">${H.bak == null ? '<div class="aohsm">Wczytuję…</div>' : H.bak.length ? H.bak.map((b) => `<div class="aohsi"><ha-icon icon="mdi:history"></ha-icon><b>${esc(new Date(b.at * 1000).toLocaleString(AO_LNG === 'en' ? 'en-GB' : 'pl-PL'))}</b><small>${esc({migration: 'z YAML', editor: 'edytor', restore: 'przywrócenie', wizard: 'kreator', options: 'integracja', api: 'API'}[b.src] || b.src)} · ${b.rooms} pok. · wersja ${b.rev}</small><button class="aohsb" data-hs="restore" data-v="${b.at}">${H.ask === 'res' + b.at ? 'Na pewno?' : 'Przywróć'}</button></div>`).join('') : '<div class="aohsm">Brak kopii – pojawią się po pierwszej zmianie.</div>'}</div></div>`;
     else if (H.tab === 'views') body = this._aHsVwH(d);
+    else if (H.tab === 'house') body = this._aHhH(d);
     else if (H.tab === 'lmenu') body = this._aHsLmH(d);
     else if (H.tab === 'lview') body = this._aHsLvH(d);
     else body = `<div class="aohsc"><div class="aohsf">${(AOHS_F[H.tab] || []).map((F) => this._aHsFld(d, F)).join('')}</div></div>`;

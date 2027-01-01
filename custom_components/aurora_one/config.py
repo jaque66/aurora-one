@@ -17,6 +17,7 @@ API WebSocket (karta, panel, edytor):
   aurora_one/config/migrate    {dashboard, cfg, opts?}         (administrator) - tylko gdy nie ma jeszcze konfiguracji
   aurora_one/config/backups    {dashboard}                     -> lista kopii (bez tresci)
   aurora_one/config/restore    {dashboard, at}                 (administrator)
+  aurora_one/layout/set        {dashboard, value}              (administrator albo osoba z prawem do ukladania: cfg.household[<konto>].edit)
   aurora_one/config/list                                       -> dashboardy z konfiguracja (dla panelu)
   aurora_one/config/delete     {dashboard}                     (administrator) - po usunieciu dashboardu; kopie zostaja
 """
@@ -114,7 +115,7 @@ async def async_setup_config(hass: HomeAssistant) -> ConfigStore:
     cs = ConfigStore(hass)
     await cs.async_load()
     data["config"] = cs
-    for cmd in (ws_get, ws_subscribe, ws_set, ws_migrate, ws_backups, ws_restore, ws_list, ws_delete):
+    for cmd in (ws_get, ws_subscribe, ws_set, ws_migrate, ws_backups, ws_restore, ws_list, ws_delete, ws_layout_set):
         websocket_api.async_register_command(hass, cmd)
     return cs
 
@@ -206,3 +207,36 @@ def ws_list(hass: HomeAssistant, connection, msg) -> None:
 @websocket_api.async_response
 async def ws_delete(hass: HomeAssistant, connection, msg) -> None:
     connection.send_result(msg["id"], {"deleted": await _cs(hass).async_delete(msg["dashboard"])})
+
+
+def may_edit_layout(cs: ConfigStore, dash: str, user: Any) -> bool:
+    """Uklad zmienia administrator albo konto z `edit: true` w ustawieniach tego dashboardu (zapisuje je tylko administrator)."""
+    if user is None:
+        return False
+    if user.is_admin:
+        return True
+    people = ((cs.data["dash"].get(dash) or {}).get("cfg") or {}).get("household")
+    me = people.get(user.id) if isinstance(people, dict) else None
+    return isinstance(me, dict) and me.get("edit") is True
+
+
+@websocket_api.websocket_command({vol.Required("type"): "aurora_one/layout/set", vol.Required("dashboard"): DASH, vol.Required("value"): dict})
+@websocket_api.async_response
+async def ws_layout_set(hass: HomeAssistant, connection, msg) -> None:
+    """Zapis ukladu dashboardu przez osobe bez uprawnien administratora (poprzednia wersja trafia do kopii)."""
+    dash = msg["dashboard"]
+    if not may_edit_layout(_cs(hass), dash, connection.user):
+        connection.send_error(msg["id"], websocket_api.ERR_UNAUTHORIZED, "no permission to edit the layout")
+        return
+    from homeassistant.components.frontend.storage import async_system_store
+
+    store = await async_system_store(hass)
+    old = store.data.get(f"aurora_layout:{dash}")
+    if isinstance(old, dict) and old and old != msg["value"]:
+        prev = store.data.get(f"aurora_bak:{dash}")
+        prev = list(prev) if isinstance(prev, list) else []
+        if not prev or not isinstance(prev[0], dict) or prev[0].get("v") != old:
+            prev.insert(0, {"t": int(time.time() * 1000), "u": connection.user.name or "", "v": old})
+            await store.async_set_item(f"aurora_bak:{dash}", prev[:10])
+    await store.async_set_item(f"aurora_layout:{dash}", msg["value"])
+    connection.send_result(msg["id"])

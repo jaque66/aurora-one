@@ -4,6 +4,15 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.6.0 (w przygotowaniu)
+
+**Restart Home Assistanta:** potrzebny – ta wersja zmienia także część integracji.
+
+- **Domownicy** (Ustawienia domu → Domownicy): każde konto Home Assistanta może mieć własną listę widoków w menu, własny dock i stronę startową (widok albo pokój). Osoba bez zmian widzi dashboard wspólny. Ukrycie widoku porządkuje menu i nie zastępuje uprawnień Home Assistanta.
+- **Prawo do zmiany układu** dla wybranej osoby bez konta administratora. Sprawdza je integracja, a poprzedni układ trafia do kopii. Na początku nikt poza administratorami go nie ma.
+- **Zobacz jako ta osoba:** administrator ogląda dashboard tak, jak widzi go wybrany domownik. Pasek u góry kończy podgląd.
+- **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.
+
 ## 2.5.0 (w przygotowaniu)
 
 - **Widok System** (tylko administrator): aktualizacje z opisem zmian, postępem i kopią zapasową przed instalacją (domyślnie włączona), pomijanie wersji; lista kopii zapasowych z rozmiarem i miejscem zapisu, termin następnej i „Utwórz teraz”; naprawy, integracje z błędem z przyciskiem „Wczytaj ponownie”; dziennik błędów i ostrzeżeń; procesor, pamięć i dysk. Każda czynność wymaga potwierdzenia. Przywracanie kopii, dodatki i restart całego komputera zostają w Home Assistancie.

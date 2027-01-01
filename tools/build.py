@@ -28,7 +28,7 @@ FORBIDDEN = [x.strip() for x in open(_FL, encoding='utf-8').read().splitlines() 
 
 
 def build(ver):
-    s = ''.join(open(os.path.join(ROOT, 'src', f), encoding='utf-8').read() + '\n' for f in ('i18n.js', 'i18n-en-1.js', 'i18n-en-2.js', 'theme.js', 'aurora-one.js', 'tiles.js', 'editor.js', 'wizard.js', 'rooms.js', 'home.js', 'health.js', 'bg.js', 'roompic.js', 'viewart.js', 'touch.js', 'pack.js', 'sport.js', 'now.js', 'why.js', 'qr.js', 'preset.js', 'gdweek.js', 'week.js', 'lights.js', 'people.js', 'cams.js', 'search.js', 'energy.js', 'devwin.js', 'autom.js', 'devs.js', 'system.js', 'kid.js', 'kidcard.js', 'panel.js'))   # jezyk (slownik EN) + karta + edytor + kreator + panel integracji
+    s = ''.join(open(os.path.join(ROOT, 'src', f), encoding='utf-8').read() + '\n' for f in ('i18n.js', 'i18n-en-1.js', 'i18n-en-2.js', 'theme.js', 'aurora-one.js', 'tiles.js', 'editor.js', 'wizard.js', 'rooms.js', 'home.js', 'household.js', 'health.js', 'bg.js', 'roompic.js', 'viewart.js', 'touch.js', 'pack.js', 'sport.js', 'now.js', 'why.js', 'qr.js', 'preset.js', 'gdweek.js', 'week.js', 'lights.js', 'people.js', 'cams.js', 'search.js', 'energy.js', 'devwin.js', 'autom.js', 'devs.js', 'system.js', 'kid.js', 'kidcard.js', 'panel.js'))   # jezyk (slownik EN) + karta + edytor + kreator + panel integracji
     bad = [p for p in FORBIDDEN if re.search(p, s)]
     if bad:
         raise SystemExit('dane prywatne w zrodle: ' + ', '.join(bad))
