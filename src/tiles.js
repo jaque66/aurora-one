@@ -71,7 +71,7 @@ const AO_TS = {
     {t: 'note', sub: 'Temperatura, wilgotność, stan i prognoza godzinowa na banerze z tej encji.', ind: true, show: (p) => p.bw !== false},
     {k: 'te', t: 'ent', l: 'Czujnik temperatury', re: /^sensor\./, f: (o) => o.attributes.device_class === 'temperature', e: 'z encji pogody / domyślny', ind: true, show: (p) => p.bw !== false},
     {k: 'he', t: 'ent', l: 'Czujnik wilgotności', re: /^sensor\./, f: (o) => o.attributes.device_class === 'humidity', e: 'z encji pogody / domyślny', ind: true, show: (p) => p.bw !== false},
-    {k: 'bt', t: 'bool', l: 'Przełącznik jasny / ciemny', d: true}, {k: 'bs', t: 'bool', l: 'Przycisk ludka z łopatą (Zima) / Mikołaja (Święta)'}],
+    {k: 'bt', t: 'bool', l: 'Przełącznik jasny / ciemny (Zima: opady śniegu)', d: true}, {k: 'bs', t: 'bool', l: 'Przycisk ludka z łopatą (Zima) / Mikołaja (Święta)'}],
   rooms: [{k: 'n', t: 'text', l: 'Nagłówek (opcjonalnie)', ph: 'np. Pokoje'}, {k: 'sty', t: 'sel', l: 'Wygląd pokoi', o: [['c', 'Klasyczny'], ['m', 'Nowoczesny']], e: 'Kafelkowy'},
     {k: 'bgp', t: 'sel', l: 'Zdjęcie pokoju w tle', o: [['1', 'delikatne'], ['2', 'wyraźne']], e: 'wyłączone'},
     {t: 'row', r: [{k: 'mw', t: 'num', int: true, l: 'Szerokość pokoju (px)', d: 170, min: 120, max: 400}, {k: 'mh', t: 'num', int: true, l: 'Wysokość pokoju (px)', d: 116, min: 70, max: 300}]},
