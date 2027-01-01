@@ -4,7 +4,41 @@
 
 Stable releases of Aurora One since 2.0.0, each including the changes from its test versions. Test versions (`-beta.N`, `-rc.N`) and older releases are described in the [Polish changelog](CHANGELOG.md). Version numbers since 2.1: a fix raises the third digit (2.1.1), new features raise the second one (2.2).
 
-**About restarts:** after every update the Marketplace says that a Home Assistant restart is required, even when only the card has changed. Each entry below says whether a restart is really needed. Since 2.2.0 Aurora One also shows it to administrators in **System health → Overview**.
+**About restarts:** after every update the Marketplace says that a Home Assistant restart is required, even when only the card has changed. Each entry below says whether a restart is really needed. Since 2.2.0 Aurora One also shows it to administrators in **System** (before 2.6: System health).
+
+## 2.6.0 (2027-01-01)
+
+**Home Assistant restart:** needed – this version also changes the integration part.
+
+**System**
+
+- **The System view** replaces System health. In one place: updates with release notes, progress and a backup before installing (on by default), skipping a version, backups with “Create now”, repairs, failing integrations, the log, processor, memory and disk, low batteries, offline devices and entity clean-up. Notifications and old shortcuts open System. Restoring backups, add-ons and restarting the whole computer stay in Home Assistant.
+- **Restart needed:** after an integration is installed, updated or removed through the Marketplace (or by hand), Aurora One tells the administrator that Home Assistant has to be restarted and which integration is waiting for it – in the notifications and in the System view.
+- **Safe Home Assistant restart:** the configuration is checked first, and the restart does not happen when there is an error or a backup or update is running. The waiting screen disappears by itself once the home is back.
+- **Permissions:** only an administrator can run updates, backups, restarts and clean-up; other accounts see a read-only view of updates, batteries and devices. On devices that ask for a code in Aurora Guard, the same code protects the administrator actions in System.
+
+**Household and Settings**
+
+- **Household** (Settings → Household): each Home Assistant account can have its own list of views in the menu, its own dock and start page (a view or a room). A person without changes sees the shared dashboard. Hiding a view tidies up the menu and does not replace Home Assistant permissions.
+- **The right to change the layout** for a chosen person without an administrator account. The integration checks it and the previous layout is kept as a backup. At first only administrators have it.
+- **View as this person:** the administrator sees the dashboard the way the chosen person does. The bar at the top ends the preview.
+- **Settings matched to the account:** a list of sections on the left and one open section – Mine, Appearance, This device, Information, and for administrators also Home settings and Household. Home settings are no longer a separate view, and the climate alarm thresholds are there in the “Climate and air” tab. The Save and Cancel buttons are below the list of sections.
+- **Mine:** everyone chooses their own start page, dock and views in the menu. Views hidden by the administrator cannot be brought back.
+- **Shared screen** (Household → account): on the account of a wall tablet, Settings show only the appearance, this device and information.
+
+**Appearance**
+
+- **View drawings in the Material You theme** (also in an own theme based on it): flat, without glow and waves, in shades of the chosen accent, in light and dark mode.
+- **Winter theme:** a snowflake button in the banner and in Settings (Appearance) turns the falling snow and the snowdrifts on and off. It replaces the Light / dark choice, which this theme does not support.
+- **Christmas theme:** Settings no longer show the Light / dark choice, which this theme does not support.
+- **Screensaver in the Winter and Christmas themes:** the theme's snow no longer falls there, you see the real weather.
+- **Tabs in views** (School, Tasks, Calendar, TV guide, Sport, People, System, Energy, Automations, Devices): the selected one is marked the same way as in Settings.
+
+**Fixes**
+
+- **People and Settings:** on a tablet and computer only the list on the right scrolls, while the picture and the map or the list of sections stay in place.
+- **Open views on a tablet:** the content no longer disappears after several changes in a row, and views with an animated background run more smoothly.
+- **Room and Multimedia drawing:** the notes also blink for TVs and set-top boxes that only report the “on” state.
 
 ## 2.4.1 (2026-12-31)
 

@@ -4,36 +4,39 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.6.0 (w przygotowaniu)
+## 2.6.0 (2027-01-01)
 
 **Restart Home Assistanta:** potrzebny – ta wersja zmienia także część integracji.
+
+**System**
+
+- **Widok System** zastępuje Zdrowie systemu. W jednym miejscu są: aktualizacje z opisem zmian, postępem i kopią zapasową przed instalacją (domyślnie włączona), pomijanie wersji, kopie zapasowe z „Utwórz teraz”, naprawy, integracje z błędem, dziennik, procesor, pamięć i dysk, słabe baterie, urządzenia offline i porządki w encjach. Powiadomienia i dawne skróty otwierają System. Przywracanie kopii, dodatki i restart całego komputera zostają w Home Assistancie.
+- **Potrzebny restart:** po instalacji, aktualizacji lub usunięciu integracji z Marketplace (albo wgranej ręcznie) Aurora One pokazuje administratorowi, że trzeba uruchomić ponownie Home Assistanta, i podaje, która integracja na to czeka – w powiadomieniach i w widoku System.
+- **Bezpieczny restart Home Assistanta:** najpierw sprawdzana jest konfiguracja, a przy błędzie, trwającej kopii lub aktualizacji restart się nie odbędzie. Ekran oczekiwania znika sam, gdy dom wróci do pracy.
+- **Uprawnienia:** aktualizacje, kopie, restart i porządki może wykonać tylko administrator, pozostałe konta widzą podgląd aktualizacji, baterii i urządzeń. Na urządzeniach, które pytają o kod w Aurora Guard, czynności administratora w widoku System chroni ten sam kod.
+
+**Domownicy i Ustawienia**
 
 - **Domownicy** (Ustawienia → Domownicy): każde konto Home Assistanta może mieć własną listę widoków w menu, własny dock i stronę startową (widok albo pokój). Osoba bez zmian widzi dashboard wspólny. Ukrycie widoku porządkuje menu i nie zastępuje uprawnień Home Assistanta.
 - **Prawo do zmiany układu** dla wybranej osoby bez konta administratora. Sprawdza je integracja, a poprzedni układ trafia do kopii. Na początku nikt poza administratorami go nie ma.
 - **Zobacz jako ta osoba:** administrator ogląda dashboard tak, jak widzi go wybrany domownik. Pasek u góry kończy podgląd.
-- **Rysunki widoków w motywie Material You** (także we własnym motywie na jego bazie): płaskie, bez poświaty i fal, w odcieniach wybranego akcentu. Zmieniają się razem z kolorem i trybem jasnym lub ciemnym.
-- **Ustawienia dopasowane do konta.** Zamiast wszystkiego naraz jest lista działów i jeden otwarty dział: Moje, Wygląd, To urządzenie, Informacje, a u administratora także Dom i Domownicy. Progi alarmów klimatu są teraz w dziale Dom.
-- **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci. Przyciski Zapisz, Anuluj i Domyślnie (powrót do ustawień wspólnych) są pod menu działów, tak samo w dziale Domownicy.
+- **Ustawienia dopasowane do konta:** lista działów po lewej i jeden otwarty dział – Moje, Wygląd, To urządzenie, Informacje, a u administratora także Ustawienia domu i Domownicy. Ustawienia domu nie są już osobnym widokiem, a progi alarmów klimatu są w nich w zakładce „Klimat i powietrze”. Przyciski Zapisz i Anuluj są pod listą działów.
+- **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci.
 - **Wspólny ekran** (Domownicy → konto): na koncie tabletu na ścianie Ustawienia pokazują tylko wygląd, to urządzenie i informacje.
-- **Ustawienia domu** są teraz działem w Ustawieniach, a nie osobnym widokiem: sześć grup u góry formularza, Zapisz i Anuluj pod menu po lewej. Niezapisane zmiany zostają przy przechodzeniu między działami. Progi alarmów klimatu są w zakładce „Klimat i powietrze”.
-- **Ustawienia:** lista działów ma takie samo tło jak pozostałe kafelki w każdym motywie.
-- **Zdrowie systemu jest teraz częścią widoku System.** Kopie, aktualizacje, naprawy, integracje i dysk są w jednym miejscu, doszły słabe baterie i urządzenia offline, a porządki w encjach mają własną zakładkę. Powiadomienia i dawne skróty otwierają System.
-- **System dla każdego konta:** osoba bez uprawnień administratora widzi podgląd aktualizacji, baterii i urządzeń, a aktualizacje, kopie, restart i porządki może wykonać tylko administrator. Widok można ukryć w Domownikach.
-- **Osoby i Ustawienia:** na tablecie i komputerze przewija się sama lista po prawej, a grafika oraz mapa lub menu działów zostają na miejscu.
-- **Potrzebny restart:** po instalacji, aktualizacji lub usunięciu integracji z Marketplace (albo wgranej ręcznie) Aurora pokazuje, że trzeba uruchomić ponownie Home Assistanta, i podaje, która integracja na to czeka. Komunikat jest w powiadomieniach i w widoku System, razem z przyciskiem restartu. Widzi go tylko administrator.
-- **Motyw Zima:** przycisk ze śnieżynką w banerze i w Ustawieniach (Wygląd) włącza i wyłącza padający śnieg razem z zaspami na dole ekranu. Zastępuje wybór Jasny / ciemny, którego ten motyw nie obsługuje. Na wygaszaczu śnieg z motywu już nie pada – widać tam tylko prawdziwą pogodę.
-- **Motyw Święta:** w Ustawieniach nie ma już wyboru Jasny / ciemny, którego ten motyw nie obsługuje, a na wygaszaczu zostają lampki i Mikołaj, bez śniegu z motywu.
-- **System:** przycisk „Opis zmian” pokazuje treść opisu aktualizacji (wcześniej zamiast niej nic się nie pojawiało).
+
+**Wygląd**
+
+- **Rysunki widoków w motywie Material You** (także we własnym motywie na jego bazie): płaskie, bez poświaty i fal, w odcieniach wybranego akcentu, w trybie jasnym i ciemnym.
+- **Motyw Zima:** przycisk ze śnieżynką w banerze i w Ustawieniach (Wygląd) włącza i wyłącza padający śnieg razem z zaspami. Zastępuje wybór Jasny / ciemny, którego ten motyw nie obsługuje.
+- **Motyw Święta:** w Ustawieniach nie ma już wyboru Jasny / ciemny, którego ten motyw nie obsługuje.
+- **Wygaszacz w motywach Zima i Święta:** śnieg z motywu już na nim nie pada, widać prawdziwą pogodę.
 - **Zakładki w widokach** (Szkoła, Zadania, Kalendarz, Program TV, Sport, Osoby, System, Energia, Automatyzacje, Urządzenia): wybrana jest zaznaczona tak samo jak w Ustawieniach.
-- **Otwarte widoki na tablecie:** treść (np. Ustawienia domu) nie znika już po kilku zmianach pod rząd, a widoki z animowanym tłem działają płynniej.
+
+**Poprawki**
+
+- **Osoby i Ustawienia:** na tablecie i komputerze przewija się sama lista po prawej, a grafika oraz mapa lub lista działów zostają na miejscu.
+- **Otwarte widoki na tablecie:** treść nie znika już po kilku zmianach pod rząd, a widoki z animowanym tłem działają płynniej.
 - **Rysunek pokoju i widoku Multimedia:** nutki mrugają także przy telewizorach i dekoderach, które zgłaszają tylko stan „włączony”.
-- **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.
-
-## 2.5.0 (w przygotowaniu)
-
-- **Widok System** (tylko administrator): aktualizacje z opisem zmian, postępem i kopią zapasową przed instalacją (domyślnie włączona), pomijanie wersji; lista kopii zapasowych z rozmiarem i miejscem zapisu, termin następnej i „Utwórz teraz”; naprawy, integracje z błędem z przyciskiem „Wczytaj ponownie”; dziennik błędów i ostrzeżeń; procesor, pamięć i dysk. Każda czynność wymaga potwierdzenia. Przywracanie kopii, dodatki i restart całego komputera zostają w Home Assistancie.
-- **Bezpieczny restart Home Assistanta** z widoku System: najpierw sprawdzana jest konfiguracja, a przy błędzie, trwającej kopii lub aktualizacji restart się nie odbędzie. Ekran oczekiwania znika sam, gdy dom wróci do pracy.
-- **Kod PIN:** na urządzeniach, które pytają o kod w Aurora Guard, widok System chroni ten sam kod. Po wyjściu z widoku albo po 10 minutach trzeba podać go znowu.
 
 ## 2.4.1 (2026-12-31)
 
