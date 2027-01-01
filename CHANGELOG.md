@@ -4,6 +4,13 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
+## 2.6.1 (2027-01-01)
+
+**Restart Home Assistanta:** niepotrzebny przy aktualizacji z 2.6.0 – zmieniła się tylko karta, wystarczy odświeżyć stronę. Przy aktualizacji ze starszej wersji potrzebny.
+
+- **Ustawienia → Moje:** działa zapisywanie własnego docka, strony startowej i listy widoków, a także powrót do ustawień wspólnych („Domyślnie”, „Wróć do wspólnego”). W 2.6.0 przycisk Zapisz niczego nie zapisywał.
+- **Dock:** ikona otwartego widoku podświetla się także wtedy, gdy widok (np. Pogoda) jest ułożony z kafelków w edytorze.
+
 ## 2.6.0 (2027-01-01)
 
 **Restart Home Assistanta:** potrzebny – ta wersja zmienia także część integracji.

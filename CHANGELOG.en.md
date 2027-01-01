@@ -6,6 +6,13 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 
 **About restarts:** after every update the Marketplace says that a Home Assistant restart is required, even when only the card has changed. Each entry below says whether a restart is really needed. Since 2.2.0 Aurora One also shows it to administrators in **System** (before 2.6: System health).
 
+## 2.6.1 (2027-01-01)
+
+**Home Assistant restart:** not needed when updating from 2.6.0 – only the card has changed, refreshing the page is enough. Needed when updating from an older version.
+
+- **Settings → Mine:** saving your own dock, start page and list of views works, and so does going back to the shared settings (“Default”, “Back to the shared one”). In 2.6.0 the Save button did not save anything.
+- **Dock:** the icon of the open view is highlighted also when the view (e.g. Weather) is built from tiles in the editor.
+
 ## 2.6.0 (2027-01-01)
 
 **Home Assistant restart:** needed – this version also changes the integration part.

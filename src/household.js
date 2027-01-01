@@ -70,7 +70,7 @@ Object.assign(AuroraOneCard.prototype, {
     this._usT = t; V.querySelectorAll('.usn [data-a="ustab"]').forEach((x) => x.classList.toggle('on', x.dataset.v === t)); { const n = V.querySelector('.usl'); if (n) { n.classList.toggle('me', t === 'm'); n.classList.toggle('hh', t === 'h' || t === 'd'); } }
     V.querySelectorAll('.usg section').forEach((x) => x.classList.toggle('on', x.classList.contains('us-' + t))); if (t === 'h' && H) H.hh = null; this._aUsHh(); V.scrollTop = 0; { const r = V.querySelector('.usr'); if (r) r.scrollTop = 0; } this._pg.vb = null; },
   _aUsHh(fresh) {   /* Ustawienia -> Domownicy i Ustawienia domu: jeden formularz (wspolne niezapisane zmiany) w prawej kolumnie; po przerysowaniu widoku wraca ten sam element */
-    const vb = this.shadowRoot.getElementById('vb'), t = this._usT, p = vb && vb.querySelector(t === 'h' ? '#ushh' : t === 'd' ? '#usdo' : '#-'), H = this._aHs; if (!p) return;
+    const vb = this.shadowRoot.getElementById('vb'), t = this._usT, p = vb && (t === 'h' || t === 'd') ? vb.querySelector(t === 'h' ? '#ushh' : '#usdo') : null, H = this._aHs; if (!p) return;
     if (!H || !H.inl || (fresh && !H.dirty)) { const n = document.createElement('div'); n.className = 'aohsv'; p.replaceChildren(n); this._aHsMount(n, t); return; }
     if (H.el.parentNode !== p) p.replaceChildren(H.el); const n = t === 'h' ? 'house' : this._aHsTabN || (H.tab === 'house' ? H.dt : H.tab) || 'rooms'; this._aHsTabN = '';
     if (H.inl !== t || n !== H.tab) { if (H.tab !== 'house') H.dt = H.tab; H.inl = t; H.tab = n; H.room = null; H.msg = ''; } this._aHsDraw(); if (n === 'bak' && !H.bak) this._aHsBak(); },
