@@ -11,6 +11,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Domownicy** (Ustawienia domu → Domownicy): każde konto Home Assistanta może mieć własną listę widoków w menu, własny dock i stronę startową (widok albo pokój). Osoba bez zmian widzi dashboard wspólny. Ukrycie widoku porządkuje menu i nie zastępuje uprawnień Home Assistanta.
 - **Prawo do zmiany układu** dla wybranej osoby bez konta administratora. Sprawdza je integracja, a poprzedni układ trafia do kopii. Na początku nikt poza administratorami go nie ma.
 - **Zobacz jako ta osoba:** administrator ogląda dashboard tak, jak widzi go wybrany domownik. Pasek u góry kończy podgląd.
+- **Rysunki widoków w motywie Material You** (także we własnym motywie na jego bazie): płaskie, bez poświaty i fal, w odcieniach wybranego akcentu. Zmieniają się razem z kolorem i trybem jasnym lub ciemnym.
 - **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.
 
 ## 2.5.0 (w przygotowaniu)
