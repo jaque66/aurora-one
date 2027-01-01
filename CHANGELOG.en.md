@@ -12,6 +12,7 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 
 - **Settings → Mine:** saving your own dock, start page and list of views works, and so does going back to the shared settings (“Default”, “Back to the shared one”). In 2.6.0 the Save button did not save anything.
 - **English version:** the missing translations in System → Clean-up added.
+- **Home pulse:** the open window no longer flickers – only the row whose value has changed is refreshed.
 - **Dock:** the icon of the open view is highlighted also when the view (e.g. Weather) is built from tiles in the editor.
 
 ## 2.6.0 (2027-01-01)

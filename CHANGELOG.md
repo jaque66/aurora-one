@@ -10,6 +10,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 
 - **Ustawienia → Moje:** działa zapisywanie własnego docka, strony startowej i listy widoków, a także powrót do ustawień wspólnych („Domyślnie”, „Wróć do wspólnego”). W 2.6.0 przycisk Zapisz niczego nie zapisywał.
 - **Wersja angielska:** uzupełnione tłumaczenia w System → Porządki.
+- **Puls domu:** otwarte okno nie mruga – odświeża się tylko wiersz, w którym zmieniła się wartość.
 - **Dock:** ikona otwartego widoku podświetla się także wtedy, gdy widok (np. Pogoda) jest ułożony z kafelków w edytorze.
 
 ## 2.6.0 (2027-01-01)

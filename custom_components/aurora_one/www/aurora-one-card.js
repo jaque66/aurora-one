@@ -5035,9 +5035,11 @@ class AuroraPulseCard extends AuroraBase {
     }
     if (kind === 'light' || kind === 'mplayer') { const q = kind === 'light' ? this._lE : this._mpE; if (this._hass.states[q]) h += this._aDwHist(q, this._hass.states[q]).replace('class="vc gl"', 'class="vc gl" style="margin:10px 0"'); }   /* 2.4: historia takze w oknie swiatla i odtwarzacza */
     if (kind === 'light' || kind === 'ent' || kind === 'mplayer') h += this._aWhyH(kind === 'light' ? this._lE : kind === 'ent' ? this._miE : this._mpE);   /* 2.2: Dlaczego? */
+    if (kind === 'status' && this._tb && this._pStyle() === 'bento') h = '<button class="bk gl shbk" data-a="closeov" aria-label="Wstecz"><ha-icon icon="mdi:arrow-left"></ha-icon></button>' + h;   /* Kafelki: Puls domu na caly ekran ze strzalka powrotu */   /* przed porownaniem z _shH - inaczej okno przebudowywalo sie przy kazdym odswiezeniu */
+    if (kind === 'status') { h = aoIc(h); this._aIcH(); }   /* znane ikony od razu, bez doczytywania przez ha-icon */
     const live = this._ovK === 'sheet' && this._shF === kind;
     if (live && this._shH === h) return;   /* bez zmian: nie przebudowuj panelu (to powodowalo mruganie) */
-    if (kind === 'status' && this._tb && this._pStyle() === 'bento') h = '<button class="bk gl shbk" data-a="closeov" aria-label="Wstecz"><ha-icon icon="mdi:arrow-left"></ha-icon></button>' + h;   /* Kafelki: Puls domu na caly ekran ze strzalka powrotu */
+    if (live && kind === 'status') { const t0 = document.createElement('template'), t1 = document.createElement('template'); t0.innerHTML = this._shH; t1.innerHTML = h; const A = [...t0.content.children], B = [...t1.content.children], C = [...sh.children]; if (A.length === B.length && B.length === C.length) { B.forEach((n, q) => { if (A[q].outerHTML !== n.outerHTML) C[q].replaceWith(n); }); this._shH = h; sh.classList.remove('an'); return; } }   /* zmieniona wartosc: wymiana tylko tego wiersza, reszta okna nie mruga */
     this._shH = h; const y = live ? sh.scrollTop : 0; sh.innerHTML = h; this._shF = kind; sh.classList.toggle('shl', kind === 'lights'); sh.classList.toggle('shs', kind === 'status'); this.shadowRoot.getElementById('root').classList.toggle('shso', kind === 'status'); sh.classList.toggle('an', !live); if (live) { sh.scrollTop = y; return; } sh.querySelectorAll('.lp, .row, .iw, .ev, .vc, .tk, h2').forEach((el, i) => el.style.setProperty('--i', Math.min(i, 14))); this._pOv('sheet');
   }
   /* ---------- widoki ---------- */
