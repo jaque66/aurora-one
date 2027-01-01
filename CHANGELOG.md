@@ -15,11 +15,13 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Ustawienia dopasowane do konta.** Zamiast wszystkiego naraz jest lista działów i jeden otwarty dział: Moje, Wygląd, To urządzenie, Informacje, a u administratora także Dom i Domownicy. Progi alarmów klimatu są teraz w dziale Dom.
 - **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci. Przyciski Zapisz, Anuluj i Domyślnie (powrót do ustawień wspólnych) są pod menu działów, tak samo w dziale Domownicy.
 - **Wspólny ekran** (Domownicy → konto): na koncie tabletu na ścianie Ustawienia pokazują tylko wygląd, to urządzenie i informacje.
-- **Ustawienia domu** są podzielone na sześć grup zamiast piętnastu zakładek w jednym pasku.
+- **Ustawienia domu** mają ten sam układ co Ustawienia: sześć grup i przyciski Zapisz oraz Anuluj po lewej, a formularz po prawej (zamiast piętnastu zakładek i wędrującego paska).
 - **Ustawienia:** lista działów ma takie samo tło jak pozostałe kafelki w każdym motywie.
 - **Zdrowie systemu jest teraz częścią widoku System.** Kopie, aktualizacje, naprawy, integracje i dysk są w jednym miejscu, doszły słabe baterie i urządzenia offline, a porządki w encjach mają własną zakładkę. Powiadomienia i dawne skróty otwierają System.
 - **System dla każdego konta:** osoba bez uprawnień administratora widzi podgląd aktualizacji, baterii i urządzeń, a aktualizacje, kopie, restart i porządki może wykonać tylko administrator. Widok można ukryć w Domownikach.
 - **Osoby i Ustawienia:** na tablecie i komputerze przewija się sama lista po prawej, a grafika oraz mapa lub menu działów zostają na miejscu.
+- **Otwarte widoki na tablecie:** treść (np. Ustawienia domu) nie znika już po kilku zmianach pod rząd, a widoki z animowanym tłem działają płynniej.
+- **Rysunek pokoju i widoku Multimedia:** nutki mrugają także przy telewizorach i dekoderach, które zgłaszają tylko stan „włączony”.
 - **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.
 
 ## 2.5.0 (w przygotowaniu)

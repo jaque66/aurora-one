@@ -83,7 +83,7 @@ const YAML = {type: 'custom:aurora-one-card', cfg: M.CFG, studio_theme: 'dark', 
 { __E(); /* 9. Ustawienia domu: edycja i zapis do integracji */
   const win = M.makeWindow(1280, 800); load(win); const I = fakeInt({cfg: JSON.parse(JSON.stringify(M.CFG)), opts: {}, rev: 4, at: 100, src: 'migration'}); const card = mk(win, I, true, {type: 'custom:aurora-one-card'}); await wait(400);
   card._pOpen('dom'); await wait(300); const R = card.shadowRoot, q = (s2) => R.querySelector(s2), clk = (s2) => { const b = q(s2); if (!b) throw new Error('brak ' + s2); b.click(); };
-  check('widok Ustawienia domu', !!q('.aohs .aohst') && /Salon/.test(q('.aohs').textContent), (q('#vb') || {}).textContent ? q('#vb').textContent.slice(0, 80) : 'pusty');
+  check('widok Ustawienia domu', !!q('.usl .aohsg') && !!q('.usact.d [data-hs="save"]') && !q('.aohsft') && /Salon/.test(q('.aohs').textContent), (q('#vb') || {}).textContent ? q('#vb').textContent.slice(0, 80) : 'pusty');
   clk('[data-hs="tab"][data-v="out"]'); await wait(50); const inp = q('[data-hf="out.t"]'); inp.value = 'sensor.wilg'; inp.dispatchEvent(new win.Event('change', {bubbles: true})); await wait(50);
   check('zmiana pola + podpowiedź nazwy', card._aHs.d.out.t === 'sensor.wilg' && card._aHs.dirty && /wilg/.test((q('[data-hf="out.t"]').nextElementSibling || {}).textContent || ''), (q('[data-hf="out.t"]').nextElementSibling || {}).textContent);
   check('lista podpowiedzi encji', !!q('datalist#aohsdl-sensor') && q('datalist#aohsdl-sensor').children.length >= 3);
