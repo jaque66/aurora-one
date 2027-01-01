@@ -23,7 +23,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aHlUpd() {   /* stan aktualizacji: 'rst' = kod integracji inny niz wczytany w HA, 'ref' = na stronie dziala starsza karta, 'ok', null = nie wiadomo */
     return Promise.all([this._aHlVf().catch(() => null), this._hass.callWS({type: 'aurora_one/backend'}).then((r) => (r && r.hash) || null, (e) => (e && e.code === 'unknown_command' ? 'old' : null))]).then(([F, h]) => {
       if (!F || !F.j) return null; if (F.j.b && h && h !== F.j.b) return 'rst'; if (F.j.v && F.j.v !== F.v) return 'ref'; return F.j.b && h ? 'ok' : null; }); },
-  _aHlRe() { this._aHlM = null; this._aMzM = null; this._sig = ''; if (this._aCln && this._aCln.tab === 'hl') this._aClnDraw(); if (this._hass) this.hass = this._hass; },
+  _aHlRe() { this._aHlM = null; this._aMzM = null; this._sig = ''; if (this._aSyDraw) this._aSyDraw(); if (this._hass) this.hass = this._hass; },
   _aHlRepT(x) {   /* tytul naprawy HA (tlumaczenie integracji, gdy jest) */
     let t = ''; try { const k = `component.${x.issue_domain || x.domain}.issues.${x.translation_key}.title`, f = (this._aHlA || {}).LZ; t = (f && f(k, x.translation_placeholders || {})) || this._hass.localize(k, x.translation_placeholders || {}); } catch (e) { t = ''; }
     if (t && /^component\./.test(t)) t = '';   /* brak tlumaczenia: klucz zamiast tekstu */
@@ -53,7 +53,7 @@ Object.assign(AuroraOneCard.prototype, {
       L.sort((x, y) => x[4] - y[4]); out.push({k: 'off', ic: 'mdi:lan-disconnect', t: L.length ? 'Urządzenia offline' : 'Urządzenia', sub: L.length ? L.length + ' ' + aoHlPl(L.length, 'urządzenie', 'urządzenia', 'urządzeń') + ' bez łączności dłużej niż ' + hrs + ' godz.' : 'wszystkie w sieci', sev: L.length ? 1 : 0, L: L.map((x) => [x[0], x[1], '', x[3]]), tab: 'unav'}); }
     return out; },
   _aHlIss() {   /* sprawy do powiadomien (wazne i do uwagi) */
-    if (!this._aHlOk()) return []; this._aHlLoad(); return this._aHlItems().filter((x) => x.sev >= 1).map((x) => ({cat: 'SYSTEM', sev: x.sev, text: x.t, sub: x.sub, icon: x.ic, go: 'porzadki'})); },
+    if (!this._aHlOk()) return []; this._aHlLoad(); return this._aHlItems().filter((x) => x.sev >= 1).map((x) => ({cat: 'SYSTEM', sev: x.sev, text: x.t, sub: x.sub, icon: x.ic, go: 'system'})); },
   _aHlSys() {   /* zakladka System w powiadomieniach: restart / odswiezenie, naprawy HA i integracje z bledem - kazda sprawa osobno: [nazwa, opis, ikona, waga, adres] */
     if (!this._aHlOk()) return null; this._aHlLoad(); const T = this._aHlItems(), o = [];
     T.filter((x) => (x.k === 'rst' || x.k === 'ref') && x.sev >= 1).forEach((x) => o.push([x.t, x.sub, x.ic, x.sev, x.go || 'ref'])); const sv = ((this._aHlA || {}).I || []).map((x) => (x.severity === 'error' || x.severity === 'critical' ? 2 : 1));
@@ -63,21 +63,4 @@ Object.assign(AuroraOneCard.prototype, {
     return L.map((x) => `<div class="so-n w"><span class="so-ni" style="--cc:${x[3] >= 2 ? 'var(--tc-ff5d73, #ff5d73)' : 'var(--tc-ffb340, #ffb340)'}"><ha-icon icon="${x[2]}"></ha-icon></span><span><b>${esc(x[0])}</b><small>${esc(x[1])}</small></span><span class="so-nqa"><button class="so-lk" data-a="hlgo" data-v="${esc(x[4])}"><ha-icon icon="${x[4] === 'ref' ? 'mdi:refresh' : 'mdi:link-variant'}"></ha-icon>${x[4] === 'ref' ? 'Odśwież' : 'Pokaż'}</button></span></div>`).join('')
       + (!H.t ? '<div class="so-em">Sprawdzam…</div>' : no.length ? '<div class="so-em">Nie udało się odczytać części danych z Home Assistanta</div>' : L.length ? '' : '<div class="so-em">Brak napraw, restartów i błędów integracji</div>'); },
   _aHlGo(v) { if (v === 'ref') { window.location.reload(); return; } if (this._aNt) this._aNtClose(); this._aAuNav(v); },
-  _aHlHtml(C) {   /* zakladka Przeglad w widoku Porzadki */
-    const T = this._aHlItems(), H = this._aHlA || {}, op = C.hlo || (C.hlo = new Set());
-    const row = (x) => { const n = x.L.length, o = op.has(x.k), cls = x.sev >= 2 ? 'bad' : x.sev === 1 ? 'warn' : x.sev === 0 ? (x.n ? 'info' : 'ok') : 'na';
-      const btn = (x.act ? `<button class="aohl-b" data-cl="hlact" data-v="${x.act[1]}">${esc(x.act[0])}</button>` : '') + (x.tab && n ? `<button class="aohl-b" data-cl="tab" data-v="${x.tab}">Wyłącz / ukryj</button>` : '') + (x.go ? `<button class="aohl-b" data-cl="nav" data-v="${x.sy ? 'vw:system' : esc(x.go)}">Otwórz</button>` : '');
-      return `<div class="aohl-r ${cls}"><div class="aohl-h"><span class="aohl-i"><ha-icon icon="${x.ic}"></ha-icon></span><button class="aohl-t" ${n ? `data-cl="hlx" data-v="${x.k}"` : ''}><b>${esc(x.t)}</b><small>${esc(x.sub)}</small>${n ? `<ha-icon icon="${o ? 'mdi:chevron-up' : 'mdi:chevron-down'}"></ha-icon>` : ''}</button><span class="aohl-bs">${btn}</span></div>${o && n ? `<div class="aohl-l">${x.L.slice(0, 50).map((y) => `<${y[2] ? `button data-cl="nav" data-v="${esc(y[2])}"` : y[3] ? `button data-cl="more" data-v="${esc(y[3])}"` : 'div'} class="aohl-li"><b>${esc(y[0])}</b><small>${esc(y[1])}</small></${y[2] || y[3] ? 'button' : 'div'}>`).join('')}${n > 50 ? `<div class="aoclm">i jeszcze ${n - 50}</div>` : ''}</div>` : ''}</div>`; };
-    const bad = T.filter((x) => x.sev >= 1).length;
-    return `<div class="aohl-s ${bad ? 'warn' : 'ok'}"><ha-icon icon="${bad ? 'mdi:alert-circle-outline' : 'mdi:check-circle-outline'}"></ha-icon><span><b>${bad ? bad + ' ' + aoHlPl(bad, 'sprawa wymaga', 'sprawy wymagają', 'spraw wymaga') + ' uwagi' : 'Wszystko w porządku'}</b><small>${H.t ? 'sprawdzone ' + aoHlAgo(H.t) : 'sprawdzam…'}${C.hlMsg ? ' · ' + esc(C.hlMsg) : ''}</small></span><button class="aocla" data-cl="hlre" aria-label="Sprawdź teraz"><ha-icon icon="mdi:refresh"></ha-icon></button></div><div class="aoclg">${T.sort((a, b) => b.sev - a.sev).map(row).join('')}</div>`; },
-  _aHlAct(a, v) {   /* akcje zakladki Przeglad; zwraca true, gdy obsluzona */
-    const C = this._aCln; if (!C) return false;
-    if (a === 'hlx') { const o = C.hlo || (C.hlo = new Set()); if (o.has(v)) o.delete(v); else o.add(v); this._aClnDraw(); return true; }
-    if (a === 'hlre') { C.hlMsg = ''; this._aHlLoad(true); this._aClnDraw(); return true; }
-    if (a === 'nav' && v === 'vw:system') { this._pOpen('system'); return true; }
-    if (a === 'nav') { try { history.pushState(null, '', v); window.dispatchEvent(new CustomEvent('location-changed', {detail: {replace: false}})); } catch (e) { /* ignore */ } return true; }
-    if (a === 'more') { this.dispatchEvent(new CustomEvent('hass-more-info', {detail: {entityId: v}, bubbles: true, composed: true})); return true; }
-    if (a === 'hlact' && v === 'ref') { window.location.reload(); return true; }
-    if (a === 'hlact' && v === 'bak') { C.hlMsg = 'tworzę kopię…'; this._aClnDraw(); this._hass.callWS({type: 'backup/generate_with_automatic_settings'}).then(() => { C.hlMsg = 'kopia w trakcie – może to potrwać kilka minut'; this._aClnDraw(); setTimeout(() => this._aHlLoad(true), 120000); }, (e) => { C.hlMsg = 'nie udało się: ' + ((e && e.message) || e); this._aClnDraw(); }); return true; }
-    return false; },
 });

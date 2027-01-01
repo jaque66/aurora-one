@@ -13,9 +13,13 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Zobacz jako ta osoba:** administrator ogląda dashboard tak, jak widzi go wybrany domownik. Pasek u góry kończy podgląd.
 - **Rysunki widoków w motywie Material You** (także we własnym motywie na jego bazie): płaskie, bez poświaty i fal, w odcieniach wybranego akcentu. Zmieniają się razem z kolorem i trybem jasnym lub ciemnym.
 - **Ustawienia dopasowane do konta.** Zamiast wszystkiego naraz jest lista działów i jeden otwarty dział: Moje, Wygląd, To urządzenie, Informacje, a u administratora także Dom i Domownicy. Progi alarmów klimatu są teraz w dziale Dom.
-- **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci.
+- **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci. Przyciski Zapisz, Anuluj i Domyślnie (powrót do ustawień wspólnych) są pod menu działów.
 - **Wspólny ekran** (Domownicy → konto): na koncie tabletu na ścianie Ustawienia pokazują tylko wygląd, to urządzenie i informacje.
 - **Ustawienia domu** są podzielone na sześć grup zamiast piętnastu zakładek w jednym pasku.
+- **Ustawienia:** lista działów ma takie samo tło jak pozostałe kafelki w każdym motywie.
+- **Zdrowie systemu jest teraz częścią widoku System.** Kopie, aktualizacje, naprawy, integracje i dysk są w jednym miejscu, doszły słabe baterie i urządzenia offline, a porządki w encjach mają własną zakładkę. Powiadomienia i dawne skróty otwierają System.
+- **System dla każdego konta:** osoba bez uprawnień administratora widzi podgląd aktualizacji, baterii i urządzeń, a aktualizacje, kopie, restart i porządki może wykonać tylko administrator. Widok można ukryć w Domownikach.
+- **Osoby:** na tablecie i komputerze przewija się sama lista osób, a grafika i mapa zostają na miejscu.
 - **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.
 
 ## 2.5.0 (w przygotowaniu)
