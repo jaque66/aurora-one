@@ -81,7 +81,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aSqAct(a, g, k) {
     const S = this._aSq; if (!S) return; if (a === 'x') { this._aSqClose(); return; } if (a === 'mo') { S.more[g] = 1; this._aSqDraw(); return; } if ((a === 'tg' || a === 'run') && !this._hass.states[k]) return;
     this._aSqRec(g + '|' + k); if (a === 'tg') { this._call('homeassistant', 'toggle', {entity_id: k}); return; } if (a === 'run') { this._call(k.split('.')[0], 'turn_on', {entity_id: k}); this._pToast('Uruchomiono'); return; }
-    this._aSqClose(); if (g === 'room') this._pOpen('pokoj', k); else if (g === 'view') { if (/^sv:/.test(k)) this._pOpen('studiov', k.slice(3)); else this._pOpen(k); } else if (g === 'set') { this._aHs = Object.assign(this._aHs || {}, {tab: k}); this._pOpen('dom'); } else this._aOpGo(k); },
+    this._aSqClose(); if (g === 'room') this._pOpen('pokoj', k); else if (g === 'view') { if (/^sv:/.test(k)) this._pOpen('studiov', k.slice(3)); else this._pOpen(k); } else if (g === 'set' && k === 'house') { this._usT = 'h'; this._pOpen('ustawienia'); } else if (g === 'set') { this._aHs = Object.assign(this._aHs || {}, {tab: k}); this._pOpen('dom'); } else this._aOpGo(k); },
   _aSqKey(e) {   /* klawisz „/” na komputerze */
     if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || this._aSq || this._stEd || !this.isConnected) return; const t = (e.composedPath && e.composedPath()[0]) || e.target; if (t && (/^(input|textarea|select)$/i.test(t.tagName || '') || t.isContentEditable)) return; e.preventDefault(); this._aSqOpen(); }
 });

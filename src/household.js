@@ -26,7 +26,7 @@ Object.assign(AuroraOneCard.prototype, {
   _aAsH(h) { if (!AO_AS || !h || h.__ao) return h; if (this._aAsC && this._aAsC.__ao === h) return this._aAsC; return (this._aAsC = Object.assign({}, h, {user: AO_AS, __ao: h})); },
   _aAsSet(u) {
     const h = this._hass.__ao || this._hass; if (u && !(h.user || {}).is_admin) return; AO_AS = u ? Object.assign({}, h.user, {id: u.id, name: u.n, is_admin: !!u.adm, is_owner: false}) : null; this._aAsC = null;
-    const go = () => { this._pg = {}; this._pDk = null; this._aDep = null; this.hass = h; this._pTb(); this._pRender(); this._aAsBar(); if (u) this._aStartGo(); else { this._aHsTabN = 'house'; this._pOpen('dom'); } };
+    const go = () => { this._pg = {}; this._pDk = null; this._aDep = null; this.hass = h; this._pTb(); this._pRender(); this._aAsBar(); if (u) this._aStartGo(); else { this._usT = 'h'; this._pOpen('ustawienia'); } };
     if (this._vw) { this._pCloseV(); setTimeout(go, 450); } else go(); },
   _aAsBar() {
     const R = this.shadowRoot.getElementById('root') || this.shadowRoot; let b = this.shadowRoot.getElementById('aoas'); if (!AO_AS) { if (b) b.remove(); return; } this._aCssOnce('aoascss', AO_AS_CSS);
@@ -65,9 +65,16 @@ Object.assign(AuroraOneCard.prototype, {
     if (!AO_CF.c || this._aShared()) return ''; this._aMeBind(); const M = this._aMeD(), adm = !!(this._hass.user || {}).is_admin, a = this._aMeCfg().hide || [], gl = Array.isArray(PC.hideViews) ? PC.hideViews : [], V = this._aHhViews(adm).filter((v) => gl.indexOf(v[0]) < 0 && a.indexOf(v[0]) < 0), no = (k) => M.hide.indexOf(k) >= 0, SW = 'style="width:20px;height:20px;flex:none"';
     return aoHsVc(`<div class="aohs" id="usme"><style>${AOHS_CSS}</style><div class="aohsc">${this._aHhStartH({start: M.start}, V, PC.rooms, no, 'me')}</div>${this._aHhDockH(M.dock, V, no, 'me')}
       <div class="aohsc"><b>Widoki</b><div class="aohsm">Odznacz to, czego nie używasz – zniknie z Twojego menu i docka.</div><div class="aohsl">${V.map((v) => `<label class="aohsi"><ha-icon icon="${esc(v[2])}"></ha-icon><b>${esc(v[1])}</b><input type="checkbox" ${SW} data-hf="${esc(v[0])}" data-hk="me" data-lk="view"${no(v[0]) ? '' : ' checked'}></label>`).join('')}</div></div></div>`); },
+  _aUsHh(fresh) {   /* Ustawienia -> Domownicy: formularz w prawej kolumnie; po przerysowaniu widoku wraca ten sam element (z niezapisanymi zmianami) */
+    const vb = this.shadowRoot.getElementById('vb'), p = vb && vb.querySelector('#ushh'), H = this._aHs; if (!p || this._usT !== 'h') return;
+    if (H && H.inl && H.el === p) return; if (H && H.inl && (H.dirty || !fresh)) { p.replaceWith(H.el); this._aHsDraw(); } else this._aHsMount(p, true); },
+  _aUsHhBar() {
+    const H = this._aHs, el = this.shadowRoot.querySelector('#vb .usact.h'); if (!el) return; const m = (H.d.household || {})[H.hh] || {}, B = (q, ic, n, dis, c) => `<button class="vc gl${c || ''}" data-q="${q}"${dis ? ' disabled' : ''}><ha-icon icon="${ic}"></ha-icon><span>${n}</span></button>`;
+    el.classList.toggle('dirty', !!H.dirty); el.innerHTML = aoIc(`<p>${esc(H.msg || aoT(H.dirty ? 'Niezapisane zmiany' : 'Bez zmian'))}</p>${B('save', 'mdi:check', 'Zapisz', H.busy || !H.dirty, ' pri')}${B('undo', 'mdi:close', 'Anuluj', H.busy || !H.dirty)}${H.hh ? B('def', 'mdi:backup-restore', 'Domyślnie', H.busy || !(m.start || (m.dock || []).length || (m.hide || []).length)) : ''}`); this._aIcH();
+    el.onclick = (e) => { const b = e.target.closest('[data-q]'); if (!b || b.disabled) return; const q = b.dataset.q; if (q !== 'def') { this._aHsAct(q, b.dataset); return; } H.msg = ''; ['start', 'dock', 'hide'].forEach((k) => this._aHhPut(H.hh, k, null)); this._aHsDraw(); }; },   /* domyslnie: wspolny start, dock i widoki; prawa konta bez zmian */
   _aMeBar() {   /* Zapisz / Anuluj / Domyslnie pod menu dzialow; domyslnie = ustawienia wspolne, tez do zapisania */
     const M = this._aMeD(), off = AO_AS || M.busy, B = (q, ic, n, dis, c) => `<button class="vc gl${c || ''}" data-hs="me" data-q="${q}"${dis ? ' disabled' : ''}><ha-icon icon="${ic}"></ha-icon><span>${n}</span></button>`;
-    return `<div class="usact"><p>${esc(AO_AS ? aoT('Podgląd – zapisać może tylko ta osoba') : M.msg || aoT(M.dirty ? 'Niezapisane zmiany' : 'Zapisane na Twoim koncie, działa na każdym urządzeniu'))}</p>${B('save', 'mdi:check', 'Zapisz', off || !M.dirty, ' pri')}${B('undo', 'mdi:close', 'Anuluj', off || !M.dirty)}${B('def', 'mdi:backup-restore', 'Domyślnie', off || !(M.start || M.dock.length || M.hide.length))}</div>`; },
+    return `<div class="usact m${M.dirty ? ' dirty' : ''}"><p>${esc(AO_AS ? aoT('Podgląd – zapisać może tylko ta osoba') : M.msg || aoT(M.dirty ? 'Niezapisane zmiany' : 'Zapisane na Twoim koncie, działa na każdym urządzeniu'))}</p>${B('save', 'mdi:check', 'Zapisz', off || !M.dirty, ' pri')}${B('undo', 'mdi:close', 'Anuluj', off || !M.dirty)}${B('def', 'mdi:backup-restore', 'Domyślnie', off || !(M.start || M.dock.length || M.hide.length))}</div>`; },
   _aMeBind() {
     if (this._aMeL) return; this._aMeL = 1; const R = this.shadowRoot, go = () => { this._pg.vb = null; this._pVRender(true); };
     R.addEventListener('change', (e) => { const f = e.target.closest && e.target.closest('#usme [data-hk="me"]'); if (!f) return; const M = this._aMeD(), was = JSON.stringify([M.start, M.dock, M.hide]), q = f.dataset.lk, k = f.dataset.hf;

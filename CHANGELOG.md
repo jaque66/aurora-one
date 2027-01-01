@@ -8,18 +8,18 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 
 **Restart Home Assistanta:** potrzebny – ta wersja zmienia także część integracji.
 
-- **Domownicy** (Ustawienia domu → Domownicy): każde konto Home Assistanta może mieć własną listę widoków w menu, własny dock i stronę startową (widok albo pokój). Osoba bez zmian widzi dashboard wspólny. Ukrycie widoku porządkuje menu i nie zastępuje uprawnień Home Assistanta.
+- **Domownicy** (Ustawienia → Domownicy): każde konto Home Assistanta może mieć własną listę widoków w menu, własny dock i stronę startową (widok albo pokój). Osoba bez zmian widzi dashboard wspólny. Ukrycie widoku porządkuje menu i nie zastępuje uprawnień Home Assistanta.
 - **Prawo do zmiany układu** dla wybranej osoby bez konta administratora. Sprawdza je integracja, a poprzedni układ trafia do kopii. Na początku nikt poza administratorami go nie ma.
 - **Zobacz jako ta osoba:** administrator ogląda dashboard tak, jak widzi go wybrany domownik. Pasek u góry kończy podgląd.
 - **Rysunki widoków w motywie Material You** (także we własnym motywie na jego bazie): płaskie, bez poświaty i fal, w odcieniach wybranego akcentu. Zmieniają się razem z kolorem i trybem jasnym lub ciemnym.
 - **Ustawienia dopasowane do konta.** Zamiast wszystkiego naraz jest lista działów i jeden otwarty dział: Moje, Wygląd, To urządzenie, Informacje, a u administratora także Dom i Domownicy. Progi alarmów klimatu są teraz w dziale Dom.
-- **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci. Przyciski Zapisz, Anuluj i Domyślnie (powrót do ustawień wspólnych) są pod menu działów.
+- **Moje:** każdy sam wybiera swoją stronę startową, dock i widoki w menu. Widoków ukrytych przez administratora nie przywróci. Przyciski Zapisz, Anuluj i Domyślnie (powrót do ustawień wspólnych) są pod menu działów, tak samo w dziale Domownicy.
 - **Wspólny ekran** (Domownicy → konto): na koncie tabletu na ścianie Ustawienia pokazują tylko wygląd, to urządzenie i informacje.
 - **Ustawienia domu** są podzielone na sześć grup zamiast piętnastu zakładek w jednym pasku.
 - **Ustawienia:** lista działów ma takie samo tło jak pozostałe kafelki w każdym motywie.
 - **Zdrowie systemu jest teraz częścią widoku System.** Kopie, aktualizacje, naprawy, integracje i dysk są w jednym miejscu, doszły słabe baterie i urządzenia offline, a porządki w encjach mają własną zakładkę. Powiadomienia i dawne skróty otwierają System.
 - **System dla każdego konta:** osoba bez uprawnień administratora widzi podgląd aktualizacji, baterii i urządzeń, a aktualizacje, kopie, restart i porządki może wykonać tylko administrator. Widok można ukryć w Domownikach.
-- **Osoby:** na tablecie i komputerze przewija się sama lista osób, a grafika i mapa zostają na miejscu.
+- **Osoby i Ustawienia:** na tablecie i komputerze przewija się sama lista po prawej, a grafika oraz mapa lub menu działów zostają na miejscu.
 - **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.
 
 ## 2.5.0 (w przygotowaniu)
