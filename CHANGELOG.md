@@ -20,6 +20,7 @@ Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę
 - **Zdrowie systemu jest teraz częścią widoku System.** Kopie, aktualizacje, naprawy, integracje i dysk są w jednym miejscu, doszły słabe baterie i urządzenia offline, a porządki w encjach mają własną zakładkę. Powiadomienia i dawne skróty otwierają System.
 - **System dla każdego konta:** osoba bez uprawnień administratora widzi podgląd aktualizacji, baterii i urządzeń, a aktualizacje, kopie, restart i porządki może wykonać tylko administrator. Widok można ukryć w Domownikach.
 - **Osoby i Ustawienia:** na tablecie i komputerze przewija się sama lista po prawej, a grafika oraz mapa lub menu działów zostają na miejscu.
+- **Zakładki w widokach** (Szkoła, Zadania, Kalendarz, Program TV, Sport, Osoby, System, Energia, Automatyzacje, Urządzenia): wybrana jest zaznaczona tak samo jak w Ustawieniach.
 - **Otwarte widoki na tablecie:** treść (np. Ustawienia domu) nie znika już po kilku zmianach pod rząd, a widoki z animowanym tłem działają płynniej.
 - **Rysunek pokoju i widoku Multimedia:** nutki mrugają także przy telewizorach i dekoderach, które zgłaszają tylko stan „włączony”.
 - **Ustawienia domu:** napisy na wybranej zakładce i głównych przyciskach są czytelniejsze.

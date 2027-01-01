@@ -1,4 +1,4 @@
-/* Aurora One 2.6.0-dev.7 */
+/* Aurora One 2.6.0-dev.8 */
 /* ==== Aurora One: jezyk interfejsu (polski / angielski) ====
    Jezyk: localStorage 'aone_lang' ('pl' | 'en'; puste = z profilu HA: polski -> polski, kazdy inny -> angielski).
    Interfejs jest pisany po polsku; w trybie angielskim kazdy tekst trafiajacy na ekran (karta, widoki, edytor, kreator, panel)
@@ -3116,6 +3116,8 @@ ${aoStAccCss()}
 #root.bn.sto #vw .bk, #root.bn.sto #vw .vh .ic { background: var(--s-card) !important; border: 1px solid var(--s-bd) !important; box-shadow: var(--s-sh) !important; color: var(--s-ink) !important; }
 #root.bn.sto #vw .thm button, #root.bn.sto #vw .tabs button, #root.bn.sto #vw .sg button, #root.bn.sto #vw .mpsr button, #root.bn.sto #sh .lp, #root.bn.sto #vw .vc button.gl { background: var(--s-soft) !important; border: 1px solid transparent !important; color: var(--s-ink); }
 #root.bn.sto #vw .thm button.on, #root.bn.sto #vw .tabs button.on, #root.bn.sto #vw .sg button.on, #root.bn.sto #vw .mpsr button.on, #root.bn.sto #sh .lp.on { background: var(--s-grn) !important; color: #fff !important; border-color: transparent !important; }
+#root#root:not(.mo-xm) #vw :is(.tabs, .sg, .au-f, .ppt, .sytb, .syb, .xsch) button.on { background: color-mix(in srgb, var(--a, #8fb7ff) 32%, transparent) !important; border-color: color-mix(in srgb, var(--a, #8fb7ff) 60%, transparent) !important; box-shadow: none !important; color: var(--s-ink, inherit) !important; font-weight: 600; }   /* 2.6: wybrana zakladka wyglada tak samo we wszystkich widokach (jak w Ustawieniach); Swieta maja wlasny czerwony */
+#root#root:not(.mo-xm) #vw .sytb button.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a, #8fb7ff) 60%, transparent) !important; }
 #root.bn.sto #vw .vc h4, #root.bn.sto #sh .vc h4 { letter-spacing: .02em; text-transform: none; font-size: 17px; font-weight: 600; opacity: 1; color: var(--s-ink); }
 #root.bn.sto #sh.gl, #root.bn.sto #rmn.gl, #root.bn.sto #menu { background: var(--s-card) !important; }
 #root.bn.sto #ov .bd { background: rgba(10,20,35,.35) !important; -webkit-backdrop-filter: blur(4px) !important; backdrop-filter: blur(4px) !important; }
