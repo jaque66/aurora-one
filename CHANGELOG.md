@@ -4,9 +4,9 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.7.0-dev.5 (2027-01-02)
+## 2.7.0 (2027-01-02)
 
-**Restart Home Assistanta:** niepotrzebny przy aktualizacji z 2.6.x – zmieniła się tylko karta, wystarczy odświeżyć stronę.
+**Restart Home Assistanta:** niepotrzebny przy aktualizacji z 2.6.x – zmieniła się tylko karta, wystarczy odświeżyć stronę. Przy aktualizacji ze starszej wersji potrzebny.
 
 - **Wybór ikony:** zamiast wpisywania nazwy jest menu rozwijane z podglądem, ze wszystkimi ikonami z Home Assistanta (ponad 7000) i z zestawami ikon dodanymi w HA. Wyszukiwarka rozumie też polskie słowa, np. „lampa”, „łóżko”, „okno”. Działa przy pokojach, światłach, encjach urządzeń, w menu świateł, w edytorze kafelków i widoków oraz przy tworzeniu dashboardu.
 - **Widok Osoby:** szybsze otwieranie. Lista osób pokazuje się od razu, a mapa używa lekkiego trybu Home Assistanta. Tak samo działa mapa w Aurora Guard.

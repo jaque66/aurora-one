@@ -282,4 +282,4 @@ Section tiles measure their content live: the minimum is the narrowest width wit
 
 ---
 
-<p align="center"><sub>Aurora One · <a href="LICENSE">MIT</a> license · English and Polish interface · issues and ideas: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>
+<p align="center"><sub>Aurora One · <a href="LICENSE">MIT</a> license · icon list: Material Design Icons (Apache 2.0) · English and Polish interface · issues and ideas: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>

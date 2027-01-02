@@ -6,6 +6,20 @@ Stable releases of Aurora One since 2.0.0, each including the changes from its t
 
 **About restarts:** after every update the Marketplace says that a Home Assistant restart is required, even when only the card has changed. Each entry below says whether a restart is really needed. Since 2.2.0 Aurora One also shows it to administrators in **System** (before 2.6: System health).
 
+## 2.7.0 (2027-01-02)
+
+**Home Assistant restart:** not needed when updating from 2.6.x – only the card has changed, refreshing the page is enough. Needed when updating from an older version.
+
+- **Choosing an icon:** instead of typing a name there is a drop-down menu with previews, with all Home Assistant icons (over 7000) and the icon sets added to Home Assistant. It works for rooms, lights, device entities, the lights menu, the tile and view editor and when creating a dashboard.
+- **People view:** opens faster. The list of people appears at once and the map uses Home Assistant's light mode. The map in Aurora Guard works the same way.
+- **White light temperature:** some Zigbee bulbs report an impossible range (1000–40000 K), so “neutral” and “cool” sent a value the bulb did not accept and the tile kept the old colour. The usual 2000–6500 K range is used in that case, and “neutral” is 4000 K.
+- **Electricity billing period:** in Home settings → Energy, below the price, you can enter the start and end of the period from your bill and turn on monthly repeating. The Energy view then shows the usage and cost of the devices in that period and which day of it is today.
+- **Aurora Guard in light mode:** the lock schedule label (on) is readable (dark green) and the digit buttons in the parent code window have visible borders. You can also see what is selected: the location reporting interval, the reward for a task, the daily limit and night mode. The time fields in the Lock schedule and the app search have borders.
+- **New room drawings on the top banner:** gym, boiler room, laundry, dining room, wardrobe, pantry and cellar, attic, stairs, workshop, home cinema, terrace and balcony, pool, toilet. An unknown kind of room gets a drawing of a plain room instead of a hallway.
+- **Your own views:** the banner drawing is chosen by the name or icon of the view.
+- **Settings → Appearance → Background:** bigger sliders for dimming, blur and tile opacity, with a clear fill and a comfortable handle; scrolling the page with a finger does not move them by accident. In power-saving mode the opacity slider starts at 92%, because that is the lowest opacity there.
+- **Your own wallpaper:** the message about restarting Home Assistant appears only when a restart is really needed. A short loss of connection does not trigger it.
+
 ## 2.6.1 (2027-01-01)
 
 **Home Assistant restart:** not needed when updating from 2.6.0 – only the card has changed, refreshing the page is enough. Needed when updating from an older version.

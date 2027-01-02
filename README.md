@@ -281,4 +281,4 @@ Kafelki sekcji mierzą treść na bieżąco: minimum to najwęższa szerokość 
 
 ---
 
-<p align="center"><sub>Aurora One · licencja <a href="LICENSE">MIT</a> · interfejs po polsku i angielsku · zgłoszenia i pomysły: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>
+<p align="center"><sub>Aurora One · licencja <a href="LICENSE">MIT</a> · lista ikon: Material Design Icons (Apache 2.0) · interfejs po polsku i angielsku · zgłoszenia i pomysły: <a href="https://github.com/jaque66/aurora-one/issues">Issues</a></sub></p>
