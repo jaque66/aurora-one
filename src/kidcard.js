@@ -187,7 +187,7 @@ class AuroraOneKidCard extends HTMLElement {
     if (br && te) {
       br.onchange = () => h.callService('light', 'turn_on', {entity_id: te, brightness_pct: parseInt(br.value, 10)});
       R.querySelectorAll('.c[data-i]').forEach((b) => { b.onclick = () => { const x = [[0, 100], [30, 100], [55, 100], [130, 100], [175, 100], [205, 100], [235, 100], [270, 100], [315, 100], [345, 70]][+b.dataset.i]; h.callService('light', 'turn_on', {entity_id: te, hs_color: x, brightness_pct: parseInt(br.value, 10)}); }; });
-      R.querySelectorAll('.c[data-k]').forEach((b) => { b.onclick = () => { const a = h.states[te].attributes, k = Math.max(a.min_color_temp_kelvin || 2000, Math.min(a.max_color_temp_kelvin || 6500, +b.dataset.k)); h.callService('light', 'turn_on', {entity_id: te, color_temp_kelvin: k, brightness_pct: parseInt(br.value, 10)}); }; });
+      R.querySelectorAll('.c[data-k]').forEach((b) => { b.onclick = () => { const a = h.states[te].attributes, kr = aoKr(a), k = Math.max(kr[0], Math.min(kr[1], +b.dataset.k)); h.callService('light', 'turn_on', {entity_id: te, color_temp_kelvin: k, brightness_pct: parseInt(br.value, 10)}); }; });
     }
     R.querySelectorAll('button.dv').forEach((b) => { b.onclick = () => h.callService('homeassistant', 'toggle', {entity_id: b.dataset.d}); });
     this._menuSpot(R);

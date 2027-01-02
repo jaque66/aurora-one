@@ -58,3 +58,5 @@ function aoObs(sr) {   /* obserwator: wszystko, co trafia do tego drzewa, jest t
 }
 let AO_ENV0 = null; const AO_ENV = () => AO_ENV0 || (AO_ENV0 = new Set(Object.values(AO_EN)));
 window.__aoMiss = AO_MISS;
+/* zakres barwy bieli lampy [K]; zakres niemozliwy (np. 1000-40000 K, tak przedstawiaja sie niektore zarowki Zigbee, a potem odrzucaja takie wartosci) -> typowy 2000-6500 */
+function aoKr(a) { const mn = +(a || {}).min_color_temp_kelvin || 2000, mx = +(a || {}).max_color_temp_kelvin || 6500; return mn < 1200 || mx > 12000 || mn >= mx ? [2000, 6500] : [mn, mx]; }

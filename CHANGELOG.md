@@ -4,12 +4,13 @@
 
 Wszystkie zmiany w Aurora One. Wersje (od 2.1): poprawka podnosi trzecią cyfrę (2.1.1), nowe funkcje – drugą (2.2). Do 2.0.0.2 poprawki podnosiły czwartą cyfrę. Wydania testowe mają dopisek `-beta.N` (np. 2.1.0-beta.1) i w Marketplace są widoczne po włączeniu „Uwzględnij wersje testowe”.
 
-## 2.7.0-dev.4 (2027-01-02)
+## 2.7.0-dev.5 (2027-01-02)
 
 **Restart Home Assistanta:** niepotrzebny przy aktualizacji z 2.6.x – zmieniła się tylko karta, wystarczy odświeżyć stronę.
 
 - **Wybór ikony:** zamiast wpisywania nazwy jest menu rozwijane z podglądem, ze wszystkimi ikonami z Home Assistanta (ponad 7000) i z zestawami ikon dodanymi w HA. Wyszukiwarka rozumie też polskie słowa, np. „lampa”, „łóżko”, „okno”. Działa przy pokojach, światłach, encjach urządzeń, w menu świateł, w edytorze kafelków i widoków oraz przy tworzeniu dashboardu.
 - **Widok Osoby:** szybsze otwieranie. Lista osób pokazuje się od razu, a mapa używa lekkiego trybu Home Assistanta. Tak samo działa mapa w Aurora Guard.
+- **Barwa bieli światła:** niektóre żarówki Zigbee podają nierealny zakres barwy (1000–40000 K), przez co „neutralna” i „zimna” wysyłały wartość, której żarówka nie przyjmowała, a kafelek zostawał przy starym kolorze. Teraz używany jest wtedy zwykły zakres 2000–6500 K, a „neutralna” to 4000 K.
 - **Okres rozliczeniowy prądu:** w Ustawieniach domu → Energia, pod ceną, można podać początek i koniec okresu z rachunku oraz włączyć powtarzanie co miesiąc. Widok Energia pokazuje wtedy zużycie i koszt urządzeń w tym okresie oraz który to jego dzień.
 - **Aurora Guard w trybie jasnym:** napis „Harmonogram: włączony” jest czytelny (ciemna zieleń), a przyciski cyfr w oknie kodu rodzica mają widoczne obramowanie. Widać też, co jest wybrane: czas raportowania lokalizacji, nagroda za zadanie, dzienny limit i tryb nocny. Pola godzin w harmonogramie blokady i wyszukiwarka aplikacji mają ramki.
 - **Nowe rysunki pomieszczeń na górnym banerze:** siłownia, kotłownia, pralnia, jadalnia, garderoba, spiżarnia i piwnica, strych, schody, warsztat, kino domowe, taras i balkon, basen, toaleta. Nieznany rodzaj pomieszczenia dostaje rysunek zwykłego pokoju zamiast przedpokoju.
